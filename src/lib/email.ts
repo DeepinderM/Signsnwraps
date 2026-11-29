@@ -24,6 +24,8 @@ export type EmailAttachment = { filename: string; content: Uint8Array; contentTy
 export type ThreadMessage = {
   id: string; direction: "out" | "in"; from: string; fromName: string; to: string; subject: string;
   body: string; quoted: string; at: number; status: "sent" | "logged" | "failed" | "received"; error: string; sentBy: string; attachments: string[];
+  /** Extra recipients staff added to an outgoing email (besides the customer in `to`). */
+  alsoTo: string[]; cc: string[];
   /** Files from a customer's reply, saved to Storage; open them via /admin/emails/<id>/files/<index>. */
   files: EmailFile[];
 };
@@ -74,6 +76,7 @@ function toMessage(id: string, data: FirebaseFirestore.DocumentData): ThreadMess
     id, direction: data.direction === "in" ? "in" : "out", from: data.from ?? "", fromName: data.fromName ?? "", to: data.to ?? "", subject: data.subject ?? "",
     body: data.body ?? "", quoted: data.quoted ?? "", at: toMillis(data.at), status: data.status ?? "sent", error: data.error ?? "", sentBy: data.sentBy ?? "", attachments: Array.isArray(data.attachments) ? data.attachments : [],
     files: Array.isArray(data.files) ? data.files : [],
+    alsoTo: Array.isArray(data.alsoTo) ? data.alsoTo : [], cc: Array.isArray(data.cc) ? data.cc : [],
   };
 }
 
@@ -92,10 +95,13 @@ export async function getThread(context: EmailContext, address?: string): Promis
 }
 
 /** Sends an email to a customer as part of a conversation and logs it. */
-export async function sendCustomerEmail(input: { to: string; subject: string; body: string; sentBy: { name: string; email: string }; context: EmailContext; attachments?: EmailAttachment[]; files?: EmailFile[] }): Promise<{ id: string } | { error: string }> {
+export async function sendCustomerEmail(input: { to: string; subject: string; body: string; sentBy: { name: string; email: string }; context: EmailContext; attachments?: EmailAttachment[]; files?: EmailFile[];
+  /** More "To" recipients and Cc addresses (already validated). */ alsoTo?: string[]; cc?: string[] }): Promise<{ id: string } | { error: string }> {
   const mode = emailMode();
   if (mode === "off") return { error: "Email sending isn't set up yet. Add the SMTP settings in Vercel (see .env.example)." };
   const to = input.to.toLowerCase();
+  const alsoTo = [...new Set((input.alsoTo ?? []).map((item) => item.toLowerCase()))].filter((item) => item !== to);
+  const cc = [...new Set((input.cc ?? []).map((item) => item.toLowerCase()))].filter((item) => item !== to && !alsoTo.includes(item));
   const ref = emails().doc();
   const messageId = `<${ref.id}.${Date.now()}@${mailDomain()}>`;
   // Thread follow-ups onto the previous messages in this conversation.
@@ -105,17 +111,17 @@ export async function sendCustomerEmail(input: { to: string; subject: string; bo
   let error = "";
   try {
     if (mode === "smtp") {
-      await smtp().sendMail({ from: fromAddress(), to, subject: input.subject, text: input.body, html: renderHtml(input.body), messageId, ...threading, attachments: input.attachments?.map((item) => ({ filename: item.filename, content: Buffer.from(item.content), contentType: item.contentType })) });
+      await smtp().sendMail({ from: fromAddress(), to: [to, ...alsoTo], ...(cc.length ? { cc } : {}), subject: input.subject, text: input.body, html: renderHtml(input.body), messageId, ...threading, attachments: input.attachments?.map((item) => ({ filename: item.filename, content: Buffer.from(item.content), contentType: item.contentType })) });
     } else {
       status = "logged";
-      console.info(`[email:dev] To: ${to} | Subject: ${input.subject}${input.attachments?.length ? ` | Attachments: ${input.attachments.map((item) => `${item.filename} (${item.content.length} bytes)`).join(", ")}` : ""}\n${input.body}`);
+      console.info(`[email:dev] To: ${[to, ...alsoTo].join(", ")}${cc.length ? ` | Cc: ${cc.join(", ")}` : ""} | Subject: ${input.subject}${input.attachments?.length ? ` | Attachments: ${input.attachments.map((item) => `${item.filename} (${item.content.length} bytes)`).join(", ")}` : ""}\n${input.body}`);
     }
   } catch (reason) {
     status = "failed";
     error = reason instanceof Error ? reason.message.slice(0, 300) : "Unknown error";
     console.error("Customer email failed", reason);
   }
-  await ref.set({ direction: "out", from: mailbox(), to, subject: input.subject, body: input.body, messageId, sentBy: input.sentBy.name || input.sentBy.email, sentByEmail: input.sentBy.email, status, error, attachments: input.attachments?.map((item) => item.filename) ?? [], files: input.files ?? [], context: input.context, at: FieldValue.serverTimestamp() });
+  await ref.set({ direction: "out", from: mailbox(), to, alsoTo, cc, subject: input.subject, body: input.body, messageId, sentBy: input.sentBy.name || input.sentBy.email, sentByEmail: input.sentBy.email, status, error, attachments: input.attachments?.map((item) => item.filename) ?? [], files: input.files ?? [], context: input.context, at: FieldValue.serverTimestamp() });
   return status === "failed" ? { error: `The email couldn't be sent: ${error}` } : { id: ref.id };
 }
 

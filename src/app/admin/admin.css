@@ -489,3 +489,20 @@ span.admin-status{cursor:default}
 .bill-pay-toggle span { display: grid; gap: 2px; }
 .bill-pay-toggle small { color: #5b6577; font-weight: 400; }
 .bill-pay-terms .admin-hint { margin: 8px 0 0; }
+
+/* Email composer: extra To / Cc recipients */
+.mail-recipients-btn{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:5px 10px;border:1px solid #c9d6e6;border-radius:999px;background:#fff;color:#026BA3;font-weight:700;font-size:12.5px;cursor:pointer}
+.mail-recipients-btn:hover{background:#eef4fb}.mail-recipients-btn svg{width:14px;height:14px}
+.mail-recipients{display:grid;gap:8px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:12px;background:#f7fafd}
+.mail-recipients>small{color:#5b6577;font-size:12px}
+.mail-addr{display:grid;grid-template-columns:64px 1fr;align-items:start;gap:8px}
+.mail-addr>label{font-weight:700;font-size:13px;color:#13233A;padding-top:8px}
+.mail-addr-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:38px;padding:4px 6px;border:1px solid #cfd8e3;border-radius:10px;background:#fff}
+.mail-addr-box:focus-within{border-color:#026BA3;box-shadow:0 0 0 3px rgba(2,107,163,.15)}
+.mail-addr-box input{flex:1 1 160px;min-width:120px;border:0!important;outline:0;box-shadow:none!important;padding:5px 4px!important;background:transparent;font-size:14px}
+.mail-addr-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:#E3ECF6;color:#13233A;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+.mail-addr-chip button{display:inline-grid;place-items:center;width:20px;height:20px;border:0;border-radius:50%;background:transparent;color:#4A5568;cursor:pointer}
+.mail-addr-chip button:hover{background:#c9d8ea}.mail-addr-chip svg{width:12px;height:12px}
+.mail-addr-error{grid-column:2;color:#b42318;font-size:12px}
+.mail-recipients-line{margin:2px 0 0;font-size:12px;color:#5b6577;overflow-wrap:anywhere}
+@media (max-width:520px){.mail-addr{grid-template-columns:1fr}.mail-addr>label{padding-top:0}.mail-addr-error{grid-column:1}}

@@ -2,7 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { ref, uploadBytesResumable } from "firebase/storage";
-import { Download, Loader2, Paperclip, RefreshCw, Reply, Send, X } from "lucide-react";
+import { Download, Loader2, Paperclip, RefreshCw, Reply, Send, UserPlus, X } from "lucide-react";
 import { clientStorage, isClientStorageConfigured } from "@/lib/firebase/client";
 import { formatBytes as formatSize, uploadContentType } from "@/lib/uploads";
 import { checkReplies, sendEmail, startEmailUpload } from "./email-actions";
@@ -14,6 +14,35 @@ const reSubject = (subject: string) => (/^re:/i.test(subject) ? subject : `Re: $
 // Same limits as the server and storage.rules: 10 files, 15 MB in total.
 const MAX_FILES = 10, MAX_TOTAL_BYTES = 15 * 1024 * 1024;
 const safeName = (name: string) => name.normalize("NFKD").replace(/[^\w.\-]+/g, "_").replace(/^_+/, "").slice(-120) || "file";
+const looksLikeEmail = (value: string) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(value);
+
+/** Extra addresses as chips: type or paste, then Enter, comma or space adds them. Sent as one comma list in `name`. */
+function AddressField({ name, label, list, setList, exclude }: { name: string; label: string; list: string[]; setList: (next: string[]) => void; exclude: string[] }) {
+  const [text, setText] = useState("");
+  const [error, setError] = useState("");
+  function add(raw: string) {
+    const parts = raw.split(/[\s,;]+/).map((item) => item.trim().toLowerCase()).filter(Boolean);
+    if (!parts.length) return;
+    const bad = parts.filter((item) => !looksLikeEmail(item));
+    const good = parts.filter((item) => looksLikeEmail(item) && !list.includes(item) && !exclude.includes(item));
+    if (good.length) setList([...list, ...good].slice(0, 10));
+    setError(bad.length ? `“${bad[0]}” isn't a valid email address.` : list.length + good.length > 10 ? "Up to 10 addresses." : "");
+    setText(bad.join(" "));
+  }
+  return <div className="mail-addr">
+    <label htmlFor={`mail-${name}`}>{label}</label>
+    <div className="mail-addr-box">
+      {list.map((item) => <span key={item} className="mail-addr-chip">{item}<button type="button" onClick={() => setList(list.filter((other) => other !== item))} aria-label={`Remove ${item}`}><X aria-hidden /></button></span>)}
+      <input id={`mail-${name}`} type="text" inputMode="email" autoComplete="email" value={text} placeholder={list.length ? "" : "name@example.com"}
+        onChange={(event) => { const value = event.target.value; if (/[,;\s]$/.test(value)) add(value); else setText(value); }}
+        onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); add(text); } else if (event.key === "Backspace" && !text && list.length) setList(list.slice(0, -1)); }}
+        onBlur={() => add(text)} onPaste={(event) => { event.preventDefault(); add(text + event.clipboardData.getData("text")); }} />
+    </div>
+    <input type="hidden" name={name} value={list.join(",")} />
+    {error && <small className="mail-addr-error" role="alert">{error}</small>}
+  </div>;
+}
+
 type Attached = { id: string; name: string; size: number; path: string; progress: number; status: "uploading" | "done" | "error" };
 
 type Props = { to: string; name: string; contextType: "enquiry" | "order" | "user" | "billing"; contextId: string; templates: EmailTemplate[]; thread: ThreadMessage[]; mode: "smtp" | "log" | "off"; attachLabel?: string };
@@ -37,9 +66,13 @@ export function EmailThread({ to, name, contextType, contextId, templates, threa
   const [fileSession, setFileSession] = useState("");
   const [fileNotice, setFileNotice] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
+  // More recipients for the next email (extra "To" addresses and Cc).
+  const [showRecipients, setShowRecipients] = useState(false);
+  const [alsoTo, setAlsoTo] = useState<string[]>([]);
+  const [cc, setCc] = useState<string[]>([]);
   const uploading = files.some((file) => file.status === "uploading");
   // Reset the reply box after a successful send (adjusting state during render, per the React docs).
-  if (sendState?.sentAt && sendState.sentAt !== sentAt) { setSentAt(sendState.sentAt); setTemplate("Blank"); setSubject(reSubject(subject)); setBody(blank.body); setFiles([]); }
+  if (sendState?.sentAt && sendState.sentAt !== sentAt) { setSentAt(sendState.sentAt); setTemplate("Blank"); setSubject(reSubject(subject)); setBody(blank.body); setFiles([]); setAlsoTo([]); setCc([]); setShowRecipients(false); }
 
   const updateFile = (id: string, change: Partial<Attached>) => setFiles((current) => current.map((file) => (file.id === id ? { ...file, ...change } : file)));
   async function attach(list: FileList | null) {
@@ -105,6 +138,7 @@ export function EmailThread({ to, name, contextType, contextId, templates, threa
         <div className="mail-meta"><b>{message.direction === "in" ? message.fromName || message.from : message.sentBy || "Signsnwraps"}</b><span>{message.at ? dateFormat.format(message.at) : ""}</span>
           {message.direction === "out" && message.status !== "sent" && <em className={`mail-status is-${message.status}`}>{message.status === "logged" ? "Not sent (dev)" : "Failed"}</em>}
           {message.direction === "in" && <em className="mail-status is-received">Reply</em>}</div>
+        {message.direction === "out" && (message.alsoTo.length > 0 || message.cc.length > 0) && <p className="mail-recipients-line">To {[message.to, ...message.alsoTo].join(", ")}{message.cc.length ? ` · Cc ${message.cc.join(", ")}` : ""}</p>}
         <p className="mail-subject">{message.subject}</p>
         <p className="mail-body">{message.body}</p>
         {message.files.length > 0 ? <ul className="mail-files" aria-label="Attachments">{message.files.map((file, index) => <li key={file.path}>
@@ -120,8 +154,14 @@ export function EmailThread({ to, name, contextType, contextId, templates, threa
       <input type="hidden" name="contextType" value={contextType} /><input type="hidden" name="contextId" value={contextId} />
       <div className="mail-compose-top">
         <span><Reply aria-hidden /> {thread.length ? "Reply" : "New email"} to <b>{to}</b></span>
+        <button type="button" className="mail-recipients-btn" onClick={() => setShowRecipients((open) => !open)} aria-expanded={showRecipients}><UserPlus aria-hidden /> {showRecipients ? "Hide To / Cc" : `Add To / Cc${alsoTo.length + cc.length ? ` (${alsoTo.length + cc.length})` : ""}`}</button>
         <label>Template <select value={template} onChange={(event) => pickTemplate(event.target.value)}><option value="Blank">Blank</option>{templates.map((item) => <option key={item.label} value={item.label}>{item.label}</option>)}</select></label>
       </div>
+      {showRecipients ? <div className="mail-recipients">
+        <AddressField name="alsoTo" label="Also to" list={alsoTo} setList={setAlsoTo} exclude={[to.toLowerCase(), ...cc]} />
+        <AddressField name="cc" label="Cc" list={cc} setList={setCc} exclude={[to.toLowerCase(), ...alsoTo]} />
+        <small>Type or paste addresses; press Enter or comma after each. Up to 10 in each.</small>
+      </div> : <><input type="hidden" name="alsoTo" value={alsoTo.join(",")} /><input type="hidden" name="cc" value={cc.join(",")} /></>}
       <input name="subject" aria-label="Subject" placeholder="Subject" value={subject} onChange={(event) => setSubject(event.target.value)} maxLength={200} required />
       <textarea name="body" aria-label="Message" placeholder="Write your message…" value={body} onChange={(event) => setBody(event.target.value)} maxLength={10000} rows={7} required />
       {files.length > 0 && <ul className="mail-files mail-files-out" aria-label="Files to send">{files.map((file) => <li key={file.id} className={`is-${file.status}`}>

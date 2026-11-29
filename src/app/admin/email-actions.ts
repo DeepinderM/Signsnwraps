@@ -59,6 +59,14 @@ async function staffFiles(form: FormData): Promise<{ attachments: EmailAttachmen
  * from the record itself (never from the form), and access follows the admin roles:
  * store staff can email their store's enquiries; orders and accounts are super-admin only.
  */
+/** Extra addresses typed by staff ("a@x.com, b@y.com"): up to 10, each a valid email. */
+function addressList(form: FormData, name: string): { list: string[] } | { error: string } {
+  const list = [...new Set(String(form.get(name) ?? "").split(/[\s,;]+/).map((item) => item.trim().toLowerCase()).filter(Boolean))];
+  if (list.length > 10) return { error: "Up to 10 extra addresses." };
+  const bad = list.find((item): boolean => !isEmail(item));
+  return bad ? { error: `“${bad.slice(0, 80)}” isn't a valid email address.` } : { list };
+}
+
 export async function sendEmail(_: EmailResult, form: FormData): Promise<EmailResult> {
   const admin = await requireAdmin();
   const type = String(form.get("contextType") ?? "") as EmailContext["type"];
@@ -90,20 +98,24 @@ export async function sendEmail(_: EmailResult, form: FormData): Promise<EmailRe
     to = type === "order" ? (await getOrder(id))?.customer.email ?? "" : (await getDirectoryUser(id))?.email ?? "";
   } else return { error: "Missing record." };
   if (!isEmail(to)) return { error: "This customer has no valid email address." };
+  const alsoTo = addressList(form, "alsoTo"), cc = addressList(form, "cc");
+  if ("error" in alsoTo) return { error: `To: ${alsoTo.error}` };
+  if ("error" in cc) return { error: `Cc: ${cc.error}` };
   const extra = await staffFiles(form);
   if ("error" in extra) return { error: extra.error };
 
-  const result = await sendCustomerEmail({ to, subject, body, sentBy: { name: admin.name, email: admin.email }, context: { type, id }, attachments: [...(attachments ?? []), ...extra.attachments], files: extra.files });
+  const result = await sendCustomerEmail({ to, alsoTo: alsoTo.list, cc: cc.list, subject, body, sentBy: { name: admin.name, email: admin.email }, context: { type, id }, attachments: [...(attachments ?? []), ...extra.attachments], files: extra.files });
   if ("error" in result) return { error: result.error };
   if (type === "enquiry") await addEnquiryNote(id, `Emailed customer: “${subject}”`, admin.name || admin.email, "email");
   if (billing && attachments) {
     // Sending the PDF moves a draft to "sent"; later sends are logged as re-sends.
     const label = billing.kind === "quote" ? "Quote" : "Invoice";
-    await setBillingStatus(billing.id, billing.status === "draft" ? { status: "sent", sentAt: true } : {}, admin.name || admin.email, `${billing.status === "draft" ? "Sent" : "Re-sent"} to ${to}`);
+    await setBillingStatus(billing.id, billing.status === "draft" ? { status: "sent", sentAt: true } : {}, admin.name || admin.email, `${billing.status === "draft" ? "Sent" : "Re-sent"} to ${[to, ...alsoTo.list].join(", ")}${cc.list.length ? ` (cc ${cc.list.join(", ")})` : ""}`);
     if (billing.enquiryId) await addEnquiryNote(billing.enquiryId, `${label} ${billing.number} emailed to the customer`, admin.name || admin.email, "email").catch(() => undefined);
   }
   refresh();
-  return { ok: emailMode() === "log" ? `Dev mode: email to ${to} written to the server log (not sent).` : `Sent to ${to}.`, sentAt: Date.now() };
+  const everyone = [to, ...alsoTo.list, ...cc.list.map((item) => `${item} (cc)`)].join(", ");
+  return { ok: emailMode() === "log" ? `Dev mode: email to ${everyone} written to the server log (not sent).` : `Sent to ${everyone}.`, sentAt: Date.now() };
 }
 
 export type SyncResult = { ok?: string; error?: string; checkedAt?: number } | null;
