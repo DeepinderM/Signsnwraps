@@ -5,8 +5,8 @@ import { PDFDocument, PDFName, PDFString, StandardFonts, rgb, type PDFFont, type
 import { discountLabel, formatDate, nextDueStage, type BillingDoc, type BillingSettings } from "@/lib/billing";
 import { getStripe } from "@/lib/stripe";
 import { NON_REFUNDABLE_NOTE } from "@/lib/payment-methods";
-import { rollUsage } from "@/lib/catalog-types";
-import { describeJobBill, panelName, panelsForSet, planAcpJob } from "@/lib/acp-panels";
+import { isCatalogImage, rollUsage } from "@/lib/catalog-types";
+import { acpSizesOf, describeJobBill, describeSizes, panelName, panelsForSet, planAcpSigns, signNumbers } from "@/lib/acp-panels";
 
 // A4 quote / tax invoice PDF. Australian tax invoices need: "Tax invoice", the seller's name and ABN,
 // issue date, a description of each item with quantity and price, the GST amount and total, and the
@@ -28,6 +28,15 @@ export async function renderBillingPdf(doc: BillingDoc, settings: BillingSetting
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const logo = await readFile(join(process.cwd(), "Assets/logo-black-blue.png")).then((bytes) => pdf.embedPng(bytes)).catch(() => null);
+  // Pictures of chosen options (e.g. a tray truck layout): read from public/, or fetched from the site if the file isn't bundled.
+  const pictures = new Map<string, Awaited<ReturnType<typeof pdf.embedJpg>>>();
+  for (const path of new Set(doc.items.map((item) => item.image).filter(isCatalogImage))) {
+    const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+    const bytes = await readFile(join(process.cwd(), "public", path)).catch(() => site ? fetch(`${site}${path}`).then((response) => response.ok ? response.arrayBuffer() : null).catch(() => null) : null);
+    if (!bytes) continue;
+    const image = await (/\.png$/.test(path) ? pdf.embedPng(bytes) : pdf.embedJpg(bytes)).catch(() => null);
+    if (image) pictures.set(path, image);
+  }
 
   // Standard PDF fonts only cover Latin-1 (WinAnsi); swap anything else so a stray emoji can't break the PDF.
   const supported = new Map<string, boolean>();
@@ -101,7 +110,9 @@ export async function renderBillingPdf(doc: BillingDoc, settings: BillingSetting
   for (const item of doc.items) {
     const lines = wrap(item.description || "Item", regular, 9.5, cols.qty - cols.desc - 40);
     const codeLine = item.code ? `Code: ${item.code}` : "";
-    ensure((lines.length + (item.code ? 1 : 0)) * 12 + 10, tableHeader);
+    const picture = item.image ? pictures.get(item.image) : undefined;
+    const pictureWidth = Math.min(210, cols.qty - cols.desc - 40), pictureHeight = picture ? (picture.height / picture.width) * pictureWidth : 0;
+    ensure((lines.length + (item.code ? 1 : 0)) * 12 + 10 + (picture ? pictureHeight + 8 : 0), tableHeader);
     const line = Math.round(item.qty * item.unitCents);
     lines.forEach((value, index) => text(value, cols.desc, y - index * 12));
     if (codeLine) text(codeLine, cols.desc, y - lines.length * 12, { size: 8.5, color: BLUE, font: bold });
@@ -110,6 +121,7 @@ export async function renderBillingPdf(doc: BillingDoc, settings: BillingSetting
     text(item.gst && settings.gstRegistered ? money(Math.round(line * 0.1)) : "—", cols.gst, y, { align: "right", color: BODY });
     text(money(line), cols.amount, y, { align: "right", font: bold });
     y -= (lines.length + (codeLine ? 1 : 0)) * 12 + 8;
+    if (picture) { page.drawImage(picture, { x: cols.desc, y: y - pictureHeight + 6, width: pictureWidth, height: pictureHeight }); y -= pictureHeight + 6; }
     page.drawLine({ start: { x: M, y: y + 3 }, end: { x: W - M, y: y + 3 }, thickness: 0.6, color: LINE });
   }
 
@@ -206,23 +218,28 @@ export async function renderBillingPdf(doc: BillingDoc, settings: BillingSetting
   if (acpLines.length) {
     const cellWidth = (W - 2 * M - 20) / 2;
     // Height of a line's first row of sheet drawings, so headings never get stranded at the bottom of a page.
-    const firstRowHeight = (job: NonNullable<ReturnType<typeof planAcpJob>>) => {
+    const firstRowHeight = (job: NonNullable<ReturnType<typeof planAcpSigns>>) => {
       const dims = job.sheets.slice(0, 2).map((sheet) => ({ w: Math.max(sheet.panel.widthMm, sheet.panel.heightMm), h: Math.min(sheet.panel.widthMm, sheet.panel.heightMm) }));
       const scale = Math.min(...dims.map((d) => cellWidth / d.w));
       return Math.max(...dims.map((d) => d.h * scale)) + 34;
     };
-    const firstJob = planAcpJob(acpLines[0].acp!.widthMm, acpLines[0].acp!.heightMm, acpLines[0].acp!.signs ?? Math.max(1, Math.round(acpLines[0].qty)), panelsForSet(acpLines[0].acp!.panelSet));
+    const firstJob = planAcpSigns(acpSizesOf(acpLines[0].acp!, acpLines[0].qty), panelsForSet(acpLines[0].acp!.panelSet));
     ensure(16 + 29 + (firstJob ? firstRowHeight(firstJob) : 40));
     text("HOW YOUR PANELS ARE CUT", M, y, { font: bold, size: 8.5, color: BLUE }); y -= 16;
     const PIECE = [rgb(0.75, 0.9, 0.98), rgb(0.79, 0.94, 0.85), rgb(0.99, 0.89, 0.77), rgb(0.89, 0.85, 0.98), rgb(0.98, 0.84, 0.86), rgb(0.85, 0.95, 0.97)];
     const OFFCUT = rgb(1, 0.957, 0.898);
     for (const item of acpLines) {
       const acp = item.acp!;
-      const job = planAcpJob(acp.widthMm, acp.heightMm, acp.signs ?? Math.max(1, Math.round(item.qty)), panelsForSet(acp.panelSet));
+      const job = planAcpSigns(acpSizesOf(acp, item.qty), panelsForSet(acp.panelSet));
       if (!job) continue;
       ensure(29 + firstRowHeight(job));
-      text(`${item.description.split("\n")[0]} · ${job.qty} x ${acp.widthMm} x ${acp.heightMm} mm`, M, y, { font: bold, size: 9.5 }); y -= 13;
-      text(`${job.count} sheet${job.count === 1 ? "" : "s"}: ${describeJobBill(job)}${job.assembly ? ` · each sign made from ${job.assembly.count} joined pieces` : ""}`, M, y, { size: 8.5, color: BODY }); y -= 16;
+      text(`${item.description.split("\n")[0]} · ${describeSizes(job.sizes)}`, M, y, { font: bold, size: 9.5 }); y -= 13;
+      const joined = job.sizes.length > 1
+        ? signNumbers(job.sizes).flatMap((size, index) => job.assemblies[index] ? [`${size.label} (${size.widthMm} x ${size.heightMm}) made from ${job.assemblies[index]!.count} joined pieces`] : [])
+        : job.assembly ? [`each sign made from ${job.assembly.count} joined pieces`] : [];
+      text(`${job.count} sheet${job.count === 1 ? "" : "s"}: ${describeJobBill(job)}${joined.length ? ` · ${joined.join(" · ")}` : ""}`, M, y, { size: 8.5, color: BODY }); y -= 13;
+      if (job.sizes.length > 1) { text(`Signs: ${signNumbers(job.sizes).map((size) => `${size.label} = ${size.widthMm} x ${size.heightMm} mm`).join(" · ")}`, M, y, { size: 8.5, color: BODY }); y -= 13; }
+      y -= 3;
       const cellW = (W - 2 * M - 20) / 2;
       for (let index = 0; index < job.sheets.length; index += 2) {
         const pair = job.sheets.slice(index, index + 2);

@@ -18,7 +18,8 @@ export type RollDetails = { widthMm: number; heightMm: number; rollWidthMm: numb
  * A quote/invoice line. `code` is the product code everyone reads (e.g. 3DL-LF-H300-D45-ACR-ALU-PVC), shown to the
  * client and production; `production` is build instructions for the job sheet only (never shown to the client).
  */
-export type LineItem = { description: string; qty: number; unitCents: number; gst: boolean; roll?: RollDetails; code?: string; production?: string; acp?: { widthMm: number; heightMm: number; signs?: number; showDiagram?: boolean; panelSet?: string } };
+export type LineItem = { description: string; qty: number; unitCents: number; gst: boolean; roll?: RollDetails; code?: string; production?: string;
+  /** Picture of the chosen option (from the catalog, /media/catalog/…), shown to the client online and on the PDF. */ image?: string; acp?: { widthMm: number; heightMm: number; signs?: number; showDiagram?: boolean; panelSet?: string; more?: { widthMm: number; heightMm: number; qty: number }[] } };
 // Discount helpers live in billing-discount.ts so the browser-side quote editor can use them too.
 import { discountAmount, type Discount } from "./billing-discount";
 export { discountAmount, discountLabel, type Discount } from "./billing-discount";

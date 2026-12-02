@@ -147,10 +147,15 @@ export const describeBill = (plan: AcpPlan) => plan.bill.map((entry) => `${entry
 export type AcpPiece = { id: string; sign: number; widthMm: number; heightMm: number };
 export type AcpPlacement = { piece: AcpPiece; x: number; y: number; w: number; h: number; rotated: boolean };
 export type AcpSheet = { panel: AcpPanel; placements: AcpPlacement[] };
+/** One size of sign in a job, and how many of it. */
+export type AcpSignSize = { widthMm: number; heightMm: number; qty: number };
 export type AcpJob = {
+  /** qty is the total number of signs; widthMm / heightMm / assembly describe the first size. */
   qty: number; widthMm: number; heightMm: number;
   /** How one sign is assembled from pieces (null when the sign is a single piece). */
   assembly: AcpPlan | null;
+  /** Every size in the job (signs are numbered across them in order: S1, S2…) and how each is assembled. */
+  sizes: AcpSignSize[]; assemblies: (AcpPlan | null)[];
   sheets: AcpSheet[];
   costCents: number; count: number;
   bill: { panel: AcpPanel; qty: number }[];
@@ -233,11 +238,21 @@ function pack(pieces: AcpPiece[], choose: (piece: AcpPiece) => AcpPanel, panels:
 
 const toJobSheets = (sheets: OpenSheet[]): AcpSheet[] => sheets.map((sheet) => ({ panel: sheet.panel, placements: sheet.placements }));
 
+/** Most sizes on one ACP line. */
+export const MAX_ACP_SIZES = 10;
+
 /** Cheapest way to make `qty` signs of width × height from ACP sheets, sharing offcut between pieces. */
 export function planAcpJob(widthMm: number, heightMm: number, qty = 1, panels: AcpPanel[] = ACP_PANELS): AcpJob | null {
-  if (!(qty >= 1 && qty <= 200) || !planAcp(widthMm, heightMm, panels)) return null;
-  const { assembly } = signPieces(widthMm, heightMm, 1, panels);
-  const pieces = Array.from({ length: qty }, (_, index) => signPieces(widthMm, heightMm, index + 1, panels).pieces).flat();
+  return planAcpSigns([{ widthMm, heightMm, qty }], panels);
+}
+
+/** Cheapest way to make signs of several sizes together: every piece of every sign shares the sheets and offcut. */
+export function planAcpSigns(sizes: AcpSignSize[], panels: AcpPanel[] = ACP_PANELS): AcpJob | null {
+  const qty = sizes.reduce((sum, size) => sum + size.qty, 0);
+  if (!sizes.length || sizes.length > MAX_ACP_SIZES || !(qty >= 1 && qty <= 200) || sizes.some((size) => !(size.qty >= 1) || !planAcp(size.widthMm, size.heightMm, panels))) return null;
+  const assemblies = sizes.map((size) => signPieces(size.widthMm, size.heightMm, 1, panels).assembly);
+  let sign = 0;
+  const pieces = sizes.flatMap((size) => Array.from({ length: size.qty }, () => signPieces(size.widthMm, size.heightMm, ++sign, panels).pieces).flat());
   const fitting = (piece: AcpPiece) => panels.filter((panel) => fits(panel, piece.widthMm, piece.heightMm));
   const choosers: ((piece: AcpPiece) => AcpPanel)[] = [
     (piece) => fitting(piece).sort((a, b) => a.priceCents - b.priceCents)[0],
@@ -254,9 +269,24 @@ export function planAcpJob(widthMm: number, heightMm: number, qty = 1, panels: A
   const sheets = candidates[0];
   const bill = panels.map((panel) => ({ panel, qty: sheets.filter((sheet) => sheet.panel === panel).length })).filter((entry) => entry.qty);
   return {
-    qty, widthMm, heightMm, assembly, sheets, costCents: cost(sheets), count: sheets.length, bill,
-    panelAreaM2: sheets.reduce((sum, sheet) => sum + sheet.panel.widthMm * sheet.panel.heightMm, 0) / 1e6, signAreaM2: (qty * widthMm * heightMm) / 1e6,
+    qty, widthMm: sizes[0].widthMm, heightMm: sizes[0].heightMm, assembly: assemblies[0], sizes, assemblies, sheets, costCents: cost(sheets), count: sheets.length, bill,
+    panelAreaM2: sheets.reduce((sum, sheet) => sum + sheet.panel.widthMm * sheet.panel.heightMm, 0) / 1e6,
+    signAreaM2: sizes.reduce((sum, size) => sum + size.qty * size.widthMm * size.heightMm, 0) / 1e6,
   };
+}
+
+/** The sizes on a quote line's ACP details: the main size (× signs) plus any extra sizes. */
+export function acpSizesOf(acp: { widthMm: number; heightMm: number; signs?: number; more?: AcpSignSize[] }, lineQty: number): AcpSignSize[] {
+  return [{ widthMm: acp.widthMm, heightMm: acp.heightMm, qty: acp.signs ?? Math.max(1, Math.round(lineQty)) }, ...(acp.more ?? [])];
+}
+
+/** "2 x 2025 x 440 mm + 1 x 4500 x 640 mm" */
+export const describeSizes = (sizes: AcpSignSize[]) => sizes.map((size) => `${size.qty} x ${size.widthMm} x ${size.heightMm} mm`).join(" + ");
+
+/** Which sign numbers belong to which size: "S1–S2: 2025 × 440 mm · S3: 4500 × 640 mm". */
+export function signNumbers(sizes: AcpSignSize[]) {
+  let at = 0;
+  return sizes.map((size) => { const first = at + 1; at += size.qty; return { ...size, first, last: at, label: first === at ? `S${first}` : `S${first}–S${at}` }; });
 }
 
 export const describeJobBill = (job: Pick<AcpJob, "bill">) => job.bill.map((entry) => `${entry.qty} x ${panelName(entry.panel)}`).join(" + ");

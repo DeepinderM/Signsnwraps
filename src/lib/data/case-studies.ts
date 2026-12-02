@@ -25,6 +25,8 @@ export type CaseStudy = {
   featured: CaseImage;
   /** Where to anchor the hero crop (CSS object-position), e.g. "center 25%" when the sign sits high in a portrait photo. */
   heroPosition?: string;
+  /** A promise shown as a highlighted callout right after the snapshot, e.g. a written warranty: badge, title, intro, points. */
+  promise?: { badge: string; title: string; intro: string; points: { label: string; text: string }[] };
   /** How the client found us and how the job began, as short numbered steps (shown before the challenge). */
   journey?: { title: string; intro: string; steps: { label: string; text: string }[] };
   challenge: { title: string; paragraphs: string[]; needs: string[]; before: CaseImage[] };
@@ -59,6 +61,8 @@ const len = "/media/case-studies/lentils-indian-cuisine-armstrong-creek";
 const dan = "/media/case-studies/dans-seafood-outlet-williamstown";
 const ssg = "/media/case-studies/southern-services-group-ute-fleet";
 const acl = "/media/case-studies/a-class-fencing-ute-signage";
+const ck = "/media/case-studies/country-kids-learning-center-ravenhall";
+const fg = "/media/case-studies/feelgood-australia-laverton-north";
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -714,6 +718,203 @@ export const caseStudies: CaseStudy[] = [
     ],
     reels: [],
     cta: { title: "Turn your ute into a mobile billboard", text: "Whether it's one new ute or your whole fleet, book a free consultation. We'll measure your vehicle and show you a mockup of your signage before anything is printed." },
+  },
+  {
+    slug: "country-kids-learning-center-ravenhall-signage",
+    title: "Country Kids Learning Center: Welcoming Signage for a Ravenhall Early Learning Centre",
+    seoTitle: "Childcare Centre Signage Ravenhall | Country Kids Case Study",
+    metaDescription: "A 7.35 m ACP building sign, gate and fence panels and a 3D reception logo for Country Kids Learning Center, a not-for-profit early learning centre in Ravenhall.",
+    summary: "Country Kids Learning Center is a not-for-profit early learning centre at 3 Nexus Street, Ravenhall, caring for children from 6 weeks to 6 years. Signs N' Wraps and our signage partner Quick Signage delivered four signs: a 7350 x 1200 mm ACP building sign, a 480 x 1200 mm information panel on the timber fence, a 970 x 500 mm gate sign and a 2400 x 580 mm 3D raised PVC logo on the reception counter.",
+    client: "Country Kids Learning Center",
+    industry: "Early childhood education and care (not-for-profit)",
+    location: "3 Nexus Street, Ravenhall VIC 3023",
+    service: "Design, mockups, print and installation",
+    signageTypes: "ACP building sign, fence panel and gate sign; 3D raised PVC reception logo",
+    snapshot: [
+      ["Client", "Country Kids Learning Center"], ["Industry", "Early childhood education and care (not-for-profit)"], ["Location", "3 Nexus Street, Ravenhall VIC 3023"],
+      ["Scope", "Building sign, fence panel, gate sign, reception logo"], ["Materials", "ACP with full-colour print and laminate; 16 mm raised PVC"],
+      ["Service", "Design, mockups, print and installation"],
+    ],
+    highlights: [["7.35 m", "ACP building sign"], ["4", "signs, inside and out"], ["Ravenhall", "not-for-profit early learning centre"]],
+    published: "2026-11-30",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Commercial signage",
+    tags: ["signs", "signage", "printing"],
+    services: ["ACP building sign (7350 x 1200 mm)", "ACP information panel on fence (480 x 1200 mm)", "ACP gate sign (970 x 500 mm)", "3D raised PVC reception logo (2400 x 580 mm)", "Design, print and installation"],
+    featured: { src: `${ck}/country-kids-learning-center-ravenhall-acp-building-sign.webp`, alt: "Country Kids Learning Center ACP building sign on the facade of the Ravenhall early learning centre", width: 1600, height: 1200 },
+    heroPosition: "center 40%",
+    challenge: {
+      title: "The challenge: helping families find, and feel at home in, a new centre",
+      paragraphs: [
+        "Country Kids offers long day care and funded kinder across seven rooms, with a strong focus on connection to Country and the belief that every child belongs.",
+        "The centre's building was a large, plain white wall facing the car park, with no name on it. Inside, the navy reception counter was the first thing families saw, but it carried no branding. Country Kids needed signage that would:",
+      ],
+      needs: ["tell families and passers-by exactly where the centre is", "welcome parents at the gate with the centre's name and contact details", "share the centre's quality commitments with families", "make the reception feel warm, branded and professional"],
+      before: [
+        { src: `${ck}/country-kids-ravenhall-blank-building-wall-before-signage.webp`, alt: "Blank white wall of the Country Kids building in Ravenhall before signage", width: 1115, height: 1411 },
+        { src: `${ck}/country-kids-reception-counter-before-3d-logo.webp`, alt: "Navy reception counter at Country Kids before the 3D logo was added", width: 966, height: 550 },
+      ],
+    },
+    mockups: {
+      title: "Design and mockups",
+      intro: "We prepared a mockup for every sign on photos of the real site, so the team could see each one in place before anything was made. Every design uses the Country Kids royal blue and white branding, with the \"CK\" logo and playful children's figures.",
+      images: [
+        { src: `${ck}/country-kids-acp-wall-sign-mockup-7350x1200.webp`, alt: "Mockup of the 7350 x 1200 mm Country Kids ACP building sign", ...mock },
+        { src: `${ck}/country-kids-acp-fence-panel-mockup-480x1200.webp`, alt: "Mockup of the 480 x 1200 mm Country Kids information panel on the timber fence", ...mock },
+        { src: `${ck}/country-kids-gate-sign-mockup-970x500.webp`, alt: "Mockup of the 970 x 500 mm Country Kids gate sign", ...mock },
+        { src: `${ck}/country-kids-3d-pvc-reception-logo-mockup.webp`, alt: "Mockup of the 3D PVC Country Kids logo on the reception counter", ...mock },
+      ],
+    },
+    specs: {
+      title: "Sign specifications",
+      columns: ["Sign", "Size (W x H)", "Construction", "Location"],
+      rows: [
+        ["Building sign", "7350 x 1200 mm", "ACP, full-colour print with laminate", "Main building wall, facing the car park"],
+        ["Information panel", "480 x 1200 mm", "ACP, full-colour print with laminate", "Timber slat fence at the entrance"],
+        ["Gate sign", "970 x 500 mm", "ACP, full-colour print with laminate", "Entry gate"],
+        ["Reception logo", "2400 x 580 mm", "16 mm raised PVC, full-colour print with laminate", "Front of reception counter"],
+      ],
+      note: "All prints are full colour (CMYK) on polymeric hi-tack vinyl with a polymeric over-laminate, so the signs stay bright through Melbourne's sun and rain.",
+    },
+    result: {
+      title: "The result: a centre families can find and feel welcome in",
+      paragraphs: ["The 7.35 m building sign now names Country Kids Learning Center and its not-for-profit kindergarten across the full width of the wall. The gate sign shows the centre's name, address and contact details. The fence panel lists the centre's commitments to families, from children's health and safety to collaborative partnerships with families and communities. Inside, the white 3D logo stands out sharply against the navy reception counter."],
+      after: [
+        { src: `${ck}/country-kids-ravenhall-gate-sign.webp`, alt: "Country Kids Learning Center gate sign with address and contact details", width: 1600, height: 1200 },
+        { src: `${ck}/childcare-centre-acp-information-sign-ravenhall.webp`, alt: "Country Kids information panel on the timber fence listing the centre's quality commitments", width: 1200, height: 1600 },
+        { src: `${ck}/country-kids-3d-reception-counter-logo.webp`, alt: "White 3D raised PVC Country Kids logo on the navy reception counter", width: 1209, height: 670 },
+      ],
+    },
+    // Draft: waiting for Shveta's approval before it appears on the site.
+    quote: { text: "Our building had no name on it, and families sometimes struggled to find us. The team showed us mockups of every sign on photos of our centre, so we knew exactly what we were getting. Now the big sign is the first thing parents see, and the 3D logo makes our reception feel welcoming and professional. Friendly, easy to work with, and the quality is excellent.", name: "Shveta Sharma", role: "Manager, Country Kids Learning Center", approved: false },
+    why: {
+      title: "Why this signage works for a childcare centre",
+      points: [
+        { label: "Easy to find.", text: "A large building sign helps new families and visitors find the centre the first time." },
+        { label: "Information at the gate.", text: "Parents see the centre's details and values before they walk in." },
+        { label: "A welcoming first impression.", text: "A branded reception tells families the centre is professional and cared for." },
+        { label: "Built for a child-safe site.", text: "Flat ACP panels and raised PVC are durable, with no exposed hardware at child height." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage. For Country Kids Learning Center, the two teams worked together on the mockups, printing and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "What signage does a childcare centre need?", answer: "Most childcare centres and kindergartens need a large building sign families can see from the street and car park, a sign at the gate or entrance with the address and contact details, information panels for parents, and branded signage inside, such as a reception logo." },
+      { question: "What is the best material for outdoor childcare signs?", answer: "ACP (aluminium composite panel) with a full-colour printed vinyl and protective laminate is a popular choice. It is rigid, weatherproof, has no sharp edges once finished, and keeps colours bright for years. Country Kids Learning Center's outdoor signs all use this build." },
+      { question: "What is a 3D PVC reception logo?", answer: "A 3D PVC logo is cut from solid PVC sheet and fixed to the wall or counter so it stands out from the surface. Country Kids' reception logo is 16 mm raised PVC, 2400 mm wide and 580 mm high, on the front of the navy reception counter." },
+      { question: "Do you make signage for not-for-profit organisations?", answer: "Yes. We work with not-for-profits, schools, kindergartens and community organisations, and we show mockups of every sign on photos of the real site so the budget goes exactly where it has the most impact." },
+      { question: "Do you install signage in Ravenhall and Melbourne's west?", answer: "Yes. Ravenhall is close to our Laverton North store, and we design, print and install signage across Melbourne's west, working with our signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Opening or rebranding a childcare centre?", text: "Book a free signage consultation and see mockups of every sign on photos of your own centre before anything is made." },
+  },
+  {
+    slug: "feelgood-australia-laverton-north-building-sign",
+    title: "Feelgood Australia: A Locally Made Building Sign, Backed by a 5-Year Written Warranty",
+    seoTitle: "Warehouse Building Sign Laverton North | 5-Year Warranty",
+    metaDescription: "A 5 x 2 m ACP building sign with 3D PVC letters for Feelgood Australia in Laverton North. Made locally and backed by our 5-year written warranty.",
+    summary: "Feelgood Australia needed a building sign for its warehouse at Factory 4, 32/34 Little Boundary Road, Laverton North. Signs N' Wraps and our signage partner Quick Signage designed, manufactured and installed a 5000 x 2000 mm ACP sign with 3D raised letters in 20 mm PVC, colour-matched to the Feelgood brand. The sign is made locally and backed by our 5-year written warranty.",
+    client: "Feelgood Australia",
+    industry: "Wellness and home products",
+    location: "Factory 4, 32/34 Little Boundary Road, Laverton North VIC 3026",
+    service: "Design, mockup, local manufacture and installation",
+    signageTypes: "ACP panel with 3D raised PVC letters",
+    snapshot: [
+      ["Client", "Feelgood Australia"], ["Industry", "Wellness and home products"], ["Location", "Factory 4, 32/34 Little Boundary Road, Laverton North VIC 3026"],
+      ["Sign", "5000 x 2000 mm ACP panel with 3D raised PVC letters"], ["Warranty", "5-year written warranty"],
+      ["Service", "Design, mockup, local manufacture and installation"],
+    ],
+    highlights: [["5 x 2 m", "ACP building sign"], ["5-year", "written warranty"], ["Laverton North", "warehouse"]],
+    published: "2026-11-30",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Commercial signage",
+    tags: ["signs", "signage"],
+    services: ["ACP building sign (5000 x 2000 mm)", "3D raised 20 mm PVC letters", "Design, manufacture and installation"],
+    featured: { src: `${fg}/feelgood-australia-3d-pvc-letter-sign-laverton-north.webp`, alt: "Feelgood Australia 3D PVC letter sign on an ACP panel on a Laverton North warehouse", width: 1600, height: 1200 },
+    heroPosition: "center 55%",
+    promise: {
+      badge: "5-year written warranty",
+      title: "5-year written warranty, with local support",
+      intro: "Every business wants a sign that lasts. For Feelgood Australia, we put that promise in writing.",
+      points: [
+        { label: "5-year written warranty", text: "on the building sign." },
+        { label: "Made locally.", text: "We manufacture our signs ourselves, not overseas, so we control the materials and the quality." },
+        { label: "Support close by.", text: "If the sign ever needs attention, our team can inspect, repair or replace parts quickly, without waiting on an overseas supplier." },
+        { label: "Neighbours, literally.", text: "Feelgood Australia is in Laverton North, the same suburb as our store." },
+      ],
+    },
+    challenge: {
+      title: "The challenge: a big wall and no name",
+      paragraphs: [
+        "Feelgood Australia makes wheat heat bags, microwavable plush animals, eye masks and hot water bottles for home and travel. Their Laverton North warehouse is a tall, grey tilt-up building, and its facade had no branding at all. Visitors, couriers and drivers had no easy way to spot the business from the road.",
+        "Feelgood needed a sign that would:",
+      ],
+      needs: ["clearly name the business from the street and car park", "match the brand's soft, warm colours exactly", "suit the tilt-up concrete panels of the building", "last for years without fading or failing"],
+      before: [
+        { src: `${fg}/feelgood-australia-laverton-north-warehouse-before-signage.webp`, alt: "Feelgood Australia's Laverton North warehouse before signage", width: 1448, height: 1086 },
+        { src: `${fg}/feelgood-australia-blank-facade-close-up-before-sign.webp`, alt: "Blank tilt-up facade of the Feelgood Australia warehouse before the sign", width: 1448, height: 1086 },
+      ],
+    },
+    mockups: {
+      title: "Design and mockup",
+      intro: "We measured the facade and prepared a detailed mockup showing the sign's exact size and layout before anything was made. The \"FEELGOOD\" lettering spans 4110 mm at 388 mm high, with \"AUSTRALIA\" underneath at 1845 mm wide and 145 mm high, centred on a 5000 x 2000 mm panel.",
+      images: [{ src: `${fg}/feelgood-australia-3d-sign-mockup-5000x2000.webp`, alt: "Mockup of the 5000 x 2000 mm Feelgood Australia 3D sign with letter sizes", ...mock }],
+    },
+    specs: {
+      title: "Sign specifications",
+      columns: ["Detail", "Specification"],
+      rows: [
+        ["Overall size", "5000 mm (W) x 2000 mm (H)"],
+        ["Background", "ACP panel with vinyl, colour code C4 M4 Y7 K0"],
+        ["Letters", "3D raised, 20 mm black PVC"],
+        ["Letter faces", "Covered in vinyl, colour code 4975C"],
+        ["\"FEELGOOD\" lettering", "4110 mm wide x 388 mm high"],
+        ["\"AUSTRALIA\" lettering", "1845 mm wide x 145 mm high"],
+        ["Illumination", "Non-illuminated"],
+        ["Warranty", "5-year written warranty"],
+      ],
+    },
+    production: {
+      title: "Local manufacture and installation",
+      intro: "The sign was made locally. We cut the letters from 20 mm black PVC, covered their faces in colour-matched vinyl and mounted them on the ACP panel, which was wrapped in vinyl matched to the Feelgood brand colour. The black PVC edges give each letter a crisp outline and real depth.",
+      paragraphs: ["Our team then installed the sign high on the tilt-up facade, centred between the building's recessed panels."],
+    },
+    result: {
+      title: "The result: a warehouse that's easy to find",
+      paragraphs: ["Feelgood Australia's warehouse now carries its name clearly across the front of the building. The warm, off-white panel stands out against the grey concrete, and the raised letters read cleanly from the street. Because the sign is made locally and covered by a 5-year written warranty, Feelgood knows exactly who to call if it ever needs attention."],
+      after: [
+        { src: `${fg}/feelgood-australia-warehouse-building-sign.webp`, alt: "Feelgood Australia warehouse building sign in Laverton North", width: 1600, height: 1200 },
+        { src: `${fg}/feelgood-australia-acp-sign-3d-letters-close-up.webp`, alt: "Close-up of Feelgood Australia 3D PVC letters on an ACP panel", width: 1600, height: 1200 },
+      ],
+    },
+    // Draft: waiting for Frank's approval before it appears on the site.
+    quote: { text: "We wanted a sign that looked right and would last. The team showed us a mockup with every measurement, matched our brand colours exactly and installed it without any fuss. Knowing it's made locally and backed by a 5-year written warranty gives us real peace of mind, and they're just down the road if we ever need them.", name: "Frank Fotia", role: "Operations Manager, Feelgood Australia", approved: false },
+    why: {
+      title: "Why a locally made sign with a warranty matters",
+      points: [
+        { label: "Peace of mind in writing.", text: "A 5-year written warranty means you know exactly what's covered." },
+        { label: "Faster support.", text: "Local manufacture means repairs and replacement parts don't depend on overseas shipping." },
+        { label: "Quality you can trace.", text: "We choose the materials and build the sign ourselves." },
+        { label: "Easy to expand.", text: "If you add another site, we can match your existing sign exactly." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage. For Feelgood Australia, the two teams worked together on the mockup, manufacture and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "Do your signs come with a warranty?", answer: "Yes. Feelgood Australia's building sign is covered by a 5-year written warranty. Because we manufacture locally, if anything ever needs attention we can inspect it, repair it or replace parts quickly, without waiting on an overseas supplier." },
+      { question: "Why choose a locally made sign?", answer: "A locally made sign is built to suit Melbourne's weather, made from materials we know, and supported by a team that can come back to site. If you ever need a repair, a new panel or a matching sign for another site, the people who made it are close by." },
+      { question: "What is the best sign for a warehouse or factory?", answer: "For most warehouses, a large ACP panel with raised 3D letters works well. The panel gives a clean, high-contrast background on a concrete or tilt-up wall, and the raised letters add depth so the name reads clearly from the street and car park." },
+      { question: "Can you match a sign to our exact brand colours?", answer: "Yes. For Feelgood Australia we matched the panel to colour code C4 M4 Y7 K0 and covered the faces of the 20 mm black PVC letters in vinyl matched to colour 4975C, so the sign matches their brand exactly." },
+      { question: "Do you install building signage in Laverton North?", answer: "Yes. Our store is in Laverton North, so we design, manufacture and install building signage for warehouses and businesses across Laverton North and Melbourne's west, working with our signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Want a sign that's built to last?", text: "Book a free signage consultation. We'll measure your building, show you a mockup and give you a locally made sign backed by a written warranty." },
   },
 ];
 

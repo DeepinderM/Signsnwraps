@@ -33,8 +33,7 @@ export const colourFilms = [
 export const kitCategories = [
   { slug: "colour", title: "Colour PPF kits", description: "Make a statement with coloured protection film, cut for selected panels and vehicle patterns.", count: "Colour range" },
   { slug: "universal", title: "Universal protection", description: "Useful protection pieces for common contact points across a broad range of vehicles.", count: "Universal fit" },
-  { slug: "replacement-panels", title: "Replacement panels", description: "Replace an individual piece when a panel needs a refresh or a previous kit needs a repair.", count: "Single panels" },
-  { slug: "tools", title: "Tools & care", description: "Squeegees, application essentials and aftercare to support a considered installation.", count: "Install essentials" },
+  // Replacement panels and Tools & care are hidden from the shop for now (see HIDDEN_CATEGORIES in lib/shop/catalog.ts).
 ];
 
 export function getMake(slug: string) { return vehicleMakes.find((make) => make.slug === slug); }

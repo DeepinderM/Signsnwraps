@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { formatDate, type BillingCustomer, type BillingSettings } from "@/lib/billing";
 import { decodeLetterCode, frontLitFromCode, solidFromCode } from "@/lib/letter-signs";
-import { describeJobBill, panelSetLabel, panelsForSet, planAcpJob } from "@/lib/acp-panels";
+import { acpSizesOf, describeJobBill, describeSizes, panelSetLabel, panelsForSet, planAcpSigns } from "@/lib/acp-panels";
 import type { PurchaseOrder } from "@/lib/purchase-orders";
 import { jobLines } from "@/lib/vendor-types";
 
@@ -134,8 +134,8 @@ export async function renderProductionSheetPdf(po: PurchaseOrder, customer: Bill
     if (rest.length) { w.heading("Client wording"); w.text(rest.join("\n"), M, W - 2 * M, { size: 9, color: BODY }); }
     if (line.production) { w.heading("Production notes"); w.text(line.production, M, W - 2 * M, { size: 9 }); }
     if (line.acp) {
-      const job = planAcpJob(line.acp.widthMm, line.acp.heightMm, line.acp.signs ?? Math.max(1, Math.round(line.qty)), panelsForSet(line.acp.panelSet));
-      if (job) { w.heading(`${panelSetLabel(line.acp.panelSet)} sheets`); w.text(`${line.acp.signs ?? line.qty} × ${line.acp.widthMm} × ${line.acp.heightMm} mm from ${describeJobBill(job)}`, M, W - 2 * M, { size: 9 }); }
+      const job = planAcpSigns(acpSizesOf(line.acp, line.qty), panelsForSet(line.acp.panelSet));
+      if (job) { w.heading(`${panelSetLabel(line.acp.panelSet)} sheets`); w.text(`${describeSizes(job.sizes)} from ${describeJobBill(job)}`, M, W - 2 * M, { size: 9 }); }
     }
     if (line.roll) { w.heading("Vinyl"); w.text(`${line.roll.widthMm} × ${line.roll.heightMm} mm on a ${line.roll.rollWidthMm} mm roll`, M, W - 2 * M, { size: 9 }); }
     if (line.note.trim()) { w.heading("Note from sales"); w.text(line.note.trim(), M, W - 2 * M, { size: 9, font: w.bold }); }

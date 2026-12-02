@@ -4,7 +4,7 @@ import { db } from "@/lib/firebase/admin";
 import odooSeed from "@/lib/data/catalog-seed.json";
 import extraSeed from "@/lib/data/catalog-extra.json";
 import { lightboxCatalogItems } from "@/lib/lightboxes";
-import { DEFAULT_ROLL_WIDTH_MM, type CatalogItem, type CatalogOption } from "@/lib/catalog-types";
+import { DEFAULT_ROLL_WIDTH_MM, isCatalogImage, type CatalogItem, type CatalogOption } from "@/lib/catalog-types";
 
 // Quote/invoice product catalog (Firestore `catalog`), first loaded from the Odoo export
 // (docs/finalproduct-oddo.xlsx → scripts/convert-odoo-catalog.py → src/lib/data/catalog-seed.json),
@@ -23,6 +23,7 @@ function toItem(id: string, data: FirebaseFirestore.DocumentData): CatalogItem {
     pricing: data.pricing === "roll" || data.pricing === "area-longest-side" ? "roll" : "fixed",
     rollWidthMm: Number(data.rollWidthMm) > 0 ? Number(data.rollWidthMm) : DEFAULT_ROLL_WIDTH_MM,
     code: data.code ?? "", production: data.production ?? "",
+    ...(isCatalogImage(data.image) ? { image: data.image } : {}),
   };
 }
 
@@ -54,7 +55,7 @@ export async function setCatalogItemActive(id: string, active: boolean, by: stri
 export async function importSeedCatalog(by: string, { updateExisting = false } = {}) {
   const existing = new Map((await catalog().get()).docs.map((doc) => [doc.id, doc.data()]));
   let added = 0, updated = 0, grouped = 0, retired = 0;
-  const items = seed as { id: string; name: string; category: string; subcategory?: string; priceCents: number; unit: string; pricing?: string; rollWidthMm?: number; code?: string; production?: string; description?: string; active?: boolean; options: CatalogOption[] }[];
+  const items = seed as { id: string; name: string; category: string; subcategory?: string; priceCents: number; unit: string; pricing?: string; rollWidthMm?: number; code?: string; production?: string; description?: string; image?: string; active?: boolean; options: CatalogOption[] }[];
   for (let index = 0; index < items.length; index += 400) {
     const batch = db().batch();
     for (const item of items.slice(index, index + 400)) {

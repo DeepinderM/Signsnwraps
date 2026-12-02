@@ -4,7 +4,7 @@ import { getStripe } from "@/lib/stripe";
 import { getSessionUser } from "@/lib/auth";
 import { isFirebaseConfigured } from "@/lib/firebase/admin";
 import { productsCollection, toProduct } from "@/lib/shop/products";
-import { findVariant, MAX_CART_LINES, MAX_LINE_QTY, shippingCents, splitLineId, FREE_SHIPPING_OVER_CENTS, type CartLine, type DeliveryMethod } from "@/lib/shop/catalog";
+import { findVariant, isOnSale, MAX_CART_LINES, MAX_LINE_QTY, shippingCents, splitLineId, FREE_SHIPPING_OVER_CENTS, type CartLine, type DeliveryMethod } from "@/lib/shop/catalog";
 
 function parseBody(body: unknown): { lines: CartLine[]; delivery: DeliveryMethod } | null {
   if (!body || typeof body !== "object") return null;
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   parsed.lines.forEach((line) => {
     const { productId, variantKey } = splitLineId(line.productId);
     const product = byId.get(productId) ?? null;
-    if (!product || !product.active || product.priceCents <= 0) return problems.push(`An item in your cart is no longer available.`);
+    if (!product || !isOnSale(product) || product.priceCents <= 0) return problems.push(`An item in your cart is no longer available.`);
     // Products with options are priced from the chosen option; a product's own price is only used without options.
     const variant = variantKey ? findVariant(product, variantKey) : undefined;
     if (variantKey ? !variant : product.variants.length > 0) return problems.push(`Please choose the options for ${product.name} again.`);

@@ -506,3 +506,15 @@ span.admin-status{cursor:default}
 .mail-addr-error{grid-column:2;color:#b42318;font-size:12px}
 .mail-recipients-line{margin:2px 0 0;font-size:12px;color:#5b6577;overflow-wrap:anywhere}
 @media (max-width:520px){.mail-addr{grid-template-columns:1fr}.mail-addr>label{padding-top:0}.mail-addr-error{grid-column:1}}
+
+/* Catalog option pictures (e.g. tray truck layouts) in the picker and on quote lines */
+.cat-list-image{width:96px;height:auto;flex:none;border-radius:8px;background:#e6e7e8}
+.cat-list button span{flex:1}
+.cat-detail-image{width:100%;max-width:520px;height:auto;border-radius:12px;background:#e6e7e8;border:1px solid #e2e8f0}
+.bill-line-image{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.bill-line-image img{width:220px;max-width:100%;height:auto;border-radius:10px;background:#e6e7e8;border:1px solid #e2e8f0}
+.bill-line-image small{color:#6b7684;font-size:12px}
+.bill-link-btn{border:0;background:none;color:#026BA3;font-weight:700;font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline}
+.job-picture img{display:block;width:100%;max-width:420px;height:auto;border-radius:8px;background:#e6e7e8}
+/* ACP sign form: one row per sign size */
+.acp-size-row{align-items:end}.acp-size-num{align-self:center;min-width:44px;font-size:13px;color:#026BA3}.acp-size-row .bill-remove{align-self:center}

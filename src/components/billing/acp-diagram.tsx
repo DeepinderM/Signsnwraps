@@ -1,4 +1,4 @@
-import { panelName, panelsForSet, planAcp, planAcpJob, type AcpJob, type AcpPlan } from "@/lib/acp-panels";
+import { panelName, panelsForSet, planAcp, planAcpSigns, signNumbers, type AcpJob, type AcpPlan, type AcpSignSize } from "@/lib/acp-panels";
 
 const money = (cents: number) => `$${(cents / 100).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const mm = (value: number) => `${value.toLocaleString("en-AU")} mm`;
@@ -96,16 +96,20 @@ function SheetDrawing({ sheet, index, id, showCost, maxWidthMm }: { sheet: AcpJo
 }
 
 /**
- * ACP cutting plan for a job of `qty` signs: the cheapest sheets with pieces from all signs nested onto them
- * (offcut reused), plus how each sign is assembled when it needs more than one piece.
+ * ACP cutting plan for a job: the cheapest sheets with pieces from all signs (of one or more sizes) nested onto them
+ * (offcut reused), plus how each size of sign is assembled when it needs more than one piece.
  */
-export function AcpDiagram({ widthMm, heightMm, qty = 1, job: given, showCost = true, id = "acp", panelSet }: { widthMm: number; heightMm: number; qty?: number; job?: AcpJob | null; showCost?: boolean; id?: string; panelSet?: string }) {
+export function AcpDiagram({ widthMm, heightMm, qty = 1, sizes: givenSizes, job: given, showCost = true, id = "acp", panelSet }: { widthMm: number; heightMm: number; qty?: number; sizes?: AcpSignSize[]; job?: AcpJob | null; showCost?: boolean; id?: string; panelSet?: string }) {
   const panels = panelsForSet(panelSet);
-  const job = given ?? planAcpJob(widthMm, heightMm, qty, panels);
+  const job = given ?? planAcpSigns(givenSizes ?? [{ widthMm, heightMm, qty }], panels);
   if (!job) return null;
-  const separate = (planAcp(widthMm, heightMm, panels)?.costCents ?? 0) * job.qty;
+  const sizes = job.sizes ?? [{ widthMm, heightMm, qty: job.qty }];
+  const assemblies = job.assemblies ?? [job.assembly];
+  const numbered = signNumbers(sizes);
+  const separate = sizes.reduce((sum, size) => sum + (planAcp(size.widthMm, size.heightMm, panels)?.costCents ?? 0) * size.qty, 0);
   return <figure className="acp-diagram">
-    {job.assembly && <div className="acp-section"><h4>How each sign is put together ({job.assembly.count} pieces, {job.assembly.count - 1} join{job.assembly.count > 2 ? "s" : ""})</h4><AcpAssembly widthMm={widthMm} heightMm={heightMm} plan={job.assembly} showCost={false} id={`${id}-asm`} compact /></div>}
+    {sizes.length > 1 && <p className="acp-sizes">{numbered.map((size, index) => <span key={index}><i className="rd-key" style={{ background: SIGN_COLOURS[(size.first - 1) % SIGN_COLOURS.length] }} /><b>{size.label}</b> {size.widthMm} × {size.heightMm} mm</span>)}</p>}
+    {assemblies.map((assembly, index) => assembly && <div className="acp-section" key={index}><h4>How {sizes.length > 1 ? `each ${sizes[index].widthMm} × ${sizes[index].heightMm} mm sign (${numbered[index].label})` : "each sign"} is put together ({assembly.count} pieces, {assembly.count - 1} join{assembly.count > 2 ? "s" : ""})</h4><AcpAssembly widthMm={sizes[index].widthMm} heightMm={sizes[index].heightMm} plan={assembly} showCost={false} id={`${id}-asm-${index}`} compact /></div>)}
     <div className="acp-section"><h4>Cutting plan · {job.count} sheet{job.count === 1 ? "" : "s"} for {job.qty} sign{job.qty === 1 ? "" : "s"}</h4>
       <div className="acp-sheets">{job.sheets.map((sheet, index) => <SheetDrawing key={index} sheet={sheet} index={index} id={id} showCost={showCost} maxWidthMm={Math.max(...job.sheets.map((item) => Math.max(item.panel.widthMm, item.panel.heightMm)))} />)}</div>
     </div>

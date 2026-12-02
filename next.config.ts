@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
       { source: "/media/:path*", headers: mediaCache },
     ];
   },
+  // Option pictures (e.g. tray truck layouts) are read from disk when quote/invoice PDFs are made.
+  outputFileTracingIncludes: { "/**": ["./public/media/catalog/**/*"] },
   turbopack: { root: path.resolve(process.cwd()) },
 };
 

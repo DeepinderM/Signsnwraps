@@ -2,7 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import type { DocumentData } from "firebase-admin/firestore";
 import { db, isFirebaseConfigured } from "@/lib/firebase/admin";
-import { isCategory, vehicleKitId, type Product, type ProductCategory } from "./catalog";
+import { isCategory, isOnSale, vehicleKitId, type Product, type ProductCategory } from "./catalog";
 
 export const PRODUCTS_TAG = "products";
 export const productsCollection = () => db().collection("products");
@@ -44,7 +44,7 @@ export async function getStorefrontProducts(category?: ProductCategory): Promise
   if (!isFirebaseConfigured()) return null;
   try {
     const products = await cachedProducts();
-    return products.filter((product) => product.active && (!category || product.category === category));
+    return products.filter((product) => isOnSale(product) && (!category || product.category === category));
   } catch (error) {
     console.error("Unable to load products", error);
     return null;

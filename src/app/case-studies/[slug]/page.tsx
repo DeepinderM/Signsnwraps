@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudy, type CaseImage, type CaseVideo } from "@/lib/data/case-studies";
@@ -79,6 +80,11 @@ export default async function CaseStudyPage({ params }: Props) {
       <aside className="cs-snapshot" aria-label="Project snapshot"><h2>Project snapshot</h2><dl>{snapshot.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></aside>
     </div></section>
 
+    {study.promise && <section className="section cs-promise-section"><div className="container"><div className="cs-promise">
+      <div className="cs-promise-badge" aria-hidden><ShieldCheck /><b>{study.promise.badge}</b></div>
+      <div><h2 className="heading-md">{study.promise.title}</h2><p>{study.promise.intro}</p>
+        <ul className="cs-promise-points">{study.promise.points.map((point) => <li key={point.label}><b>{point.label}</b> {point.text}</li>)}</ul></div>
+    </div></div></section>}
     {study.journey && <section className="section cs-block cs-journey-section"><div className="container">
       <span className="eyebrow">HOW IT STARTED</span><h2 className="heading-lg">{study.journey.title}</h2>
       <div className="cs-text"><p>{study.journey.intro}</p></div>

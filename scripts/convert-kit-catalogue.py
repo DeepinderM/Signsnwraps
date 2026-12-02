@@ -16,8 +16,10 @@ import json
 import math
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
+import unicodedata
 
 import openpyxl
 
@@ -323,6 +325,20 @@ LOGOS = {"gmc": "GMC/GMC logo.png", "gwm": "GWM/GWM logo.png", "holden": "Holden
          "volkswagen": "Volkswagen /volkswagen-logo.webp", "mazda": "mazda /mazda-logo.webp", "nissan": "nissan/nissan-logo.webp", "ram": "ram/RAM-logo.webp",
          "suzuki": "suzuki/suzuki-logo.webp", "toyota": "toyota/toyota-logo.webp"}
 MIN_IMAGE_PX = 1000  # smaller files in the folders aren't our renders
+# Our square product renders (1080 px WebP), each named exactly after the product. Used as the product's main picture.
+UPDATED_IMAGES = ROOT / "Assets" / "Sign wraps car images updated "
+UPDATED_ALIASES = {"Templated Bonnet Strip - To Suit BYD Shark 6 (2025 - Current)": "Signs N Wraps Bonnet Strip to suit BYD Shark 6 (2025–current)"}
+
+
+def name_key(text):
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", text).lower())
+
+
+def updated_images():
+    found = {}
+    for f in UPDATED_IMAGES.glob("*.webp") if UPDATED_IMAGES.exists() else []:
+        found[name_key(UPDATED_ALIASES.get(f.stem, f.stem))] = f
+    return found
 # Pictures that carry another business's contact details (found by text recognition): never published.
 EXCLUDED_IMAGES = {
     "Isuzu/BushWrapz Kit - To Suit Isuzu DMAX Dual Cab 2020 - 2023/4.png",
@@ -404,6 +420,7 @@ def main():
 
     products, vehicles, skipped = [], {}, collections.Counter()
     seen_ids = set()
+    updated = updated_images()
     for order, row in enumerate(rows):
         name, ptype = row["Product"], row["Product Type"] or ""
         if ptype in SKIP_TYPES or re.match(r"(?i)^free\b|sample pack|replacement panels$|^(tailgate|roof|roof strip)$", name.strip()):
@@ -476,6 +493,14 @@ def main():
         elif kind == "tool":
             srcs += [ASSETS / p for k, p in TOOL_IMAGES.items() if k in title.lower()][:1]
         images, seen = [], set()
+        main = updated.get(name_key(title))
+        if main:
+            # Already web-sized; copied as it is.
+            base = f"{fitment['make']}/{fitment['model']}/{fitment['coverage']}" if fitment else f"{category}/{slugify(title)}"
+            dest = OUT_MEDIA / f"{base}-main.webp"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(main, dest)
+            images.append(f"/media/kits/{base}-main.webp")
         for i, src in enumerate(srcs):
             if src in seen or not src.exists():
                 continue

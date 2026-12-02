@@ -10,6 +10,14 @@ export const productCategories = [
 
 export type ProductCategory = (typeof productCategories)[number]["slug"];
 
+/** Categories kept off the public shop (still listed in admin), e.g. Tools & care while it isn't sold online. */
+export const HIDDEN_CATEGORIES: readonly ProductCategory[] = ["tools", "replacement-panels"];
+export const isHiddenCategory = (slug: string) => (HIDDEN_CATEGORIES as readonly string[]).includes(slug);
+/** Categories shown in the shop's filters. */
+export const shopCategories = productCategories.filter((item) => !isHiddenCategory(item.slug));
+/** A product customers can see and buy: live and not in a hidden category. */
+export const isOnSale = (product: Pick<Product, "active" | "category">) => product.active && !isHiddenCategory(product.category);
+
 export type Product = {
   id: string;
   name: string;

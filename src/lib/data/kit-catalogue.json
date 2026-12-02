@@ -12,7 +12,7 @@
       2026,
       2025
      ],
-     "image": null,
+     "image": "/media/kits/byd/shark-6/ppf-kit-shark-6-2025-current-main.webp",
      "kits": 3
     }
    ],
@@ -27,7 +27,7 @@
      "name": "Silverado 1500",
      "body": "Ute",
      "years": [],
-     "image": null,
+     "image": "/media/kits/chevrolet/silverado-1500/ppf-kit-silverado-1500-main.webp",
      "kits": 4
     },
     {
@@ -35,7 +35,7 @@
      "name": "Silverado 2500 / 3500",
      "body": "Ute",
      "years": [],
-     "image": null,
+     "image": "/media/kits/chevrolet/silverado-2500/ppf-kit-silverado-2500-hd-main.webp",
      "kits": 2
     }
    ],
@@ -50,7 +50,7 @@
      "name": "B8",
      "body": "SUV",
      "years": [],
-     "image": null,
+     "image": "/media/kits/denza/b8/ppf-kit-b8-main.webp",
      "kits": 4
     }
    ],
@@ -65,7 +65,7 @@
      "name": "Canter",
      "body": "Ute",
      "years": [],
-     "image": null,
+     "image": "/media/kits/fuso/canter/ppf-kit-canter-2-door-wide-cab-main.webp",
      "kits": 2
     }
    ],
@@ -83,7 +83,7 @@
       2026,
       2025
      ],
-     "image": null,
+     "image": "/media/kits/ford/everest/ppf-kit-everest-tremor-2025-current-main.webp",
      "kits": 3
     },
     {
@@ -91,7 +91,7 @@
      "name": "F-150",
      "body": "Ute",
      "years": [],
-     "image": null,
+     "image": "/media/kits/ford/f-150/ppf-kit-f150-main.webp",
      "kits": 1
     },
     {
@@ -99,7 +99,7 @@
      "name": "F-250",
      "body": "Ute",
      "years": [],
-     "image": null,
+     "image": "/media/kits/ford/f-250/ppf-kit-f250-main.webp",
      "kits": 1
     },
     {
@@ -107,7 +107,7 @@
      "name": "F-350",
      "body": "Ute",
      "years": [],
-     "image": null,
+     "image": "/media/kits/ford/f-350/ppf-kit-f350-main.webp",
      "kits": 1
     },
     {
@@ -121,7 +121,7 @@
       2023,
       2022
      ],
-     "image": null,
+     "image": "/media/kits/ford/ranger/ppf-kit-ranger-next-gen-hybrid-phev-2026-current-main.webp",
      "kits": 14
     }
    ],
@@ -448,7 +448,7 @@
       2016,
       2015
      ],
-     "image": null,
+     "image": "/media/kits/nissan/navara/ppf-kit-navara-np300-king-cab-main.webp",
      "kits": 3
     },
     {
@@ -534,7 +534,7 @@
      "name": "Fortuner",
      "body": "4WD",
      "years": [],
-     "image": null,
+     "image": "/media/kits/toyota/fortuner/ppf-kit-fortuner-main.webp",
      "kits": 1
     },
     {
@@ -555,7 +555,7 @@
       2016,
       2015
      ],
-     "image": "/media/kits/toyota/hilux/toyota-side-1.webp",
+     "image": "/media/kits/toyota/hilux/ppf-kit-hilux-n90-dual-cab-workmate-2026-current-main.webp",
      "kits": 17
     },
     {
@@ -563,7 +563,7 @@
      "name": "LandCruiser 100/105 Series",
      "body": "4WD",
      "years": [],
-     "image": null,
+     "image": "/media/kits/toyota/landcruiser-100/ppf-kit-landcruiser-100-105-series-main.webp",
      "kits": 1
     },
     {
@@ -571,7 +571,7 @@
      "name": "LandCruiser 200 Series",
      "body": "4WD",
      "years": [],
-     "image": null,
+     "image": "/media/kits/toyota/landcruiser-200/ppf-kit-landcruiser-cut-200-series-facelift-main.webp",
      "kits": 3
     },
     {
@@ -605,7 +605,7 @@
       2011,
       2010
      ],
-     "image": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+     "image": "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-79-series-single-cab-2024-current-main.webp",
      "kits": 14
     },
     {
@@ -613,7 +613,7 @@
      "name": "LandCruiser 80 Series",
      "body": "4WD",
      "years": [],
-     "image": null,
+     "image": "/media/kits/toyota/landcruiser-80/ppf-kit-landcruiser-80-series-main.webp",
      "kits": 1
     },
     {
@@ -625,7 +625,7 @@
       2025,
       2024
      ],
-     "image": null,
+     "image": "/media/kits/toyota/prado/ppf-kit-prado-250-series-2024-current-main.webp",
      "kits": 5
     },
     {
@@ -635,7 +635,7 @@
      "years": [
       2026
      ],
-     "image": null,
+     "image": "/media/kits/toyota/rav4/ppf-kit-rav4-2026-current-main.webp",
      "kits": 1
     }
    ],
@@ -715,8 +715,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Denza B8, where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/denza/b8/bonnet-strip-b8-main.webp",
+   "images": [
+    "/media/kits/denza/b8/bonnet-strip-b8-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -854,8 +856,10 @@
    "category": "vehicle-kit",
    "description": "Our PRO kit for the Denza B8: wider, studio-grade coverage with edges planned for a near-invisible finish. Best fitted by an experienced installer or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 164781,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/denza/b8/pro-ppf-kit-b8-main.webp",
+   "images": [
+    "/media/kits/denza/b8/pro-ppf-kit-b8-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -875,8 +879,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Denza B8. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/denza/b8/ppf-kit-b8-main.webp",
+   "images": [
+    "/media/kits/denza/b8/ppf-kit-b8-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -896,8 +902,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Chevrolet 2500/3500, where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/chevrolet/silverado-2500/bonnet-strip-2500-3500-main.webp",
+   "images": [
+    "/media/kits/chevrolet/silverado-2500/bonnet-strip-2500-3500-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -1052,8 +1060,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota RAV4 (2026–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/rav4/ppf-kit-rav4-2026-current-main.webp",
+   "images": [
+    "/media/kits/toyota/rav4/ppf-kit-rav4-2026-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -1075,8 +1085,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N90 Dual Cab WorkMate (2026–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n90-dual-cab-workmate-2026-current-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n90-dual-cab-workmate-2026-current-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -1267,8 +1278,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N90 Single Cab (2026–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 64800,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n90-single-cab-2026-current-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n90-single-cab-2026-current-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -1381,8 +1393,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N90 Extra Cab (2026–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n90-extra-cab-2026-current-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n90-extra-cab-2026-current-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -1628,8 +1641,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the tailgate of the Ford Ranger (2022–current), so loading gear and tie-downs don't mark the paint. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 18900,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/tailgate-kit-ranger-2022-current-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/tailgate-kit-ranger-2022-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -1655,8 +1670,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Chevrolet Silverado 2500 HD. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 103050,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/chevrolet/silverado-2500/ppf-kit-silverado-2500-hd-main.webp",
+   "images": [
+    "/media/kits/chevrolet/silverado-2500/ppf-kit-silverado-2500-hd-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -1728,8 +1745,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Ranger Next Gen Hybrid/phev (2026–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/ppf-kit-ranger-next-gen-hybrid-phev-2026-current-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/ppf-kit-ranger-next-gen-hybrid-phev-2026-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -1803,8 +1822,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N90 Dual Cab SR/SR5/Rouge (2026–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n90-dual-cab-sr-sr5-rouge-2026-current-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n90-dual-cab-sr-sr5-rouge-2026-current-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -2010,8 +2030,10 @@
    "category": "universal",
    "description": "Car Universal Kit – Super Protection Bundle: universal clear protection pieces for high-wear spots, trimmed to suit most vehicles.",
    "priceCents": 8910,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/universal/car-universal-kit-super-protection-bundle-main.webp",
+   "images": [
+    "/media/kits/universal/car-universal-kit-super-protection-bundle-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -2078,8 +2100,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Ford Ranger SuperDuty (2026–current), where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/bonnet-strip-ranger-superduty-2026-current-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/bonnet-strip-ranger-superduty-2026-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -2101,8 +2125,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Ranger SuperDuty Dual Cab (2026–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/ppf-kit-ranger-superduty-dual-cab-2026-current-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/ppf-kit-ranger-superduty-dual-cab-2026-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -2176,8 +2202,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Ranger SuperDuty Space Cab (2026–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/ppf-kit-ranger-superduty-space-cab-2026-current-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/ppf-kit-ranger-superduty-space-cab-2026-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -2383,8 +2411,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Everest Tremor (2025–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/everest/ppf-kit-everest-tremor-2025-current-main.webp",
+   "images": [
+    "/media/kits/ford/everest/ppf-kit-everest-tremor-2025-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -2643,8 +2673,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N80 Single Cab (2015–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 64800,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n80-single-cab-2015-current-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n80-single-cab-2015-current-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -2715,8 +2746,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 79 Series Single Cab (2024–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 64800,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-79-series-single-cab-2024-current-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-79-series-single-cab-2024-current-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,
@@ -3191,8 +3223,10 @@
    "category": "universal",
    "description": "Car Universal Kit - Tailgate Strip: universal clear protection pieces for high-wear spots, trimmed to suit most vehicles.",
    "priceCents": 2610,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/universal/car-universal-kit-tailgate-strip-main.webp",
+   "images": [
+    "/media/kits/universal/car-universal-kit-tailgate-strip-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -3309,8 +3343,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the tailgate of the BYD Shark 6 (2025–current), so loading gear and tie-downs don't mark the paint. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 18900,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/byd/shark-6/tailgate-kit-shark-6-2025-current-main.webp",
+   "images": [
+    "/media/kits/byd/shark-6/tailgate-kit-shark-6-2025-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -3333,8 +3369,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the BYD Shark 6 (2025–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/byd/shark-6/ppf-kit-shark-6-2025-current-main.webp",
+   "images": [
+    "/media/kits/byd/shark-6/ppf-kit-shark-6-2025-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -3409,8 +3447,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the BYD Shark 6 (2025–current), where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/byd/shark-6/bonnet-strip-shark-6-2025-current-main.webp",
+   "images": [
+    "/media/kits/byd/shark-6/bonnet-strip-shark-6-2025-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -3433,8 +3473,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Toyota Prado 250 Series (2024–current), where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/prado/bonnet-strip-prado-250-series-2024-current-main.webp",
+   "images": [
+    "/media/kits/toyota/prado/bonnet-strip-prado-250-series-2024-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -3512,8 +3554,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Prado 250 Series (2024–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/prado/ppf-kit-prado-250-series-2024-current-main.webp",
+   "images": [
+    "/media/kits/toyota/prado/ppf-kit-prado-250-series-2024-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -3774,8 +3818,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 78 Series Troopy (2024–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-78-series-troopy-2024-current-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-78-series-troopy-2024-current-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,
@@ -3853,8 +3898,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Toyota 76, 78 and 79 Series LandCruiser (2024–current), where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/bonnet-strip-76-78-and-79-series-landcruiser-2024-current-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/bonnet-strip-76-78-and-79-series-landcruiser-2024-current-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,
@@ -3880,8 +3926,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Toyota Prado 150 Series (Facelift), where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/prado/bonnet-strip-prado-150-series-facelift-main.webp",
+   "images": [
+    "/media/kits/toyota/prado/bonnet-strip-prado-150-series-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -4032,8 +4080,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 79 Series Dual Cab (2024–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-79-series-dual-cab-2024-current-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-79-series-dual-cab-2024-current-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,
@@ -4149,8 +4198,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 76 Series (2024–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-76-series-2024-current-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-76-series-2024-current-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,
@@ -4228,8 +4278,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the FUSO Canter 2 Door Wide Cab. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 39150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/fuso/canter/ppf-kit-canter-2-door-wide-cab-main.webp",
+   "images": [
+    "/media/kits/fuso/canter/ppf-kit-canter-2-door-wide-cab-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -4283,8 +4335,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the FUSO Canter 4 Door Wide Cab. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 39150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/fuso/canter/ppf-kit-canter-4-door-wide-cab-main.webp",
+   "images": [
+    "/media/kits/fuso/canter/ppf-kit-canter-4-door-wide-cab-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -4338,8 +4392,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N80 Dual Cab - Rugged X. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n80-dual-cab-rugged-x-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n80-dual-cab-rugged-x-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -4506,8 +4561,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Next Gen Ranger Super Cab. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/ppf-kit-next-gen-ranger-super-cab-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/ppf-kit-next-gen-ranger-super-cab-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -4705,8 +4762,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Chevrolet Silverado 1500 ZR2, where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/chevrolet/silverado-1500/bonnet-strip-silverado-1500-zr2-main.webp",
+   "images": [
+    "/media/kits/chevrolet/silverado-1500/bonnet-strip-silverado-1500-zr2-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -5328,8 +5387,10 @@
    "category": "vehicle-kit",
    "description": "PRO-grade film for the roof of the Isuzu D-MAX Facelift, cut around aerials and fittings so the edges sit cleanly. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 35370,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/isuzu/d-max/pro-roof-kit-d-max-facelift-main.webp",
+   "images": [
+    "/media/kits/isuzu/d-max/pro-roof-kit-d-max-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -5349,8 +5410,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the tailgate of the Isuzu D-MAX Facelift, so loading gear and tie-downs don't mark the paint. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 13050,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/isuzu/d-max/tailgate-kit-d-max-facelift-main.webp",
+   "images": [
+    "/media/kits/isuzu/d-max/tailgate-kit-d-max-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -5404,8 +5467,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the tailgate of the Ford PX Raptor, so loading gear and tie-downs don't mark the paint. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 13050,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/tailgate-kit-px-raptor-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/tailgate-kit-px-raptor-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -5669,8 +5734,10 @@
    "category": "vehicle-kit",
    "description": "Our PRO kit for the Ford PX Raptor Flares: wider, studio-grade coverage with edges planned for a near-invisible finish. Best fitted by an experienced installer or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 37260,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/pro-ppf-kit-px-raptor-flares-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/pro-ppf-kit-px-raptor-flares-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -5809,8 +5876,9 @@
    "category": "vehicle-kit",
    "description": "PRO-grade film for the roof of the Toyota Hilux N80 Rogue, cut around aerials and fittings so the edges sit cleanly. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 35100,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/pro-roof-kit-hilux-n80-rogue-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/pro-roof-kit-hilux-n80-rogue-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -5994,8 +6062,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Chevrolet Silverado 1500 Z71, where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/chevrolet/silverado-1500/bonnet-strip-silverado-1500-z71-main.webp",
+   "images": [
+    "/media/kits/chevrolet/silverado-1500/bonnet-strip-silverado-1500-z71-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -6015,8 +6085,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Chevrolet Silverado 1500. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 103050,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/chevrolet/silverado-1500/ppf-kit-silverado-1500-main.webp",
+   "images": [
+    "/media/kits/chevrolet/silverado-1500/ppf-kit-silverado-1500-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -6107,8 +6179,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Toyota 76, 78 and 79 series LandCruiser (2010–2023), where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 11700,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/bonnet-strip-76-78-and-79-series-landcruiser-2010-2023-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/bonnet-strip-76-78-and-79-series-landcruiser-2010-2023-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,
@@ -6261,8 +6334,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Everest Next Gen. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/everest/ppf-kit-everest-next-gen-main.webp",
+   "images": [
+    "/media/kits/ford/everest/ppf-kit-everest-next-gen-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -6565,8 +6640,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Ford Next Gen Ranger + Raptor, where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/bonnet-strip-next-gen-ranger-raptor-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/bonnet-strip-next-gen-ranger-raptor-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -6586,8 +6663,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Ranger Raptor Next Gen. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/ppf-kit-ranger-raptor-next-gen-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/ppf-kit-ranger-raptor-next-gen-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -6659,8 +6738,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Everest Pre Facelift. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/everest/ppf-kit-everest-pre-facelift-main.webp",
+   "images": [
+    "/media/kits/ford/everest/ppf-kit-everest-pre-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -6680,8 +6761,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford F350. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 103050,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/f-350/ppf-kit-f350-main.webp",
+   "images": [
+    "/media/kits/ford/f-350/ppf-kit-f350-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -6726,8 +6809,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford F250. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 103050,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/f-250/ppf-kit-f250-main.webp",
+   "images": [
+    "/media/kits/ford/f-250/ppf-kit-f250-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -6772,8 +6857,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford F150. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 103050,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/f-150/ppf-kit-f150-main.webp",
+   "images": [
+    "/media/kits/ford/f-150/ppf-kit-f150-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -6818,8 +6905,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N80 Extra Cab. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n80-extra-cab-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n80-extra-cab-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -6947,8 +7035,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut protection for the leading edge of the bonnet on the Mazda BT-50 Facelift, where stone chips hit first. Quick to fit and great value. Made with our Premium film: thick, tough and clear for long-lasting protection.",
    "priceCents": 7650,
-   "imageUrl": "/media/kits/mazda/bt-50/mazda-side-1-cab.webp",
+   "imageUrl": "/media/kits/mazda/bt-50/bonnet-strip-bt-50-facelift-main.webp",
    "images": [
+    "/media/kits/mazda/bt-50/bonnet-strip-bt-50-facelift-main.webp",
     "/media/kits/mazda/bt-50/mazda-side-1-cab.webp",
     "/media/kits/mazda/bt-50/mazda-side-2-tub.webp",
     "/media/kits/mazda/bt-50/mazda-side-1.webp",
@@ -7163,8 +7252,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 78 Series Troopy (2010–2023). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-78-series-troopy-2010-2023-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-78-series-troopy-2010-2023-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,
@@ -7226,8 +7316,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Ranger Next Gen (2022–current). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/ppf-kit-ranger-next-gen-2022-current-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/ppf-kit-ranger-next-gen-2022-current-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -7305,8 +7397,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 100/105 Series. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/landcruiser-100/ppf-kit-landcruiser-100-105-series-main.webp",
+   "images": [
+    "/media/kits/toyota/landcruiser-100/ppf-kit-landcruiser-100-105-series-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -7773,8 +7867,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Nissan Navara NP300 King Cab. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/nissan/navara/ppf-kit-navara-np300-king-cab-main.webp",
+   "images": [
+    "/media/kits/nissan/navara/ppf-kit-navara-np300-king-cab-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -7794,8 +7890,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Nissan Navara NP300 Dual Cab Facelift. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/nissan/navara/ppf-kit-navara-np300-dual-cab-facelift-main.webp",
+   "images": [
+    "/media/kits/nissan/navara/ppf-kit-navara-np300-dual-cab-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -7840,8 +7938,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Nissan Navara NP300 Dual Cab ((2015–early 2021)). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/nissan/navara/ppf-kit-navara-np300-dual-cab-2015-early-2021-main.webp",
+   "images": [
+    "/media/kits/nissan/navara/ppf-kit-navara-np300-dual-cab-2015-early-2021-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8477,8 +8577,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Ranger Super Cab PX2-PX3. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/ppf-kit-ranger-super-cab-px2-px3-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/ppf-kit-ranger-super-cab-px2-px3-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8498,8 +8600,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Ranger Raptor. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/ppf-kit-ranger-raptor-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/ppf-kit-ranger-raptor-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8544,8 +8648,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Ford Ranger Dual Cab PX2-PX3. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/ford/ranger/ppf-kit-ranger-dual-cab-px2-px3-main.webp",
+   "images": [
+    "/media/kits/ford/ranger/ppf-kit-ranger-dual-cab-px2-px3-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8590,8 +8696,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Prado 150 Series Facelift. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/prado/ppf-kit-prado-150-series-facelift-main.webp",
+   "images": [
+    "/media/kits/toyota/prado/ppf-kit-prado-150-series-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8636,8 +8744,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Prado 150 Series Pre Facelift. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/prado/ppf-kit-prado-150-series-pre-facelift-main.webp",
+   "images": [
+    "/media/kits/toyota/prado/ppf-kit-prado-150-series-pre-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8657,8 +8767,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Fortuner. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/fortuner/ppf-kit-fortuner-main.webp",
+   "images": [
+    "/media/kits/toyota/fortuner/ppf-kit-fortuner-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8678,8 +8790,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser Cut 200 Series Facelift. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/landcruiser-200/ppf-kit-landcruiser-cut-200-series-facelift-main.webp",
+   "images": [
+    "/media/kits/toyota/landcruiser-200/ppf-kit-landcruiser-cut-200-series-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8699,8 +8813,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 200 Series Facelift. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/landcruiser-200/ppf-kit-landcruiser-200-series-facelift-main.webp",
+   "images": [
+    "/media/kits/toyota/landcruiser-200/ppf-kit-landcruiser-200-series-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8720,8 +8836,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 200 Series Pre-Facelift. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/landcruiser-200/ppf-kit-landcruiser-200-series-pre-facelift-main.webp",
+   "images": [
+    "/media/kits/toyota/landcruiser-200/ppf-kit-landcruiser-200-series-pre-facelift-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8741,8 +8859,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 76 Series (2010–2023). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-76-series-2010-2023-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-76-series-2010-2023-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,
@@ -8804,8 +8923,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N70 Pre Facelift. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n70-pre-facelift-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n70-pre-facelift-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -8830,8 +8950,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N80 Dual Cab. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n80-dual-cab-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n80-dual-cab-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -8908,8 +9029,10 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 80 Series. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 123750,
-   "imageUrl": null,
-   "images": [],
+   "imageUrl": "/media/kits/toyota/landcruiser-80/ppf-kit-landcruiser-80-series-main.webp",
+   "images": [
+    "/media/kits/toyota/landcruiser-80/ppf-kit-landcruiser-80-series-main.webp"
+   ],
    "stock": null,
    "active": true,
    "sample": false,
@@ -8954,8 +9077,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 79 Series Single Cab (2010–2023). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 64800,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-79-series-single-cab-2010-2023-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-79-series-single-cab-2010-2023-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,
@@ -9063,8 +9187,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota Hilux N70 FaceLift. Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Order the cab only, or add the tub for full side coverage. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/hilux/toyota-side-1.webp",
+   "imageUrl": "/media/kits/toyota/hilux/ppf-kit-hilux-n70-facelift-main.webp",
    "images": [
+    "/media/kits/toyota/hilux/ppf-kit-hilux-n70-facelift-main.webp",
     "/media/kits/toyota/hilux/toyota-side-1.webp",
     "/media/kits/toyota/hilux/toyota-back.webp",
     "/media/kits/toyota/hilux/toyota-front-bonnet-strip-3.webp",
@@ -9132,8 +9257,9 @@
    "category": "vehicle-kit",
    "description": "Pre-cut paint protection film kit to suit the Toyota LandCruiser 79 Series Dual Cab (2010–2023). Every piece is cut to the panel shape, so it goes on cleanly at home or at our Laverton North studio. Made with our Premium film: thick, tough and clear for long-lasting protection. Includes fitting instructions; check your year, trim and body style before ordering.",
    "priceCents": 84150,
-   "imageUrl": "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp",
+   "imageUrl": "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-79-series-dual-cab-2010-2023-main.webp",
    "images": [
+    "/media/kits/toyota/landcruiser-70/ppf-kit-landcruiser-79-series-dual-cab-2010-2023-main.webp",
     "/media/kits/toyota/landcruiser-70/toyota-front-bonnet-strip-1.webp"
    ],
    "stock": null,

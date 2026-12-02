@@ -1,5 +1,5 @@
 import "server-only";
-import { ACP_PANELS, panelsForSet, planAcpJob, PVC_MOUNT_PRICES } from "@/lib/acp-panels";
+import { ACP_PANELS, acpSizesOf, panelsForSet, planAcpSigns, PVC_MOUNT_PRICES } from "@/lib/acp-panels";
 import type { LineItem } from "@/lib/billing";
 import { rollUsage, type CatalogItem } from "@/lib/catalog-types";
 import { customStickerPrice, sizeFromName, STICKER_M2_RATES, stickerDesignOptions, stickerPriceAtRate, stickerReferences } from "@/lib/custom-sticker";
@@ -70,7 +70,7 @@ function fromCalculators(line: LineItem, catalog: CatalogItem[]) {
   if (pvc) return unit === PVC_MOUNT_PRICES[pvc[2] === "B" ? "black" : "white"];
   // ACP sign: the cheapest sheet plan for the size, number of signs and chosen sheet sizes.
   if (code === "ACP-SIGN" && line.acp) {
-    const job = planAcpJob(line.acp.widthMm, line.acp.heightMm, line.acp.signs ?? Math.max(1, Math.round(line.qty)), panelsForSet(line.acp.panelSet));
+    const job = planAcpSigns(acpSizesOf(line.acp, line.qty), panelsForSet(line.acp.panelSet));
     return !!job && Math.round(line.qty * unit) === job.costCents;
   }
   // Mixed-size vinyl stickers: the pieces and roll from the line, laid out again, at one of the set rates.

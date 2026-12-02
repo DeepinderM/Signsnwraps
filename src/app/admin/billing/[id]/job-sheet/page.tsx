@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +8,7 @@ import { decodeLetterCode, frontLitFromCode, solidFromCode } from "@/lib/letter-
 import { storeLabel } from "@/lib/staff";
 import { RollDiagram } from "@/components/billing/roll-diagram";
 import { AcpDiagram } from "@/components/billing/acp-diagram";
-import { panelSetLabel } from "@/lib/acp-panels";
+import { acpSizesOf, describeSizes, panelSetLabel } from "@/lib/acp-panels";
 import { PrintButton } from "./print-button";
 
 export const dynamic = "force-dynamic";
@@ -47,11 +48,12 @@ export default async function JobSheetPage({ params }: { params: Promise<{ id: s
           {frontLitFromCode(code) && <div className="job-construction"><h3>Front-lit construction</h3><dl>{frontLitFromCode(code)!.map((row) => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl></div>}
           {code.valid ? <p className="job-ok">✓ Build rules check out</p> : <ul className="job-problems">{code.problems.map((problem) => <li key={problem}>{problem}</li>)}</ul>}
         </>}
+        {item.image && <div className="job-block job-picture"><h3>Layout</h3><Image src={item.image} alt={`${item.description.split("\n")[0]} layout`} width={544} height={187} sizes="420px" /></div>}
         {item.description.split("\n").length > 1 && <div className="job-block"><h3>Client wording</h3><p>{item.description.split("\n").slice(1).join("\n")}</p></div>}
         {/* Without diagrams, production notes and the sign-off print as one block (no lone sign-off row on a new page). */}
         {item.production && !item.acp && !item.roll ? <div className="job-end"><div className="job-block job-production"><h3>Production notes</h3><p>{item.production}</p></div><div className="job-signoff"><span>☐ Materials checked</span><span>☐ Built</span><span>☐ QC passed</span><span>Initials: ________</span></div></div>
           : item.production && <div className="job-block job-production"><h3>Production notes</h3><p>{item.production}</p></div>}
-        {item.acp && <div className="job-block"><h3>{panelSetLabel(item.acp.panelSet)} cutting plan ({item.acp.signs ?? item.qty} × {item.acp.widthMm} × {item.acp.heightMm} mm)</h3><AcpDiagram widthMm={item.acp.widthMm} heightMm={item.acp.heightMm} qty={item.acp.signs ?? Math.max(1, Math.round(item.qty))} showCost={false} id={`job-acp-${index}`} panelSet={item.acp.panelSet} /></div>}
+        {item.acp && <div className="job-block"><h3>{panelSetLabel(item.acp.panelSet)} cutting plan ({describeSizes(acpSizesOf(item.acp, item.qty)).replace(/ x /g, " × ")})</h3><AcpDiagram widthMm={item.acp.widthMm} heightMm={item.acp.heightMm} sizes={acpSizesOf(item.acp, item.qty)} showCost={false} id={`job-acp-${index}`} panelSet={item.acp.panelSet} /></div>}
         {item.roll && <div className="job-block"><h3>Vinyl roll plan</h3><RollDiagram widthMm={item.roll.widthMm} heightMm={item.roll.heightMm} rollWidthMm={item.roll.rollWidthMm} pricePerM2Cents={item.roll.pricePerM2Cents} audience="customer" id={`job-roll-${index}`} /></div>}
         {!(item.production && !item.acp && !item.roll) && <div className="job-signoff"><span>☐ Materials checked</span><span>☐ Built</span><span>☐ QC passed</span><span>Initials: ________</span></div>}
       </li>; })}

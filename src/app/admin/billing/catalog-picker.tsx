@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Plus, Search, Trash2, X } from "lucide-react";
 import { catalogLineDescription, catalogPrice, optionValueLabel, rollPrice, rollUsage, type CatalogItem } from "@/lib/catalog-types";
@@ -18,7 +19,7 @@ import { RollDiagram } from "@/components/billing/roll-diagram";
 
 const money = (cents: number) => `$${(cents / 100).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 import type { RollDetails } from "@/lib/billing";
-export type PickedLine = { description: string; qty: number; unitCents: number; roll?: RollDetails; code?: string; production?: string; acp?: { widthMm: number; heightMm: number; signs?: number; showDiagram?: boolean; panelSet?: string } };
+export type PickedLine = { description: string; qty: number; unitCents: number; roll?: RollDetails; code?: string; production?: string; image?: string; acp?: { widthMm: number; heightMm: number; signs?: number; showDiagram?: boolean; panelSet?: string; more?: { widthMm: number; heightMm: number; qty: number }[] } };
 
 /**
  * "Add from catalog" for the quote/invoice editor: search or browse by category, choose the product's
@@ -115,7 +116,7 @@ export function CatalogPicker({ items, kind, onAdd, onClose }: { items: CatalogI
     // A rate-priced run always carries its rate (shown to the customer, and the server re-checks the price from it).
     const description = atRate ? `${withFrame}\n${ratePricedText(rateCents, money)}` : showRate && stickerRate ? `${withFrame}\n${perM2Text(stickerRate, money)}` : withFrame;
     const production = [selected.production, lightboxItem ? frameColourLine(frameColour) : ""].filter(Boolean).join("\n");
-    onAdd({ description, qty: quantity, unitCents: unit, ...(selected.code ? { code: selected.code } : {}), ...(production ? { production } : {}), ...(byArea ? { roll: { widthMm, heightMm, rollWidthMm: selected.rollWidthMm, pricePerM2Cents: selected.priceCents, showDiagram } } : {}) });
+    onAdd({ description, qty: quantity, unitCents: unit, ...(selected.code ? { code: selected.code } : {}), ...(production ? { production } : {}), ...(selected.image ? { image: selected.image } : {}), ...(byArea ? { roll: { widthMm, heightMm, rollWidthMm: selected.rollWidthMm, pricePerM2Cents: selected.priceCents, showDiagram } } : {}) });
     if (useOffcut && offcut && offcutPlan.layout) onAdd(offcutLine(offcut, selected.name, selected.rollWidthMm, offcutPlan));
     setAdded(`Added: ${selected.name}`);
     setSelected(null);
@@ -137,13 +138,13 @@ export function CatalogPicker({ items, kind, onAdd, onClose }: { items: CatalogI
       {showVinylMix && <button type="button" className="cat-custom" onClick={() => { setVinylMix(true); setAdded(""); }}><b>Vinyl stickers: mixed sizes</b><small>Several sizes cut from one roll, charged for the roll used at a rate per m²</small><em>Lay out on roll →</em></button>}
       {showCustomSticker && <button type="button" className="cat-custom" onClick={() => { setCustomSticker(true); setAdded(""); }}><b>Custom size sticker</b><small>Any shape and size in mm, priced from the standard sticker range</small><em>Price by size →</em></button>}
       <ul className="cat-list">{shown.map((item) => <li key={item.id}><button type="button" onClick={() => pick(item)}>
-        <span><b>{item.name}</b><small>{item.pricing === "roll" ? "Price per m² · enter size · " : ""}{item.category}{item.subcategory ? ` › ${item.subcategory}` : ""}{item.options.length ? ` · ${item.options.map((option) => option.name).join(", ")}` : ""}</small></span>
+        {item.image && <Image className="cat-list-image" src={item.image} alt="" width={544} height={187} sizes="96px" />}<span><b>{item.name}</b><small>{item.pricing === "roll" ? "Price per m² · enter size · " : ""}{item.category}{item.subcategory ? ` › ${item.subcategory}` : ""}{item.options.length ? ` · ${item.options.map((option) => option.name).join(", ")}` : ""}</small></span>
         <em>{item.options.length ? "from " : ""}{money(item.priceCents)}{item.pricing === "roll" ? "/m²" : ""}</em>
       </button></li>)}</ul>
       {shown.length === 0 && <p className="admin-hint">No products match. Try fewer words, or add a custom line instead.</p>}
     </> : <div className="cat-detail">
       <button type="button" className="cat-back" onClick={() => setSelected(null)}>← Back to products</button>
-      <h3>{selected.name}</h3><p className="admin-hint">{selected.category}{selected.subcategory ? ` › ${selected.subcategory}` : ""} · {byArea ? `${money(selected.priceCents)} per m² ex GST` : `${selected.options.some((option) => option.name.toLowerCase() === "quantity") ? "from" : "base price"} ${money(selected.priceCents)} ex GST`}</p>
+      <h3>{selected.name}</h3>{selected.image && <Image className="cat-detail-image" src={selected.image} alt={`${selected.name} layout`} width={544} height={187} sizes="520px" />}<p className="admin-hint">{selected.category}{selected.subcategory ? ` › ${selected.subcategory}` : ""} · {byArea ? `${money(selected.priceCents)} per m² ex GST` : `${selected.options.some((option) => option.name.toLowerCase() === "quantity") ? "from" : "base price"} ${money(selected.priceCents)} ex GST`}</p>
       {selected.options.map((option, index) => <div className="field" key={option.name}><label htmlFor={`cat-opt-${index}`}>{option.name}</label>
         <select id={`cat-opt-${index}`} value={choices[index] ?? 0} onChange={(event) => setChoices((current) => current.map((value, i) => (i === index ? Number(event.target.value) : value)))}>
           {option.values.map((value, valueIndex) => <option key={value.label} value={valueIndex}>{optionValueLabel(selected, option, value, money)}</option>)}

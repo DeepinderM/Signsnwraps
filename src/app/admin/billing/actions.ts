@@ -7,10 +7,11 @@ import {
   channelFor, createBillingDoc, isEditable, updateStage, type BillingOrigin, type StageKey, getBillingDoc, saveBillingSettings, setBillingStatus, updateBillingDoc,
   type BillingDoc, type BillingDraft, type Discount, type BillingKind, type LineItem,
 } from "@/lib/billing";
-import { ACP_SET_PATTERN } from "@/lib/acp-panels";
+import { ACP_SET_PATTERN, MAX_ACP_SIZES } from "@/lib/acp-panels";
 import { invoiceFromQuote } from "@/lib/billing-auto";
 import { priceProblem } from "@/lib/price-check";
 import { listCatalog } from "@/lib/catalog";
+import { isCatalogImage } from "@/lib/catalog-types";
 import { ensurePurchaseOrder } from "@/lib/purchase-orders";
 import { ensureInstallation, needsInstallation } from "@/lib/installations";
 import { addEnquiryNote, getEnquiry } from "@/lib/services/enquiries";
@@ -49,8 +50,16 @@ function parseItems(raw: string): LineItem[] | null {
       const { code, production } = (item ?? {}) as Record<string, unknown>;
       if (typeof code === "string" && code.trim()) line.code = code.trim().toUpperCase().replace(/[^A-Z0-9._/-]+/g, "").slice(0, 80);
       if (typeof production === "string" && production.trim()) line.production = production.trim().slice(0, 2000);
-      const { acp } = (item ?? {}) as { acp?: { widthMm?: unknown; heightMm?: unknown; signs?: unknown; showDiagram?: unknown; panelSet?: unknown } };
+      const { image } = (item ?? {}) as Record<string, unknown>;
+      if (isCatalogImage(image)) line.image = image;
+      const { acp } = (item ?? {}) as { acp?: { widthMm?: unknown; heightMm?: unknown; signs?: unknown; showDiagram?: unknown; panelSet?: unknown; more?: unknown } };
       if (acp && typeof acp.widthMm === "number" && typeof acp.heightMm === "number" && acp.widthMm > 0 && acp.heightMm > 0 && acp.widthMm <= 30000 && acp.heightMm <= 30000) line.acp = { widthMm: Math.round(acp.widthMm), heightMm: Math.round(acp.heightMm), ...(typeof acp.signs === "number" && acp.signs >= 1 && acp.signs <= 200 ? { signs: Math.round(acp.signs) } : {}), ...(acp.showDiagram === true ? { showDiagram: true } : {}), ...(typeof acp.panelSet === "string" && (/^pvc-(10|16|20)-(white|black)$/.test(acp.panelSet) || ACP_SET_PATTERN.test(acp.panelSet)) ? { panelSet: acp.panelSet } : {}) };
+      // Extra sign sizes planned on the same sheets (the main size is widthMm × heightMm × signs).
+      if (line.acp && Array.isArray(acp?.more) && acp.more.length) {
+        const more = (acp.more as Record<string, unknown>[]).slice(0, MAX_ACP_SIZES - 1).map((size) => ({ widthMm: Math.round(Number(size?.widthMm)), heightMm: Math.round(Number(size?.heightMm)), qty: Math.round(Number(size?.qty)) }));
+        if (more.some((size) => !(size.widthMm >= 1 && size.widthMm <= 30000 && size.heightMm >= 1 && size.heightMm <= 30000 && size.qty >= 1 && size.qty <= 200))) return null;
+        line.acp.more = more;
+      }
       if (roll && typeof roll === "object") {
         const { widthMm, heightMm, rollWidthMm, pricePerM2Cents, showDiagram } = roll as Record<string, unknown>;
         const okNumber = (value: unknown, max: number) => typeof value === "number" && Number.isFinite(value) && value > 0 && value <= max;

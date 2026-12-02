@@ -20,7 +20,12 @@ export type CatalogItem = {
   code: string;
   /** Build instructions for the production job sheet (not shown to the client); copied onto quote lines. */
   production: string;
+  /** Picture of the option (e.g. a tray truck layout) in public/media/catalog/; copied onto quote lines and shown to the client. */
+  image?: string;
 };
+
+/** Catalog pictures are site files under /media/catalog/ (JPG or PNG, so they can go into the PDF too). */
+export const isCatalogImage = (value: unknown): value is string => typeof value === "string" && /^\/media\/catalog\/[a-z0-9_-]+(\/[a-z0-9_-]+)*\.(jpg|jpeg|png)$/.test(value);
 
 export type CatalogPricing = "fixed" | "roll";
 export const DEFAULT_ROLL_WIDTH_MM = 1500;

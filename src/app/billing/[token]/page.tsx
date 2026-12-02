@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { FileDown } from "lucide-react";
@@ -13,6 +15,7 @@ import { CreditCard, Lock } from "lucide-react";
 import { PaymentMarks } from "@/components/shop/payment-marks";
 import { RollDiagram } from "@/components/billing/roll-diagram";
 import { AcpDiagram } from "@/components/billing/acp-diagram";
+import { acpSizesOf, describeSizes } from "@/lib/acp-panels";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Your quote or invoice", robots: { index: false, follow: false } };
@@ -59,7 +62,8 @@ export default async function BillingViewPage({ params, searchParams }: { params
     <div className="doc-grid">
       <div className="doc-card">
         <table className="doc-table"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>
-          {doc.items.map((item, index) => <tr key={index}><td>{item.description}{item.code && <><br /><code className="prod-code doc-code">{item.code}</code></>}</td><td>{item.qty}</td><td>{formatAud(item.unitCents)}</td><td>{formatAud(Math.round(item.qty * item.unitCents))}</td></tr>)}
+          {doc.items.map((item, index) => <Fragment key={index}><tr className={item.image ? "has-image" : undefined}><td>{item.description}{item.code && <><br /><code className="prod-code doc-code">{item.code}</code></>}</td><td>{item.qty}</td><td>{formatAud(item.unitCents)}</td><td>{formatAud(Math.round(item.qty * item.unitCents))}</td></tr>
+            {item.image && <tr className="doc-image-row"><td colSpan={4}><Image className="doc-line-image" src={item.image} alt={`${item.description.split("\n")[0]} layout`} width={544} height={187} sizes="(max-width: 600px) 100vw, 340px" /></td></tr>}</Fragment>)}
         </tbody></table>
         <dl className="doc-totals">
           <div><dt>Subtotal (ex GST)</dt><dd>{formatAud(doc.subtotalCents)}</dd></div>
@@ -74,8 +78,8 @@ export default async function BillingViewPage({ params, searchParams }: { params
           </div> : null)}
         </div>}
         {doc.items.some((item) => item.acp?.showDiagram) && <div className="doc-rolls"><h2>How your panels are cut</h2>
-          {doc.items.map((item, index) => item.acp?.showDiagram ? <div key={index} className="doc-roll"><h3>{item.description.split("\n")[0]} · {item.acp.signs ?? item.qty} × {item.acp.widthMm} × {item.acp.heightMm} mm</h3>
-            <AcpDiagram widthMm={item.acp.widthMm} heightMm={item.acp.heightMm} qty={item.acp.signs ?? Math.max(1, Math.round(item.qty))} showCost={false} id={`doc-acp-${index}`} panelSet={item.acp.panelSet} />
+          {doc.items.map((item, index) => item.acp?.showDiagram ? <div key={index} className="doc-roll"><h3>{item.description.split("\n")[0]} · {describeSizes(acpSizesOf(item.acp, item.qty)).replace(/ x /g, " × ")}</h3>
+            <AcpDiagram widthMm={item.acp.widthMm} heightMm={item.acp.heightMm} sizes={acpSizesOf(item.acp, item.qty)} showCost={false} id={`doc-acp-${index}`} panelSet={item.acp.panelSet} />
           </div> : null)}
         </div>}
         <div className="doc-schedule"><h2>Payment schedule</h2>
