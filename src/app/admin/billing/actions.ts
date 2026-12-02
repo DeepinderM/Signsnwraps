@@ -191,7 +191,7 @@ export async function saveSettings(_: BillingResult, form: FormData): Promise<Bi
   if (email && !isEmail(email)) return { error: "The business email doesn't look right." };
   await saveBillingSettings({
     businessName: field(form, "businessName", 120) || "Signsnwraps", abn: abn.replace(/^(\d{2})(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4"), address: field(form, "address", 300), phone: field(form, "phone", 40), email, website: field(form, "website", 120),
-    gstRegistered: form.get("gstRegistered") === "on", quoteValidDays: days("quoteValidDays", 30), paymentTermsDays: days("paymentTermsDays", 14),
+    gstRegistered: form.get("gstRegistered") === "on", quoteValidDays: days("quoteValidDays", 30), paymentTermsDays: days("paymentTermsDays", 1),
     bankName: field(form, "bankName", 80), bsb: bsb.replace(/^(\d{3})-?(\d{3})$/, "$1-$2"), accountNumber: field(form, "accountNumber", 20), accountName: field(form, "accountName", 120), swift: field(form, "swift", 11).toUpperCase(),
     quoteTerms: field(form, "quoteTerms", 2000), invoiceTerms: field(form, "invoiceTerms", 2000),
   }, who(admin));

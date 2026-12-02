@@ -150,7 +150,7 @@ const settingsDoc = () => db().collection("system").doc("billingSettings");
 
 const defaultSettings: BillingSettings = {
   businessName: "Signsnwraps", abn: "", address: "Unit 6, 151 Dohertys Road, Laverton North VIC 3026", phone: "+61 415 153 767", email: "sale@signsnwraps.com.au", website: (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/^https?:\/\//, "").replace(/\/$/, ""),
-  gstRegistered: true, quoteValidDays: 30, paymentTermsDays: 14,
+  gstRegistered: true, quoteValidDays: 30, paymentTermsDays: 1,
   // The business account; Settings can change it. Blank saved bank fields fall back to these.
   bankName: "Commonwealth Bank", bsb: "063-523", accountNumber: "1090 2033", accountName: "SIGNS N WRAPS PTY LTD", swift: "CTBAAU2S",
   quoteTerms: "This quote is valid for the period shown. Prices include GST where shown. Work is scheduled once the quote is accepted.",
