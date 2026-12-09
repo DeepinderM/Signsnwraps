@@ -518,3 +518,7 @@ span.admin-status{cursor:default}
 .job-picture img{display:block;width:100%;max-width:420px;height:auto;border-radius:8px;background:#e6e7e8}
 /* ACP sign form: one row per sign size */
 .acp-size-row{align-items:end}.acp-size-num{align-self:center;min-width:44px;font-size:13px;color:#026BA3}.acp-size-row .bill-remove{align-self:center}
+/* Foamboard calculator: one block per size */
+.foam-row{display:grid;gap:6px;padding:10px 0;border-bottom:1px dashed #d6dee8}.foam-cut{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#13233A}.foam-cut small{font-weight:400;color:#6b7684}
+.ls-form .foam-cut{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;grid-template-columns:none}.ls-form .foam-cut input{width:18px;height:18px;margin:0;flex:none}.ls-form .foam-cut small{margin:0}
+.foam-plan summary{cursor:pointer;font-weight:700;color:#026BA3;font-size:13.5px;margin-bottom:8px}

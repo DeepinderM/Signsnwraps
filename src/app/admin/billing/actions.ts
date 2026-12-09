@@ -14,7 +14,7 @@ import { listCatalog } from "@/lib/catalog";
 import { isCatalogImage } from "@/lib/catalog-types";
 import { ensurePurchaseOrder } from "@/lib/purchase-orders";
 import { ensureInstallation, needsInstallation } from "@/lib/installations";
-import { addEnquiryNote, getEnquiry } from "@/lib/services/enquiries";
+import { addEnquiryNote, enquiryTypeLabel, getEnquiry } from "@/lib/services/enquiries";
 import { isStoreId } from "@/lib/staff";
 import { isEmail } from "@/lib/validation";
 
@@ -128,7 +128,7 @@ export async function saveBilling(_: BillingResult, form: FormData): Promise<Bil
     refresh();
     return { ok: "Saved." };
   }
-  const typeLabel = enquiry ? (enquiry.type === "booking" ? "Appointment request" : enquiry.type === "installer" ? "Installer application" : "Quote request") : "";
+  const typeLabel = enquiry ? enquiryTypeLabel(enquiry.type) : "";
   const origin: BillingOrigin = {
     kind: enquiry ? "enquiry" : draft.userId ? "account" : "manual",
     label: enquiry ? `${typeLabel} · ${enquiry.service}` : draft.userId ? "Customer account" : "Created manually",

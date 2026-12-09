@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Enquiries" };
 
 const dateFormat = new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", timeStyle: "short", timeZone: "Australia/Melbourne" });
-const tabs = [["open", "Open"], ["new", "New"], ["booking", "Appointments"], ["quote", "Quotes"], ["installer", "Installers"], ["fleet", "Fleet"], ["all", "All"]] as const;
+const tabs = [["open", "Open"], ["new", "New"], ["booking", "Appointments"], ["quote", "Quotes"], ["installer", "Installers"], ["sign-here", "Sign Here"], ["fleet", "Fleet"], ["all", "All"]] as const;
 
 export default async function AdminEnquiriesPage({ searchParams }: { searchParams: Promise<{ view?: string; store?: string }> }) {
   const admin = await requireAdmin();
@@ -25,7 +25,7 @@ export default async function AdminEnquiriesPage({ searchParams }: { searchParam
   const enquiries = all.filter((item) => storeFilter === "" || (storeFilter === "unassigned" ? !item.store : item.store === storeFilter)).filter((item) => {
     if (view === "all") return true;
     if (view === "new") return item.status === "new";
-    if (view === "booking" || view === "quote" || view === "installer") return item.type === view && !closed.has(item.status);
+    if (view === "booking" || view === "quote" || view === "installer" || view === "sign-here") return item.type === view && !closed.has(item.status);
     if (view === "fleet") return fleetServices.includes(item.service);
     return !closed.has(item.status);
   });
@@ -40,7 +40,7 @@ export default async function AdminEnquiriesPage({ searchParams }: { searchParam
       {enquiries.map((item) => <tr key={item.id}>
         <td>{item.createdAt ? dateFormat.format(item.createdAt) : "—"}</td>
         <td><Link href={`/admin/enquiries/${item.id}`}><b>{item.name}</b></Link><small>{item.business || item.email}</small></td>
-        <td>{item.type === "installer" ? <>Installer application<small>{item.location}</small></> : item.type === "booking" ? <>Appointment<small>Prefers {item.date} · {item.time}</small></> : <>Quote{item.details?.["Fleet size"] && <small>{item.details["Fleet size"]}</small>}</>}</td>
+        <td>{item.type === "sign-here" ? <>Sign Here entry<small>{item.details?.["Suburb"] ?? item.location}</small></> : item.type === "installer" ? <>Installer application<small>{item.location}</small></> : item.type === "booking" ? <>Appointment<small>Prefers {item.date} · {item.time}</small></> : <>Quote{item.details?.["Fleet size"] && <small>{item.details["Fleet size"]}</small>}</>}</td>
         <td>{item.service}</td>
         {isSuper && <td>{item.store ? storeLabel(item.store) : <span className="admin-status is-new">Unassigned</span>}<small>{item.location ? `Customer: ${item.location}` : ""}</small></td>}
         <td><span className={`admin-status ${item.status === "new" ? "is-new" : ""}`}>{label(item.status)}</span></td>

@@ -36,6 +36,8 @@ export type CaseStudy = {
   specs?: { title: string; columns: string[]; rows: string[][]; note?: string };
   /** Either labelled points (two columns), or paragraphs with a gallery and an optional video. */
   production?: { title: string; intro: string; points?: { label: string; text: string }[]; paragraphs?: string[]; images?: CaseImage[]; video?: CaseVideo };
+  /** Behind-the-build videos in captioned groups (muted, portrait), shown after production. */
+  build?: { title: string; intro: string; groups: { title: string; text?: string; videos: CaseVideo[] }[] };
   /** images: two or more photos shown as a row under the text (instead of the single side image). */
   installation?: { title: string; paragraphs: string[]; image?: CaseImage; images?: CaseImage[]; video?: CaseVideo };
   result: { title: string; paragraphs: string[]; after: CaseImage[]; video?: CaseVideo };
@@ -63,6 +65,10 @@ const ssg = "/media/case-studies/southern-services-group-ute-fleet";
 const acl = "/media/case-studies/a-class-fencing-ute-signage";
 const ck = "/media/case-studies/country-kids-learning-center-ravenhall";
 const fg = "/media/case-studies/feelgood-australia-laverton-north";
+const sm = "/media/case-studies/sensormine-ute-signage";
+const bf = "/media/case-studies/burger-frenzi-mill-park";
+/** A muted, portrait (720 x 1280) workshop clip for Burger Frenzi. */
+const bfClip = (name: string, title: string, description: string, seconds: number): CaseVideo => ({ src: `${bf}/${name}.mp4`, poster: `${bf}/${name}-poster.webp`, title, description, width: 720, height: 1280, duration: `PT${Math.round(seconds)}S`, uploadDate: "2026-12-08" });
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -916,9 +922,236 @@ export const caseStudies: CaseStudy[] = [
     reels: [],
     cta: { title: "Want a sign that's built to last?", text: "Book a free signage consultation. We'll measure your building, show you a mockup and give you a locally made sign backed by a written warranty." },
   },
+  {
+    slug: "sensormine-ute-signage-qr-code",
+    title: "SensorMine: Ute Signage with a QR Code That Works as a Lead Generator",
+    seoTitle: "Ute Signage with QR Code | SensorMine Case Study",
+    metaDescription: "Bonnet logo, door logos and QR code tray graphics for SensorMine's dual cab ute. Vehicle signage that turns every street into a lead for a tech company.",
+    summary: "SensorMine, an industrial IoT technology company, needed its new white dual cab ute to promote the brand on the road and on site. Signs N' Wraps and our signage partner Quick Signage branded it with an 850 x 130 mm bonnet logo, 1250 x 190 mm logos across both sides' doors, and 700 x 290 mm tray-side graphics with the SensorMine.io website and a scannable QR code.",
+    client: "SensorMine",
+    industry: "Industrial IoT technology",
+    location: "Melbourne, VIC",
+    service: "Layout planning, mockups, print and installation",
+    signageTypes: "Bonnet logo, door logos, tray-side website and QR code",
+    snapshot: [
+      ["Client", "SensorMine (sensormine.io)"], ["Industry", "Industrial IoT technology"], ["Vehicle", "White dual cab ute"],
+      ["Graphics", "Bonnet logo, door logos, tray-side website and QR code"], ["Material", "Full-colour (CMYK) print on polymeric hi-tack vinyl with polymeric over-laminate"],
+      ["Service", "Layout planning, mockups, print and installation"],
+    ],
+    highlights: [["QR code", "scan-to-website tray graphics"], ["5 graphics", "bonnet, doors, tray"], ["Tech brand", "industrial IoT"]],
+    published: "2026-12-07",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Vehicle wraps",
+    tags: ["wraps", "vehicle-wraps", "fleet"],
+    services: ["Front bonnet logo (850 x 130 mm) x 1", "Door logos (1250 x 190 mm) x 2", "Tray side logo, website and QR code (700 x 290 mm) x 2", "Design, print and installation"],
+    featured: { src: `${sm}/sensormine-ute-door-logo-signage.webp`, alt: "SensorMine logo across the doors of a white dual cab ute", width: 1600, height: 1200 },
+    heroPosition: "center 60%",
+    challenge: {
+      title: "The challenge: a tech brand on a work vehicle",
+      paragraphs: [
+        "SensorMine provides an AI-enabled industrial IoT platform that connects sensors, cameras and business systems, serving industries such as rail, transport, mining, water utilities and agriculture. Their team travels to sites where potential clients see the vehicle every day.",
+        "The goal was a clean, modern look that matched a technology brand, while still working hard as advertising. The ute needed to:",
+      ],
+      needs: ["be recognisable from a distance, from the front and both sides", "send people straight to the SensorMine website", "look sharp and professional, not cluttered", "stay readable and scannable for years"],
+      before: [{ src: `${sm}/sensormine-white-dual-cab-ute-before-signage.webp`, alt: "White dual cab ute before SensorMine vehicle signage", width: 1330, height: 1182 }],
+    },
+    design: {
+      title: "Design: three zones, three jobs",
+      intro: "We planned the layout around how people actually see a ute.",
+      points: [
+        { label: "Bonnet logo (850 x 130 mm)", text: "seen head-on and in other drivers' rear-view mirrors." },
+        { label: "Door logos (1250 x 190 mm, both sides)", text: "the largest graphics, readable from across the road or car park." },
+        { label: "Tray-side website and QR code (700 x 290 mm, both sides)", text: "placed at the back, where people stand close to a parked vehicle and can scan with their phone." },
+      ],
+      finish: "Keeping the QR code off the doors was deliberate. A QR code only works when someone is close enough to scan it, so it belongs where people walk past, not where they only see the vehicle in passing.",
+    },
+    mockups: {
+      title: "Mockups for every graphic",
+      intro: "We started with a layout plan for the whole ute, then a mockup for each graphic with its exact size and position, so SensorMine signed off every piece before anything was printed.",
+      images: [
+        { src: `${sm}/sensormine-ute-signage-layout-plan.webp`, alt: "SensorMine ute signage layout plan showing door, tray and bonnet graphics", width: 703, height: 625 },
+        { src: `${sm}/sensormine-front-bonnet-logo-mockup-850x130.webp`, alt: "Mockup of the 850 x 130 mm SensorMine front bonnet logo", ...mock },
+        { src: `${sm}/sensormine-door-logo-mockup-1250x190.webp`, alt: "Mockup of the 1250 x 190 mm SensorMine logo across the ute doors", ...mock },
+        { src: `${sm}/sensormine-tray-side-qr-code-mockup-700x290.webp`, alt: "Mockup of the 700 x 290 mm SensorMine tray-side graphic with website and QR code", ...mock },
+      ],
+    },
+    specs: {
+      title: "Graphics specifications",
+      columns: ["Graphic", "Size (W x H)", "Placement", "Quantity"],
+      rows: [
+        ["SensorMine logo", "850 x 130 mm", "Front bonnet", "1"],
+        ["SensorMine logo", "1250 x 190 mm", "Across the doors, both sides", "2"],
+        ["SensorMine.io logo, website and QR code", "700 x 290 mm", "Rear side of the tray, both sides", "2"],
+      ],
+      note: "All graphics are printed in full colour (CMYK) on polymeric hi-tack vinyl with a polymeric over-laminate, so the colours and QR code stay sharp through sun, rain and washing.",
+    },
+    result: {
+      title: "The result: a ute that turns interest into website visits",
+      paragraphs: ["The finished ute carries the SensorMine brand cleanly on the front and both sides. The colourful logo icon stands out against the white paint, and the tray-side QR code gives anyone who's curious a one-scan route to SensorMine.io."],
+      after: [
+        { src: `${sm}/sensormine-ute-tray-qr-code-decal.webp`, alt: "SensorMine.io website and QR code decal on the side of the ute tray", width: 1600, height: 1200 },
+        { src: `${sm}/sensormine-io-website-qr-code-vehicle-graphic.webp`, alt: "Close-up of SensorMine.io logo and scannable QR code vehicle graphic", width: 1600, height: 1200 },
+      ],
+    },
+    // Draft: waiting for Jeff's approval (and his surname and title) before it appears on the site.
+    quote: { text: "We wanted the ute to look as modern as our technology. The team planned exactly where each graphic should go, showed us mockups, and the finished result is clean and professional. The QR code on the tray is a great touch, because people can find our website straight from the vehicle.", name: "Jeff", role: "SensorMine", approved: false },
+    why: {
+      title: "4 tips for vehicle signage that generates leads",
+      points: [
+        { label: "Big logo on the doors.", text: "The doors are your largest flat panels and the most visible from a distance." },
+        { label: "Don't forget the front.", text: "A bonnet logo is seen head-on and in every rear-view mirror." },
+        { label: "Put the QR code where people stand.", text: "The tray side or tailgate is where people are close enough to scan." },
+        { label: "Keep it clean.", text: "A few strong elements read better than a vehicle covered in text." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage. For SensorMine, the two teams worked together on the layout, mockups, printing and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "Should I put a QR code on my work vehicle?", answer: "Yes, if you want people to visit your website. A QR code lets anyone behind your parked ute open your site with their phone in seconds. Place it where people stand close, such as the tray side or tailgate, not on the doors where it is only seen from a distance." },
+      { question: "How big should a QR code be on a vehicle?", answer: "Big enough to scan from a metre or two away, with clear white space around it and strong contrast. On SensorMine's ute, the QR code sits on a 700 x 290 mm tray-side graphic, next to the logo and website, at a height that is easy to scan." },
+      { question: "What signage should go on a company ute?", answer: "A good layout has a large logo across the doors for distance, a bonnet logo for the front, and contact details or a website and QR code on the rear sides where people see the vehicle up close. SensorMine's ute uses all three." },
+      { question: "What material is used for ute logos and QR codes?", answer: "SensorMine's graphics are printed in full colour (CMYK) on polymeric hi-tack vinyl with a polymeric over-laminate, which protects the logo and QR code from sun, weather and washing so the code stays scannable." },
+      { question: "Do you do vehicle signage in Melbourne?", answer: "Yes. Signs N' Wraps designs and installs vehicle signage, fleet graphics and wraps from our Laverton North store, working with our signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Make your vehicle work as hard as you do", text: "Book a free vehicle signage consultation. We'll plan the layout, show you a mockup on your own vehicle and help you add a QR code that turns attention into enquiries." },
+  },
+  {
+    slug: "burger-frenzi-illuminated-signage-mill-park",
+    title: "Burger Frenzi: Bold Illuminated Signage, Backed by a 12-Month Written Warranty",
+    seoTitle: "Burger Shop Illuminated Signage | Burger Frenzi Case Study",
+    metaDescription: "3D illuminated shop sign, pylon panel and acrylic wall sign for Burger Frenzi at The Stables Shopping Centre, backed by a 12-month written warranty.",
+    summary: "Burger Frenzi needed signage that matched its loud, fun brand at The Stables Shopping Centre in Mill Park. Signs N' Wraps and our signage partner Quick Signage designed, made and installed three signs: a 3800 x 1100 mm 3D illuminated sign above the shop, a new 1100 x 800 mm illuminated panel on the shopping centre pylon, and a 1000 x 1000 mm acrylic feature sign inside. Installation was completed on 31 July 2026, and the signage is covered by our 12-month written warranty.",
+    client: "Burger Frenzi",
+    industry: "Restaurant (burgers)",
+    location: "The Stables Shopping Centre, Mill Park VIC 3082",
+    service: "Site measure, mockups, manufacture and installation",
+    signageTypes: "3D illuminated shop sign, illuminated pylon panel, 10 mm acrylic wall sign",
+    snapshot: [
+      ["Client", "Burger Frenzi"], ["Industry", "Restaurant (burgers)"], ["Location", "The Stables Shopping Centre, Mill Park VIC 3082"],
+      ["Scope", "Shop sign, pylon panel, interior feature sign"], ["Installed", "31 July 2026"], ["Warranty", "12 months, to 31 July 2027"],
+    ],
+    highlights: [["3.8 m", "3D illuminated shop sign"], ["12-month", "written warranty"], ["Mill Park", "burger restaurant"]],
+    published: "2026-12-08",
+    startDate: "2026-07-01", completedDate: "2026-07-31",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Commercial signage",
+    tags: ["signs", "signage", "shopfronts"],
+    services: ["3D illuminated shop sign (3800 x 1100 mm, 50 mm deep)", "Illuminated pylon sign panel (1100 x 800 mm)", "10 mm acrylic cut wall sign (1000 x 1000 mm)", "Design, manufacture and installation"],
+    featured: { src: `${bf}/burger-frenzi-3d-illuminated-red-letter-shop-sign.webp`, alt: "Burger Frenzi 3D illuminated red letter sign above the shop at The Stables Shopping Centre", width: 1600, height: 1200 },
+    heroPosition: "center 45%",
+    promise: {
+      badge: "12-month written warranty",
+      title: "12-month written warranty",
+      intro: "Every Burger Frenzi sign is covered under our Product Warranty Policy. The warranty started on the day the job was installed: installation was completed on 31 July 2026, so cover runs for 12 months, to 31 July 2027.",
+      points: [
+        { label: "Materials and workmanship:", text: "defects are covered." },
+        { label: "Electrical components:", text: "faulty LED modules, drivers and wiring are covered." },
+        { label: "Finishes:", text: "premature deterioration under normal conditions is covered." },
+        { label: "Local support.", text: "Because we manufacture locally, if anything needs attention during the warranty, our team can inspect and fix it quickly." },
+      ],
+    },
+    challenge: {
+      title: "The challenge: stand out in a busy shopping centre",
+      paragraphs: [
+        "The Stables Shopping Centre is home to big names like Woolworths, so a new burger shop needed signage that could compete. Burger Frenzi's slot on the main pylon sign was a damaged, peeling panel left by a previous tenant, and the shop itself needed a sign that would grab attention day and night.",
+        "The brand, with its bold red script and \"Crave the Chaos!\" slogan, called for signage with energy. Burger Frenzi needed:",
+      ],
+      needs: ["a bright sign above the shop, visible across the car park at night", "a new pylon panel, so drivers on the road could find them", "a feature sign inside to set the vibe and create a photo spot"],
+      before: [
+        { src: `${bf}/the-stables-shopping-centre-pylon-sign-before.webp`, alt: "The Stables Shopping Centre pylon sign before the Burger Frenzi panel", width: 661, height: 493 },
+        { src: `${bf}/damaged-pylon-sign-panel-before-replacement.webp`, alt: "Damaged, peeling pylon sign panel before replacement", width: 225, height: 502 },
+        { src: `${bf}/pylon-sign-panel-measure-1-19m.webp`, alt: "Measuring the pylon sign panel slot at 1.19 m wide", width: 235, height: 504 },
+      ],
+    },
+    mockups: {
+      title: "Design and mockups",
+      intro: "We measured the pylon slot and the shopfront, then prepared a mockup of every sign so Burger Frenzi could approve each one before production. All three use the brand's red script logo on black for maximum contrast.",
+      images: [
+        { src: `${bf}/burger-frenzi-3d-illuminated-shop-sign-mockup-3800x1100.webp`, alt: "Mockup of the 3800 x 1100 mm Burger Frenzi 3D illuminated shop sign", ...mock },
+        { src: `${bf}/burger-frenzi-acrylic-wall-sign-mockup-1000x1000.webp`, alt: "Mockup of the 1000 x 1000 mm Burger Frenzi acrylic wall sign with Crave the Chaos slogan", ...mock },
+        { src: `${bf}/burger-frenzi-illuminated-pylon-panel-mockup-1100x800.webp`, alt: "Mockup of the 1100 x 800 mm Burger Frenzi illuminated pylon panel", ...mock },
+      ],
+    },
+    specs: {
+      title: "Sign specifications",
+      columns: ["Sign", "Size (W x H)", "Construction", "Lighting"],
+      rows: [
+        ["Sign above the shop", "3800 x 1100 mm", "3D lettering, 50 mm deep, deep red", "Illuminated"],
+        ["Pylon sign panel", "1100 x 800 mm", "Replacement panel for the shopping centre pylon", "Illuminated"],
+        ["Inside wall sign", "1000 x 1000 mm", "10 mm acrylic cut sign", "Non-lit, lit by feature wall lights"],
+      ],
+    },
+    build: {
+      title: "Made locally, step by step",
+      intro: "Every Burger Frenzi sign was made in the workshop: the 3D letters cut, assembled, wired and tested, the pylon panel built, and the wall sign assembled and detailed, then each one checked and wrapped before installation.",
+      groups: [
+        { title: "3D illuminated letters", text: "Cutting and assembling the 50 mm deep letters, fitting and wiring the LEDs, and testing every connection before the sign leaves the workshop.", videos: [
+          bfClip("burger-frenzi-3d-letter-production", "3D letters in production", "Burger Frenzi 3D letters being made in the workshop.", 13.8),
+          bfClip("burger-frenzi-3d-letter-assembly", "Assembling the 3D letters", "Assembling the Burger Frenzi 3D letters.", 15),
+          bfClip("burger-frenzi-led-wiring-assembly", "Fitting and wiring the LEDs", "LED modules being fitted and wired inside the Burger Frenzi letters.", 17.9),
+          bfClip("burger-frenzi-electrical-quality-check", "Testing every electrical connection", "Quality check of the electrical connections in the illuminated letters.", 7.4),
+          bfClip("burger-frenzi-3d-illuminated-sign-test", "The illuminated sign lit up", "The Burger Frenzi illuminated sign switched on in the workshop.", 15),
+          bfClip("burger-frenzi-3d-letters-workshop", "Finished 3D letters", "The finished Burger Frenzi 3D letters in the workshop.", 11.8),
+        ] },
+        { title: "Illuminated pylon panel", videos: [
+          bfClip("burger-frenzi-pylon-lightbox-panel", "The illuminated pylon panel", "The new illuminated Burger Frenzi panel for The Stables Shopping Centre pylon.", 12.6),
+        ] },
+        { title: "Inside wall sign", text: "The \"Crave the Chaos!\" feature sign: red lettering assembled on the black panel, then detailed and finished.", videos: [
+          bfClip("burger-frenzi-wall-sign-red-vinyl-assembly", "Red lettering assembled", "Assembling the red Burger Frenzi lettering for the wall sign.", 17.1),
+          bfClip("burger-frenzi-non-illuminated-wall-sign", "The wall sign taking shape", "The Burger Frenzi wall sign taking shape in the workshop.", 13.6),
+          bfClip("burger-frenzi-wall-sign-detailing", "Detailing the slogan", "Detailing the Crave the Chaos slogan on the wall sign.", 5.3),
+          bfClip("burger-frenzi-wall-sign-finished", "The finished wall sign", "The finished Burger Frenzi Crave the Chaos wall sign.", 9.6),
+        ] },
+        { title: "Ready for installation", videos: [
+          bfClip("burger-frenzi-final-check-before-installation", "Final check before installation", "A final check of the Burger Frenzi signage before installation.", 15),
+          bfClip("burger-frenzi-packing-for-installation", "Wrapped up and ready to install", "The Burger Frenzi signage wrapped and ready for installation.", 12.9),
+        ] },
+      ],
+    },
+    result: {
+      title: "The result: a burger shop you can spot from the road",
+      paragraphs: ["Burger Frenzi now owns its corner of The Stables. The red 3D letters glow above the shop, the new pylon panel sits alongside Woolworths for every passing driver to see, and inside, the \"Crave the Chaos!\" acrylic sign is framed by wall lights and greenery, ready for customer photos."],
+      after: [
+        { src: `${bf}/burger-frenzi-pylon-sign-the-stables-shopping-centre.webp`, alt: "Burger Frenzi illuminated panel on The Stables Shopping Centre pylon sign", width: 1600, height: 1200 },
+        { src: `${bf}/burger-frenzi-acrylic-wall-sign-crave-the-chaos.webp`, alt: "Burger Frenzi acrylic wall sign with Crave the Chaos slogan between wall lights", width: 1600, height: 1200 },
+        { src: `${bf}/burger-frenzi-restaurant-interior-feature-sign.webp`, alt: "Burger Frenzi interior feature sign with greenery and wall lights", width: 1600, height: 1200 },
+      ],
+    },
+    why: {
+      title: "Why a written warranty matters for illuminated signs",
+      points: [
+        { label: "Electrical parts are covered.", text: "LED modules, drivers and wiring are the parts most likely to need attention, and they're included." },
+        { label: "Clear dates.", text: "The warranty starts on the installation date, so you know exactly when cover ends." },
+        { label: "Finishes are protected.", text: "Premature deterioration under normal conditions is covered." },
+        { label: "Local support.", text: "We make signs locally, so warranty fixes don't depend on overseas parts." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage. For Burger Frenzi, the two teams worked together on the measure, mockups, manufacture and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "Does illuminated signage come with a warranty?", answer: "Yes. Burger Frenzi's signage is covered by a 12-month written warranty that started on the installation date, 31 July 2026, and runs to 31 July 2027. It covers defects in materials or workmanship, faulty electrical components such as LED modules, drivers and wiring, and premature deterioration of finishes under normal conditions." },
+      { question: "When does a signage warranty start?", answer: "Our warranty period starts on the date of installation, not the date of order or manufacture. For Burger Frenzi, installation was completed on 31 July 2026, so the 12-month warranty runs through to 31 July 2027." },
+      { question: "Can you replace a panel on a shopping centre pylon sign?", answer: "Yes. We measure the existing pylon slot, then make a new illuminated panel to fit. For Burger Frenzi at The Stables Shopping Centre, we replaced a damaged, peeling panel with a new 1100 x 800 mm illuminated Burger Frenzi panel." },
+      { question: "What signage does a burger shop or takeaway need?", answer: "Most takeaways need a bright illuminated sign above the shop, a panel on the shopping centre pylon so drivers can find them, and a feature sign inside for atmosphere and customer photos. Burger Frenzi has all three." },
+      { question: "What is a 3D illuminated letter sign?", answer: "A 3D illuminated sign is made of raised letters with LED lighting inside, so the letters glow at night. Burger Frenzi's shop sign is 3800 x 1100 mm with 50 mm deep red illuminated lettering." },
+    ],
+    reels: [],
+    cta: { title: "Opening a restaurant or takeaway?", text: "Book a free signage consultation. We'll measure your site, show you mockups and back your signage with a written warranty." },
+  },
 ];
 
 export const getCaseStudy = (slug: string) => caseStudies.find((item) => item.slug === slug);
 
 /** Case studies tagged for a page, newest first. */
 export const caseStudiesFor = (tag: string, limit = 3) => caseStudies.filter((item) => item.tags.includes(tag)).sort((a, b) => b.published.localeCompare(a.published)).slice(0, limit);
+
+/** Every mock-up we made for a client (newest case study first), for showcases such as /sign-here. */
+export const caseStudyMockups = () => [...caseStudies].sort((a, b) => b.published.localeCompare(a.published))
+  .flatMap((study) => (study.mockups?.images ?? []).map((image) => ({ ...image, client: study.client.replace(/ Pty Ltd$/i, ""), slug: study.slug })));

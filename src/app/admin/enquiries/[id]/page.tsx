@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin-auth";
-import { enquiryStatuses, getEnquiry } from "@/lib/services/enquiries";
+import { enquiryStatuses, enquiryTypeLabel, getEnquiry } from "@/lib/services/enquiries";
 import { Download } from "lucide-react";
 import { AdminNav } from "../../admin-nav";
 import { EmailThread } from "@/app/admin/email-composer";
@@ -33,7 +33,7 @@ export default async function AdminEnquiryPage({ params }: { params: Promise<{ i
   return <>
     <AdminNav admin={{ email: admin.email, role: admin.role, store: admin.store }} />
     <Link className="text-link" href="/admin/enquiries">← Enquiries</Link>
-    <div className="admin-head"><div><h1>{enquiry.type === "booking" ? "Appointment request" : enquiry.type === "installer" ? "Installer application" : "Quote request"} · {enquiry.name}</h1><p>{enquiry.service} · received {enquiry.createdAt ? new Intl.DateTimeFormat("en-AU", { dateStyle: "full", timeStyle: "short", timeZone: "Australia/Melbourne" }).format(enquiry.createdAt) : "—"}</p></div><span className={`admin-store-badge${enquiry.store ? "" : " is-unassigned"}`}>{storeLabel(enquiry.store)}</span><a className="button button-light" href="#email">Email customer</a></div>
+    <div className="admin-head"><div><h1>{enquiryTypeLabel(enquiry.type)} · {enquiry.name}</h1><p>{enquiry.service} · received {enquiry.createdAt ? new Intl.DateTimeFormat("en-AU", { dateStyle: "full", timeStyle: "short", timeZone: "Australia/Melbourne" }).format(enquiry.createdAt) : "—"}</p></div><span className={`admin-store-badge${enquiry.store ? "" : " is-unassigned"}`}>{storeLabel(enquiry.store)}</span><a className="button button-light" href="#email">Email customer</a></div>
     <div className="admin-order-grid">
       <section className="admin-card">
         <h2>Request</h2>

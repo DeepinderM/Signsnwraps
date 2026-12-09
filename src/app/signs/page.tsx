@@ -33,7 +33,7 @@ const partnerOrganizationSchema = {
     { "@type": "Organization", name: "Quick Signage", url: "https://www.quicksignage.com.au/" },
     { "@type": "Organization", name: "QuickNeons", url: "https://quickneons.com.au/" },
     { "@type": "Organization", name: "BannerGuru", url: "https://bannerguru.com.au/" },
-    { "@type": "Organization", name: "Prestige Car Cleaning" },
+    { "@type": "Organization", name: "Prestige Car Cleaning", url: "https://prestigecarcleaning.com.au/" },
   ],
 };
 

@@ -17,7 +17,7 @@ const priority = (path: string) => path === "/" ? 1 : ["/signs", "/wraps"].inclu
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed = ["", "/signs", "/signs/signage", "/signs/shopfronts", "/signs/printing", "/signs/neon", "/signs/fleet", "/signs/projects", "/signs/book",
     "/wraps", "/wraps/vehicle-wraps", "/wraps/ppf", "/wraps/fleet", "/wraps/kits", "/wraps/shop", "/wraps/compare", "/wraps/how-to-install", "/wraps/installers", "/wraps/installers/join", "/wraps/book", "/wraps/faq",
-    "/trade", "/shipping-returns", "/services", "/industries", "/work", "/case-studies", "/expert-advice", "/book", "/quote", "/locations", "/about", "/contact"];
+    "/trade", "/shipping-returns", "/services", "/industries", "/work", "/case-studies", "/expert-advice", "/book", "/quote", "/sign-here", "/locations", "/about", "/contact"];
   const content = [
     ...services.filter((item) => !serviceHomes[item.slug]).map((item) => `/services/${item.slug}`),
     ...industries.map((item) => `/industries/${item.slug}`), ...locations.map((item) => `/locations/${item.slug}`), ...projects.map((item) => `/work/${item.slug}`), ...caseStudies.map((item) => `/case-studies/${item.slug}`),

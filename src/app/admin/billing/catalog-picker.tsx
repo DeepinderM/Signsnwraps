@@ -12,6 +12,7 @@ import { perM2Text, ratePricedText, sizeFromName, stickerPriceAtRate, stickerPri
 import { StickerRatePicker } from "./sticker-rate-picker";
 import { LetterSignForm } from "./letter-sign-form";
 import { AcpSignForm } from "./acp-sign-form";
+import { FoamboardSignForm } from "./foamboard-sign-form";
 import { CustomLightboxForm } from "./custom-lightbox-form";
 import { FrameColourField } from "./frame-colour-field";
 import { DEFAULT_FRAME_COLOUR, frameColourLine } from "@/lib/lightboxes";
@@ -34,6 +35,7 @@ export function CatalogPicker({ items, kind, onAdd, onClose }: { items: CatalogI
   const [vinylMix, setVinylMix] = useState(false);
   const [letterSign, setLetterSign] = useState(false);
   const [acpSign, setAcpSign] = useState(false);
+  const [foamSign, setFoamSign] = useState(false);
   const [lightbox, setLightbox] = useState(false);
   const [frameColour, setFrameColour] = useState(DEFAULT_FRAME_COLOUR);
   const [choices, setChoices] = useState<number[]>([]);
@@ -57,6 +59,7 @@ export function CatalogPicker({ items, kind, onAdd, onClose }: { items: CatalogI
   // Offer the custom-size sticker when browsing stickers or searching for one.
   const showLightbox = category === "Lightboxes" || (!category && words.length > 0 && words.every((word) => "custom size light box lightbox lightboxes illuminated".includes(word)));
   const showAcpSign = category === "ACP Panels" || (!category && words.length > 0 && words.every((word) => "acp panel panels sign signage board printed laminated".includes(word)));
+  const showFoamSign = category === "Foamboard" || (!category && words.length > 0 && words.some((word) => /^fo[ar]m/.test(word)) && words.every((word) => "foam foamboard formboard foam-board board sign signage printed laminated".includes(word)));
   const showLetterSign = category === "3D Letters" || (!category && words.length > 0 && words.every((word) => "3d letter letters sign signage 3dl channel".includes(word)));
   // Mixed-size vinyl stickers cut from one roll: with the stickers, or when searching for vinyl / roll / mixed.
   const showVinylMix = category === "Stickers" || (!category && words.length > 0 && words.every((word) => "vinyl sticker stickers mixed sizes roll multiple different cut".includes(word)));
@@ -91,7 +94,7 @@ export function CatalogPicker({ items, kind, onAdd, onClose }: { items: CatalogI
   const stickerRate = selected && stickerSize && runIndex >= 0 ? stickerPricePerM2(unit - designCents, stickerSize[0], stickerSize[1], runLabel) : null;
   const [showRate, setShowRate] = useState(false);
 
-  const addCustom = (line: PickedLine) => { onAdd(line); setAdded(`Added: ${line.code ?? line.description.split("\n")[0]}`); setCustomSticker(false); setVinylMix(false); setLetterSign(false); setAcpSign(false); setLightbox(false); };
+  const addCustom = (line: PickedLine) => { onAdd(line); setAdded(`Added: ${line.code ?? line.description.split("\n")[0]}`); setCustomSticker(false); setVinylMix(false); setLetterSign(false); setAcpSign(false); setFoamSign(false); setLightbox(false); };
 
   function add() {
     if (!selected || quantity <= 0 || (byArea && !sizeOk) || (mixed && !mixLayout) || (byArea && useOffcut && offcut && !offcutPlan.layout)) return;
@@ -127,13 +130,14 @@ export function CatalogPicker({ items, kind, onAdd, onClose }: { items: CatalogI
       <b>Add from catalog</b><small>{items.length} products · prices ex GST</small>
       <button type="button" className="cat-close" onClick={onClose} aria-label="Close catalog"><X aria-hidden /></button>
     </div>
-    {lightbox ? <CustomLightboxForm kind={kind} onAdd={addCustom} onBack={() => setLightbox(false)} /> : acpSign ? <AcpSignForm kind={kind} onAdd={addCustom} onBack={() => setAcpSign(false)} /> : letterSign ? <LetterSignForm kind={kind} onAdd={addCustom} onBack={() => setLetterSign(false)} /> : customSticker ? <CustomStickerForm items={items} kind={kind} onAdd={addCustom} onBack={() => setCustomSticker(false)} /> : vinylMix ? <VinylMixForm kind={kind} onAdd={addCustom} onBack={() => setVinylMix(false)} /> : !selected ? <>
+    {lightbox ? <CustomLightboxForm kind={kind} onAdd={addCustom} onBack={() => setLightbox(false)} /> : acpSign ? <AcpSignForm kind={kind} onAdd={addCustom} onBack={() => setAcpSign(false)} /> : foamSign ? <FoamboardSignForm kind={kind} onAdd={addCustom} onBack={() => setFoamSign(false)} /> : letterSign ? <LetterSignForm kind={kind} onAdd={addCustom} onBack={() => setLetterSign(false)} /> : customSticker ? <CustomStickerForm items={items} kind={kind} onAdd={addCustom} onBack={() => setCustomSticker(false)} /> : vinylMix ? <VinylMixForm kind={kind} onAdd={addCustom} onBack={() => setVinylMix(false)} /> : !selected ? <>
       <label className="cat-search"><Search aria-hidden /><input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search e.g. business cards velvet, A5 flyer, corflute 600x900" aria-label="Search the catalog" /></label>
       <div className="cat-chips" role="group" aria-label="Categories"><button type="button" aria-pressed={!category} onClick={() => { setCategory(""); setSubcategory(""); }}>All</button>{categories.map((name) => <button type="button" key={name} aria-pressed={category === name} onClick={() => { setCategory(name); setSubcategory(""); setQuery(""); }}>{name}</button>)}</div>
       {subcategories.length > 0 && <div className="cat-chips cat-subchips" role="group" aria-label={`${category} types`}><button type="button" aria-pressed={!subcategory} onClick={() => setSubcategory("")}>All {category.toLowerCase()}</button>{subcategories.map((name) => <button type="button" key={name} aria-pressed={subcategory === name} onClick={() => setSubcategory(name)}>{name}</button>)}</div>}
       {added && <p className="admin-ok cat-added" role="status">{added}. Pick another product or close the catalog.</p>}
       {showLightbox && <button type="button" className="cat-custom" onClick={() => { setLightbox(true); setAdded(""); }}><b>Custom size lightbox</b><small>Round, square or rectangular in any size (mm), priced from the lightbox price list.</small><em>Price by size →</em></button>}
-      {showAcpSign && <button type="button" className="cat-custom" onClick={() => { setAcpSign(true); setAdded(""); }}><b>ACP sign, any size (vinyl printed &amp; laminated)</b><small>Enter the size; the cheapest combination of panels is worked out, with a layout diagram.</small><em>Calculate →</em></button>}
+      {showAcpSign && <button type="button" className="cat-custom" onClick={() => { setAcpSign(true); setAdded(""); }}><b>ACP sign, any size (vinyl printed &amp; laminated)</b><small>Enter one or more sizes; the cheapest combination of panels is worked out, with a cutting plan.</small><em>Calculate →</em></button>}
+      {showFoamSign && <button type="button" className="cat-custom" onClick={() => { setFoamSign(true); setAdded(""); }}><b>Foamboard sign, any size (printed &amp; laminated)</b><small>Priced by size: $55 minimum per sign; custom cut shapes +$25 each. Single or double-sided.</small><em>Calculate →</em></button>}
       {showLetterSign && <button type="button" className="cat-custom" onClick={() => { setLetterSign(true); setAdded(""); }}><b>3D letter sign builder</b><small>Ready-made builds or custom, priced per letter by height. Writes the product code for client and production.</small><em>Build →</em></button>}
       {showVinylMix && <button type="button" className="cat-custom" onClick={() => { setVinylMix(true); setAdded(""); }}><b>Vinyl stickers: mixed sizes</b><small>Several sizes cut from one roll, charged for the roll used at a rate per m²</small><em>Lay out on roll →</em></button>}
       {showCustomSticker && <button type="button" className="cat-custom" onClick={() => { setCustomSticker(true); setAdded(""); }}><b>Custom size sticker</b><small>Any shape and size in mm, priced from the standard sticker range</small><em>Price by size →</em></button>}

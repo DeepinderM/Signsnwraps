@@ -12,7 +12,9 @@ import type { UploadedFile } from "@/lib/uploads";
 // Each enquiry is diverted to one store (`store`) by a super admin; store staff only see their store's.
 // `notes` is the internal timeline (staff notes plus logged diverts and status changes); customers never see it.
 
-export type EnquiryType = "booking" | "quote" | "installer";
+export type EnquiryType = "booking" | "quote" | "installer" | "sign-here";
+/** How each kind of enquiry is named in admin and staff emails. */
+export const enquiryTypeLabel = (type: EnquiryType) => ({ booking: "Appointment request", quote: "Quote request", installer: "Installer application", "sign-here": "Sign Here entry" })[type];
 export type EnquiryStatus = "new" | "contacted" | "booked" | "quoted" | "won" | "lost" | "closed";
 
 export const enquiryStatuses: { value: EnquiryStatus; label: string }[] = [
@@ -37,6 +39,8 @@ export type EnquiryInput = {
   /** Files the browser already uploaded to Storage (preferred: no request-size limit). */
   uploads?: { session: string; files: UploadedFile[] };
   attribution?: Attribution;
+  /** Sign Here: the business name normalised, so each business can enter once. */
+  businessKey?: string;
 };
 
 export type StoredFile = { name: string; path: string; contentType: string; size: number };
@@ -87,20 +91,20 @@ async function notifyStaff(id: string, input: EnquiryInput) {
   const to = process.env.ENQUIRY_NOTIFY_EMAIL;
   if (!to) return;
   const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
-  const what = input.type === "booking" ? `Consultation request · ${input.date} ${input.time}` : input.type === "installer" ? "Installer application" : "Quote request";
+  const what = input.type === "booking" ? `Consultation request · ${input.date} ${input.time}` : enquiryTypeLabel(input.type);
   const lines = [
     `${what} — ${input.service}`, "",
     `Name: ${input.name}`, `Business: ${input.business || "—"}`, `Email: ${input.email}`, `Phone: ${input.phone}`, `Location: ${input.location || "—"}`,
     ...Object.entries(input.details ?? {}).filter(([, value]) => value).map(([key, value]) => `${key}: ${value}`),
     "", input.description || "(no description)", "", `Open in admin: ${site}/admin/enquiries/${id}`,
   ];
-  await db().collection("mail").add({ to: to.split(",").map((email) => email.trim()).filter(Boolean), replyTo: input.email, message: { subject: `New ${input.type === "booking" ? "booking request" : input.type === "installer" ? "installer application" : "quote request"}: ${input.service} — ${input.name}`, text: lines.join("\n") } });
+  await db().collection("mail").add({ to: to.split(",").map((email) => email.trim()).filter(Boolean), replyTo: input.email, message: { subject: `New ${input.type === "booking" ? "booking request" : enquiryTypeLabel(input.type).toLowerCase()}: ${input.service} — ${input.name}`, text: lines.join("\n") } });
 }
 
 function toEnquiry(id: string, data: DocumentData): Enquiry {
   return {
     id,
-    type: data.type === "booking" || data.type === "installer" ? data.type : "quote",
+    type: data.type === "booking" || data.type === "installer" || data.type === "sign-here" ? data.type : "quote",
     status: enquiryStatuses.some((item) => item.value === data.status) ? data.status : "new",
     createdAt: typeof data.createdAt?.toMillis === "function" ? data.createdAt.toMillis() : 0,
     name: data.name ?? "", business: data.business ?? "", email: data.email ?? "", phone: data.phone ?? "",
@@ -125,6 +129,12 @@ export async function listEnquiries(limit = 200, store?: StoreId) {
   }
   const snapshot = await enquiries().orderBy("createdAt", "desc").limit(limit).get();
   return snapshot.docs.map((doc) => toEnquiry(doc.id, doc.data()));
+}
+
+/** Sign Here allows one entry per business. */
+export async function signHereEntered(businessKey: string) {
+  const snapshot = await enquiries().where("businessKey", "==", businessKey).limit(5).get();
+  return snapshot.docs.some((doc) => doc.get("type") === "sign-here");
 }
 
 export async function getEnquiry(id: string) {

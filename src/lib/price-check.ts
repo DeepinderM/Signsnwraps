@@ -1,6 +1,7 @@
 import "server-only";
 import { ACP_PANELS, acpSizesOf, panelsForSet, planAcpSigns, PVC_MOUNT_PRICES } from "@/lib/acp-panels";
 import type { LineItem } from "@/lib/billing";
+import { FOAMBOARD_CODE, FOAMBOARD_SHEET, FOAMBOARD_SHEETS_CODE, foamboardPrice, foamboardSheetCents, parseFoamboardSizes } from "@/lib/foamboard";
 import { rollUsage, type CatalogItem } from "@/lib/catalog-types";
 import { customStickerPrice, sizeFromName, STICKER_M2_RATES, stickerDesignOptions, stickerPriceAtRate, stickerReferences } from "@/lib/custom-sticker";
 import { CHANNEL_MOUNT, decodeLetterCode, installationOptions, letterHeights, letterPriceCents, POWER_ADAPTER, SMALL_NON_LIT } from "@/lib/letter-signs";
@@ -68,6 +69,18 @@ function fromCalculators(line: LineItem, catalog: CatalogItem[]) {
   if (ACP_PANELS.some((panel) => panel.code === code && panel.priceCents === unit)) return true;
   const pvc = /^MNT-PVC(10|16|20)-(W|B)$/.exec(code);
   if (pvc) return unit === PVC_MOUNT_PRICES[pvc[2] === "B" ? "black" : "white"];
+  // Foamboard sign priced by size: the size, sides and custom cut are in the code.
+  // Foamboard order charged as whole sheets (by size it came to more): re-plan the sizes on the line.
+  const foamSheets = FOAMBOARD_SHEETS_CODE.exec(code);
+  if (foamSheets) {
+    const doubleSided = foamSheets[1] === "D";
+    const sizes = parseFoamboardSizes(/Sizes: (.+)/.exec(line.description)?.[1] ?? "");
+    const plan = sizes.length ? planAcpSigns(sizes.map((size) => ({ widthMm: size.widthMm, heightMm: size.heightMm, qty: size.qty })), [FOAMBOARD_SHEET]) : null;
+    const bySize = sizes.reduce((sum, size) => sum + foamboardPrice({ ...size, doubleSided }).cents * size.qty, 0);
+    return !!plan && line.qty === plan.count && unit === foamboardSheetCents(doubleSided) && bySize > plan.count * unit;
+  }
+  const foam = FOAMBOARD_CODE.exec(code);
+  if (foam) return unit === foamboardPrice({ widthMm: Number(foam[1]), heightMm: Number(foam[2]), doubleSided: foam[3] === "D", customCut: !!foam[4] }).cents;
   // ACP sign: the cheapest sheet plan for the size, number of signs and chosen sheet sizes.
   if (code === "ACP-SIGN" && line.acp) {
     const job = planAcpSigns(acpSizesOf(line.acp, line.qty), panelsForSet(line.acp.panelSet));

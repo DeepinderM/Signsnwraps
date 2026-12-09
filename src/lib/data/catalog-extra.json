@@ -516,5 +516,30 @@
         ]
       }
     ]
+  },
+  {
+    "id": "foamboard-sheet-2400x1200",
+    "name": "Foamboard sheet 2400 x 1200 mm",
+    "category": "Foamboard",
+    "priceCents": 26000,
+    "unit": "each",
+    "code": "FOAM-1224",
+    "description": "Printed and laminated.",
+    "production": "Foamboard 2400 x 1200 mm: print to artwork (single or both sides, as on the line), laminate.",
+    "options": [
+      {
+        "name": "Printing",
+        "values": [
+          {
+            "label": "Single-sided",
+            "extraCents": 0
+          },
+          {
+            "label": "Double-sided",
+            "extraCents": 12000
+          }
+        ]
+      }
+    ]
   }
 ]

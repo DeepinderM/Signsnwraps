@@ -65,7 +65,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return <article className="cs-page">
     <JsonLd data={article} />
-    {[study.production?.video, study.installation?.video, study.result.video].filter((video): video is CaseVideo => !!video).map((video) => <JsonLd key={video.src} data={{ "@context": "https://schema.org", "@type": "VideoObject", name: video.title, description: video.description, thumbnailUrl: absoluteUrl(video.poster), contentUrl: absoluteUrl(video.src), uploadDate: video.uploadDate, duration: video.duration }} />)}
+    {[study.production?.video, study.installation?.video, study.result.video, ...(study.build?.groups.flatMap((group) => group.videos) ?? [])].filter((video): video is CaseVideo => !!video).map((video) => <JsonLd key={video.src} data={{ "@context": "https://schema.org", "@type": "VideoObject", name: video.title, description: video.description, thumbnailUrl: absoluteUrl(video.poster), contentUrl: absoluteUrl(video.src), uploadDate: video.uploadDate, duration: video.duration }} />)}
     <header className="cs-hero image-frame">
       <Image src={study.featured.src} alt={study.featured.alt} fill priority sizes="100vw" style={study.heroPosition ? { objectPosition: study.heroPosition } : undefined} />
       <div className="cs-hero-shade"><div className="container">
@@ -125,6 +125,14 @@ export default async function CaseStudyPage({ params }: Props) {
       {study.production.images && study.production.video ? <MediaGrid images={study.production.images} video={study.production.video} label="Production photos and video" />
         : study.production.images ? <Gallery images={study.production.images} label="Production photos" /> : study.production.video && <VideoFigure video={study.production.video} />}
     </div></section>)}
+    {study.build && <section className="section cs-block cs-build"><div className="container">
+      <span className="eyebrow">BEHIND THE BUILD</span><h2 className="heading-lg">{study.build.title}</h2>
+      <div className="cs-text"><p>{study.build.intro}</p></div>
+      {study.build.groups.map((group) => <div key={group.title} className="cs-earlier-group"><h3>{group.title}</h3>{group.text && <p>{group.text}</p>}
+        <div className="cs-videos cs-build-videos">{group.videos.map((video) => <figure key={video.src} className={`cs-video${video.height > video.width ? " is-portrait" : ""}`}>
+          <video controls muted preload="none" playsInline poster={video.poster} width={video.width} height={video.height}><source src={video.src} type="video/mp4" />{video.description}</video>
+          <figcaption>{video.title}</figcaption></figure>)}</div></div>)}
+    </div></section>}
 
     {study.installation?.images && <section className="section cs-block cs-tint"><div className="container">
       <span className="eyebrow">PRODUCTION &amp; INSTALLATION</span><h2 className="heading-lg">{study.installation.title}</h2>

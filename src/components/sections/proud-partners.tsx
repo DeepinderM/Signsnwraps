@@ -42,6 +42,7 @@ const partners: Partner[] = [
   },
   {
     name: "Prestige Car Cleaning",
+    url: "https://prestigecarcleaning.com.au/",
     logo: prestigeCarCleaningLogo,
     description: "Car cleaning and vehicle detailing.",
     compact: true,

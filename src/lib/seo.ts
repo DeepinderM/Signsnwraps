@@ -15,6 +15,12 @@ export const SITE = {
   address: { street: "Unit 6, 151 Dohertys Road", locality: "Laverton North", region: "VIC", postalCode: "3026", country: "AU" },
   areaServed: ["Laverton North", "Melbourne", "Geelong", "Victoria", "Australia"],
   openingHours: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:30", closes: "17:00" }],
+  /** Official social profiles (footer, contact page, and sameAs in structured data). */
+  social: [
+    { name: "Instagram", handle: "@signs.n.wraps", url: "https://www.instagram.com/signs.n.wraps/" },
+    { name: "Facebook", handle: "Signs N' Wraps", url: "https://www.facebook.com/profile.php?id=61596999157718" },
+    { name: "YouTube", handle: "@signsnwraps", url: "https://www.youtube.com/@signsnwraps" },
+  ],
 } as const;
 
 export const absoluteUrl = (path = "/") => `${SITE_URL}${path === "/" ? "" : path}`;
@@ -48,11 +54,11 @@ export function siteGraph() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", "@id": ORG_ID, name: SITE.name, alternateName: SITE.alternateNames, url: absoluteUrl("/"), logo: absoluteUrl("/icon.png"), email: SITE.email, slogan: SITE.tagline, description: SITE.summary },
+      { "@type": "Organization", "@id": ORG_ID, name: SITE.name, alternateName: SITE.alternateNames, url: absoluteUrl("/"), logo: absoluteUrl("/icon.png"), email: SITE.email, slogan: SITE.tagline, description: SITE.summary, sameAs: SITE.social.map((item) => item.url) },
       { "@type": "WebSite", "@id": WEBSITE_ID, url: absoluteUrl("/"), name: SITE.name, alternateName: SITE.alternateNames, inLanguage: "en-AU", publisher: { "@id": ORG_ID } },
       {
         "@type": ["LocalBusiness", "AutomotiveBusiness"], "@id": BUSINESS_ID, name: SITE.name, alternateName: SITE.alternateNames, url: absoluteUrl("/"), image: absoluteUrl("/opengraph-image"), logo: absoluteUrl("/icon.png"),
-        description: SITE.summary, email: SITE.email, ...(SITE.telephone ? { telephone: SITE.telephone } : {}), address, parentOrganization: { "@id": ORG_ID },
+        description: SITE.summary, email: SITE.email, sameAs: SITE.social.map((item) => item.url), ...(SITE.telephone ? { telephone: SITE.telephone } : {}), address, parentOrganization: { "@id": ORG_ID },
         areaServed: SITE.areaServed.map((name) => ({ "@type": "Place", name })),
         openingHoursSpecification: SITE.openingHours.map((slot) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: slot.days, opens: slot.opens, closes: slot.closes })),
         knowsAbout: ["Commercial signage", "Shopfront signage", "Large format printing", "Neon signs", "Fleet signage", "Vehicle wraps", "Fleet wraps", "Colour change wraps", "Paint protection film", "Pre-cut PPF kits"],

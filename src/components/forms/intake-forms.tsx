@@ -22,13 +22,13 @@ function ReceivedFilesList({ received }: { received: ReceivedFiles }) {
 
 const serviceOptions = enquiryServices;
 const locationOptions: { value: string; label: string }[] = serviceRegions.map(({ value, label }) => ({ value, label }));
-function addAttribution(form: FormData) {
+export function addAttribution(form: FormData) {
   const params = new URLSearchParams(window.location.search);
   for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) form.set(key, params.get(key) ?? "");
   form.set("landing_page", window.location.pathname);
 }
 /** Spam trap: hidden from people, filled in by bots; the API discards submissions that include it. */
-function Honeypot() {
+export function Honeypot() {
   return <div className="hp-field" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>;
 }
 function daysFromNow(offset: number) { const date = new Date(); date.setDate(date.getDate() + offset); return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`; }
