@@ -6,7 +6,9 @@ import "./theme-light.css";
 import "./theme-wraps.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { Suspense } from "react";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { SectionSwitch } from "@/components/layout/section-switch";
 import { FloatingActions } from "@/components/layout/floating-actions";
@@ -26,5 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-AU" data-scroll-behavior="smooth"><body><JsonLd data={siteGraph()} /><AnalyticsTracker /><Header /><main><SectionSwitch /><Breadcrumbs />{children}</main><Footer /><FloatingActions /></body></html>;
+  return <html lang="en-AU" data-scroll-behavior="smooth"><body><JsonLd data={siteGraph()} /><AnalyticsTracker /><Suspense fallback={null}><GoogleAnalytics /></Suspense><Header /><main><SectionSwitch /><Breadcrumbs />{children}</main><Footer /><FloatingActions /></body></html>;
 }
