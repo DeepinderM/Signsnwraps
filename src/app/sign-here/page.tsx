@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, BadgeCheck, Factory, MessageCircle, PenLine, Share2, Sparkles, UserPlus, Megaphone } from "lucide-react";
+import { BadgeCheck, Factory, MessageCircle, PenLine, Share2, Sparkles, UserPlus, Megaphone } from "lucide-react";
 import { pageMetadata, SITE } from "@/lib/seo";
 import { FaqSection } from "@/components/seo/faq-section";
-import { SignHereForm } from "@/components/forms/sign-here-form";
+import { SignHereModal } from "@/components/sign-here/sign-here-modal";
 import { PICKS_PER_WEEK, signHereFaqs, signHereInstagramPosts, signHerePicks } from "@/lib/data/sign-here";
 import { InstagramReel } from "@/components/case-studies/instagram-reel";
 import { caseStudyMockups, getCaseStudy } from "@/lib/data/case-studies";
@@ -37,7 +37,7 @@ export default function SignHerePage() {
         <span className="eyebrow">FREE EVERY FRIDAY</span>
         <h1 className="heading-xl">Sign Here.<br />Get a free sign design. <span aria-hidden>✍️</span></h1>
         <p className="body-lg">Every Friday we pick {PICKS_PER_WEEK} local businesses and design their new sign for free.</p>
-        <a className="button button-orange sh-hero-cta" href="#enter">Enter now <ArrowDown aria-hidden /></a>
+        <button type="button" className="button button-orange sh-hero-cta" data-sign-here-open aria-haspopup="dialog">Enter now <PenLine aria-hidden /></button>
       </div>
       <MockupCarousel mockups={mockups} />
     </div></section>
@@ -47,18 +47,21 @@ export default function SignHerePage() {
       <ol className="sh-steps">{steps.map((step, index) => <li key={step.title}><span className="sh-step-icon"><step.icon aria-hidden /></span><b><i>{index + 1}</i> {step.title}</b><p>{step.text}</p></li>)}</ol>
     </div></section>
 
-    <section className="section sh-enter" id="enter"><div className="container sh-enter-grid">
+    <section className="section sh-enter"><div className="container sh-enter-grid">
       <div>
         <span className="eyebrow">ENTER NOW</span><h2 className="heading-lg">Put your business in the draw.</h2>
         <p className="body-lg">It takes a minute. Add your logo and a photo of your shopfront or vehicle if you have them: it helps us make your mock-up look real.</p>
+      </div>
+      <div className="sh-enter-card">
         <h3 className="sh-get-title">What you get</h3>
         <ul className="sh-get">
           <li><BadgeCheck aria-hidden /> A professional sign mock-up of your business</li>
           <li><Megaphone aria-hidden /> Posted and tagged on our Instagram and Facebook (free exposure)</li>
           <li><MessageCircle aria-hidden /> A no-pressure chat if you want to make it real</li>
         </ul>
+        <button type="button" className="button button-orange sh-enter-button" data-sign-here-open aria-haspopup="dialog">Enter Sign Here ✍️</button>
+        <p className="sign-here-small">Free · one entry per business · no obligation</p>
       </div>
-      <SignHereForm />
     </div></section>
 
     <section className="section sh-picks"><div className="container">
@@ -97,6 +100,8 @@ export default function SignHerePage() {
     </div></section>
 
     <FaqSection items={signHereFaqs} title="Sign Here questions." intro="It's free, there's no obligation, and five businesses are picked every Friday." />
+
+    <SignHereModal />
 
     <section className="section sh-terms" id="terms"><div className="container">
       <h2>Sign Here terms</h2>
