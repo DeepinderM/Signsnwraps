@@ -703,3 +703,19 @@ button.float-cta-link{border:0;font:inherit;font-weight:600;font-size:16px;curso
 .sh-modal .sign-here-form{border-radius:0;box-shadow:none;padding-top:0}
 .sh-modal .quote-modal-head{padding:28px 64px 8px 34px}
 @media(max-width:640px){.sh-modal .quote-modal-head{padding:24px 56px 4px 18px}}
+
+/* Sign Here promo, above the footer on public pages */
+.sh-promo{background:linear-gradient(135deg,#13233A 0%,#173a5f 65%,#026BA3 140%);color:#fff;padding:44px 0;margin-top:0}
+.sh-promo-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center}
+.sh-promo .eyebrow{color:#7fd3ff}
+.sh-promo h2{margin:10px 0;color:#fff;font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.08;letter-spacing:-.04em}
+.sh-promo p{margin:0;color:#d6e2f0;font-size:16px;line-height:1.6;max-width:520px}
+.sh-promo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:20px}
+.sh-promo-actions .button{display:inline-flex;align-items:center;gap:8px}.sh-promo-actions .button svg{width:18px;height:18px}
+.sh-promo-more{color:#fff;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.sh-promo-mockups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sh-promo-mockups img{display:block;width:100%;height:auto;aspect-ratio:1600/1131;object-fit:contain;background:#fff;border-radius:12px;box-shadow:0 14px 30px -18px rgba(0,0,0,.7)}
+.sh-promo-mockups img:nth-child(2){transform:translateY(-10px)}
+@media(max-width:900px){.sh-promo-grid{grid-template-columns:1fr;gap:24px}}
+@media(max-width:520px){.sh-promo{padding:36px 0}.sh-promo-actions .button{width:100%;justify-content:center}}
+.sh-promo h2{font-weight:800}

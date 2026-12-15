@@ -190,13 +190,26 @@ type OpenSheet = { panel: AcpPanel; free: FreeRect[]; placements: AcpPlacement[]
 
 const newSheet = (panel: AcpPanel): OpenSheet => { const s = sheetSize(panel); return { panel, free: [{ x: 0, y: 0, w: s.w, h: s.h }], placements: [] }; };
 
-/** Best spot for a piece in a sheet (best short-side fit), trying both orientations. */
-function bestSpot(sheet: OpenSheet, piece: AcpPiece) {
+/**
+ * How a free spot is scored (lower is better). Several rules are tried and the cheapest result kept: "short" (best
+ * short-side fit) was the original; the others find layouts it misses, e.g. 5 × 600 × 900 on one 2400 × 1200 sheet.
+ */
+type FitRule = "short" | "long" | "area" | "wide";
+const FIT_RULES: FitRule[] = ["short", "long", "area", "wide"];
+const fitScore = (rule: FitRule, rect: FreeRect, w: number, h: number) =>
+  rule === "long" ? Math.max(rect.w - w, rect.h - h)
+  : rule === "area" ? rect.w * rect.h - w * h
+  // "wide": lay pieces along the sheet's long side first, then short-side fit.
+  : rule === "wide" ? (w >= h ? 0 : 1e9) + Math.min(rect.w - w, rect.h - h)
+  : Math.min(rect.w - w, rect.h - h);
+
+/** Best spot for a piece in a sheet under a fit rule, trying both orientations. */
+function bestSpot(sheet: OpenSheet, piece: AcpPiece, rule: FitRule = "short") {
   let best: { rect: number; w: number; h: number; score: number } | null = null;
   sheet.free.forEach((rect, index) => {
     for (const [w, h] of [[piece.widthMm, piece.heightMm], [piece.heightMm, piece.widthMm]]) {
       if (w <= rect.w && h <= rect.h) {
-        const score = Math.min(rect.w - w, rect.h - h);
+        const score = fitScore(rule, rect, w, h);
         if (!best || score < best.score) best = { rect: index, w, h, score };
       }
     }
@@ -216,12 +229,12 @@ function place(sheet: OpenSheet, piece: AcpPiece, spot: { rect: number; w: numbe
 }
 
 /** Pack pieces onto sheets; `choose` picks the sheet type to open when a piece fits nowhere yet. */
-function pack(pieces: AcpPiece[], choose: (piece: AcpPiece) => AcpPanel, panels: AcpPanel[]) {
+function pack(pieces: AcpPiece[], choose: (piece: AcpPiece) => AcpPanel, panels: AcpPanel[], rule: FitRule = "short") {
   const sheets: OpenSheet[] = [];
   for (const piece of pieces) {
     let target: { sheet: OpenSheet; spot: NonNullable<ReturnType<typeof bestSpot>> } | null = null;
-    for (const sheet of sheets) { const spot = bestSpot(sheet, piece); if (spot && (!target || spot.score < target.spot.score)) target = { sheet, spot }; }
-    if (!target) { const sheet = newSheet(choose(piece)); sheets.push(sheet); target = { sheet, spot: bestSpot(sheet, piece)! }; }
+    for (const sheet of sheets) { const spot = bestSpot(sheet, piece, rule); if (spot && (!target || spot.score < target.spot.score)) target = { sheet, spot }; }
+    if (!target) { const sheet = newSheet(choose(piece)); sheets.push(sheet); target = { sheet, spot: bestSpot(sheet, piece, rule)! }; }
     place(target.sheet, piece, target.spot);
   }
   // Swap any sheet for a cheaper size if its pieces still fit.
@@ -230,7 +243,7 @@ function pack(pieces: AcpPiece[], choose: (piece: AcpPiece) => AcpPanel, panels:
       if (panel.priceCents >= sheet.panel.priceCents) break;
       const trial = newSheet(panel);
       const order = [...sheet.placements].map((item) => item.piece).sort((a, b) => b.widthMm * b.heightMm - a.widthMm * a.heightMm);
-      if (order.every((piece) => { const spot = bestSpot(trial, piece); if (spot) place(trial, piece, spot); return !!spot; })) return trial;
+      if (order.every((piece) => { const spot = bestSpot(trial, piece, rule); if (spot) place(trial, piece, spot); return !!spot; })) return trial;
     }
     return sheet;
   });
@@ -263,7 +276,8 @@ export function planAcpSigns(sizes: AcpSignSize[], panels: AcpPanel[] = ACP_PANE
     [...pieces].sort((a, b) => b.widthMm * b.heightMm - a.widthMm * a.heightMm),
     [...pieces].sort((a, b) => Math.max(b.widthMm, b.heightMm) - Math.max(a.widthMm, a.heightMm)),
   ];
-  const candidates = orders.flatMap((order) => choosers.map((choose) => toJobSheets(pack(order, choose, panels))));
+  // The original rule's layouts come first, so a job keeps its layout when another rule only ties on cost.
+  const candidates = FIT_RULES.flatMap((rule) => orders.flatMap((order) => choosers.map((choose) => toJobSheets(pack(order, choose, panels, rule)))));
   const cost = (sheets: AcpSheet[]) => sheets.reduce((sum, sheet) => sum + sheet.panel.priceCents, 0);
   candidates.sort((a, b) => cost(a) - cost(b) || a.length - b.length);
   const sheets = candidates[0];

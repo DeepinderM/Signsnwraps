@@ -6,6 +6,8 @@ import "./theme-light.css";
 import "./theme-wraps.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { SignHerePromo } from "@/components/sign-here/sign-here-promo";
+import { SignHerePromoGate } from "@/components/sign-here/sign-here-promo-gate";
 import { Suspense } from "react";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
 import { GoogleAnalytics } from "@/components/google-analytics";
@@ -28,5 +30,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-AU" data-scroll-behavior="smooth"><body><JsonLd data={siteGraph()} /><AnalyticsTracker /><Suspense fallback={null}><GoogleAnalytics /></Suspense><Header /><main><SectionSwitch /><Breadcrumbs />{children}</main><Footer /><FloatingActions /></body></html>;
+  return <html lang="en-AU" data-scroll-behavior="smooth"><body><JsonLd data={siteGraph()} /><AnalyticsTracker /><Suspense fallback={null}><GoogleAnalytics /></Suspense><Header /><main><SectionSwitch /><Breadcrumbs />{children}</main><SignHerePromoGate><SignHerePromo /></SignHerePromoGate><Footer /><FloatingActions /></body></html>;
 }

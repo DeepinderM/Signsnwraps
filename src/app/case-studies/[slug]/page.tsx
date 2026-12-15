@@ -112,7 +112,7 @@ export default async function CaseStudyPage({ params }: Props) {
     {study.specs && <section className="section cs-block"><div className="container">
       <span className="eyebrow">SPECIFICATIONS</span><h2 className="heading-lg">{study.specs.title}</h2>
       <div className="cs-spec-wrap"><table className="cs-specs"><thead><tr>{study.specs.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-        <tbody>{study.specs.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th key={index} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>
+        <tbody>{study.specs.rows.map((row, rowIndex) => <tr key={`${rowIndex}-${row[0]}`}>{row.map((cell, index) => index === 0 ? <th key={index} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>
       {study.specs.note && <p className="cs-spec-note">{study.specs.note}</p>}
     </div></section>}
 

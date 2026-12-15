@@ -1,6 +1,7 @@
 import "server-only";
 import { ACP_PANELS, acpSizesOf, panelsForSet, planAcpSigns, PVC_MOUNT_PRICES } from "@/lib/acp-panels";
 import type { LineItem } from "@/lib/billing";
+import { CORFLUTE_CODE, CORFLUTE_DESIGN, CORFLUTE_SHEET, corflutePrice, parseCorfluteSizes } from "@/lib/corflute";
 import { FOAMBOARD_CODE, FOAMBOARD_SHEET, FOAMBOARD_SHEETS_CODE, foamboardPrice, foamboardSheetCents, parseFoamboardSizes } from "@/lib/foamboard";
 import { rollUsage, type CatalogItem } from "@/lib/catalog-types";
 import { customStickerPrice, sizeFromName, STICKER_M2_RATES, stickerDesignOptions, stickerPriceAtRate, stickerReferences } from "@/lib/custom-sticker";
@@ -70,6 +71,13 @@ function fromCalculators(line: LineItem, catalog: CatalogItem[]) {
   const pvc = /^MNT-PVC(10|16|20)-(W|B)$/.exec(code);
   if (pvc) return unit === PVC_MOUNT_PRICES[pvc[2] === "B" ? "black" : "white"];
   // Foamboard sign priced by size: the size, sides and custom cut are in the code.
+  // Corflute signs at any size: re-plan the sizes on the line and price them again (price list, or per sheet in bulk).
+  if (code === CORFLUTE_CODE) {
+    const sizes = parseCorfluteSizes(/Sizes: (.+)/.exec(line.description)?.[1] ?? "");
+    const plan = sizes.length ? planAcpSigns(sizes, [CORFLUTE_SHEET]) : null;
+    const design = CORFLUTE_DESIGN.find((option) => line.description.includes(`\nDesign: ${option.label}`))?.cents ?? 0;
+    return !!plan && line.qty === 1 && unit === corflutePrice(sizes, plan.count).cents + design;
+  }
   // Foamboard order charged as whole sheets (by size it came to more): re-plan the sizes on the line.
   const foamSheets = FOAMBOARD_SHEETS_CODE.exec(code);
   if (foamSheets) {
