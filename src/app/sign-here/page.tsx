@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, Factory, MessageCircle, PenLine, Share2, Sparkles, UserPlus, Megaphone } from "lucide-react";
+import { BadgeCheck, Factory, FileText, Gift, Lightbulb, Megaphone, MessageCircle, PenLine, Phone, Share2, Sparkles, Trophy, UserPlus } from "lucide-react";
 import { pageMetadata, SITE } from "@/lib/seo";
 import { FaqSection } from "@/components/seo/faq-section";
-import { SignHereModal } from "@/components/sign-here/sign-here-modal";
-import { PICKS_PER_WEEK, signHereFaqs, signHereInstagramPosts, signHerePicks } from "@/lib/data/sign-here";
+import { SignHereForm } from "@/components/forms/sign-here-form";
+import { PICKS_PER_WEEK, SIGN_HERE_PHONE, signHereFaqs, signHereInstagramPosts, signHerePicks, signHereWhatsApp } from "@/lib/data/sign-here";
 import { InstagramReel } from "@/components/case-studies/instagram-reel";
 import { caseStudyMockups, getCaseStudy } from "@/lib/data/case-studies";
-import { MockupCarousel } from "@/components/sign-here/mockup-carousel";
 import { SocialLinks } from "@/components/layout/social-links";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,8 +17,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const steps = [
-  { icon: PenLine, title: "Enter your business", text: "Fill in the form below, or write your business name on our window in Laverton North." },
-  { icon: UserPlus, title: "Follow @signsnwraps", text: "Follow us on Instagram and Facebook so you see when picks go up." },
+  { icon: PenLine, title: "Enter your business", text: "Four quick fields above, or write your business name on our window in Laverton North." },
   { icon: Sparkles, title: `Every Friday we pick ${PICKS_PER_WEEK}`, text: "We design their new sign. Free." },
   { icon: Share2, title: "We post and tag you", text: "Your mock-up goes up on our pages with your business tagged, so you can share it." },
 ];
@@ -28,46 +26,55 @@ const facebook = SITE.social.find((item) => item.name === "Facebook")!;
 
 export default function SignHerePage() {
   const picks = signHerePicks.slice(0, PICKS_PER_WEEK);
-  // Every mock-up we've made for a client (hero slideshow), and one per client for the examples grid.
+  // One real mock-up per client (8 at most), shown lower down.
   const mockups = caseStudyMockups();
-  const examples = mockups.filter((mockup, i) => mockups.findIndex((other) => other.slug === mockup.slug) === i);
+  const examples = mockups.filter((mockup, i) => mockups.findIndex((other) => other.slug === mockup.slug) === i).slice(0, 8);
   return <div className="sh-page">
-    <section className="sh-hero"><div className="container sh-hero-grid">
-      <div>
+    <section className="sh-hero" id="enter"><div className="container sh-hero-grid">
+      <div className="sh-hero-head">
         <span className="eyebrow">FREE EVERY FRIDAY</span>
         <h1 className="heading-xl">Sign Here.<br />Get a free sign design. <span aria-hidden>✍️</span></h1>
         <p className="body-lg">Every Friday we pick {PICKS_PER_WEEK} local businesses and design their new sign for free.</p>
-        <button type="button" className="button button-orange sh-hero-cta" data-sign-here-open aria-haspopup="dialog">Enter now <PenLine aria-hidden /></button>
       </div>
-      <MockupCarousel mockups={mockups} />
+      <div className="sh-hero-paths">
+        <Link className="sh-quote-path" href="/quote">Don&apos;t want to wait for Friday? <b>Get a quote in 24 hours →</b></Link>
+        <div className="sh-contact">
+          <a className="sh-contact-btn" href={SIGN_HERE_PHONE.tel}><Phone aria-hidden /> Call {SIGN_HERE_PHONE.display}</a>
+          <a className="sh-contact-btn is-whatsapp" href={signHereWhatsApp("Hi Signs N' Wraps, I saw Sign Here and have a question about a sign.")} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden /> WhatsApp us</a>
+        </div>
+      </div>
+      <div className="sh-hero-form"><SignHereForm /></div>
     </div></section>
 
     <section className="section sh-steps-section"><div className="container">
-      <span className="eyebrow">HOW IT WORKS</span><h2 className="heading-lg">Four steps. One free design.</h2>
+      <span className="eyebrow">HOW IT WORKS</span><h2 className="heading-lg">Three steps. One free design.</h2>
       <ol className="sh-steps">{steps.map((step, index) => <li key={step.title}><span className="sh-step-icon"><step.icon aria-hidden /></span><b><i>{index + 1}</i> {step.title}</b><p>{step.text}</p></li>)}</ol>
+      <p className="sh-bonus"><UserPlus aria-hidden /> <span><b>Bonus:</b> follow <a href={instagram.url} target="_blank" rel="noopener noreferrer">@signs.n.wraps</a> to see if you&apos;re picked first.</span></p>
     </div></section>
 
-    <section className="section sh-enter"><div className="container sh-enter-grid">
-      <div>
-        <span className="eyebrow">ENTER NOW</span><h2 className="heading-lg">Put your business in the draw.</h2>
-        <p className="body-lg">It takes a minute. Add your logo and a photo of your shopfront or vehicle if you have them: it helps us make your mock-up look real.</p>
-      </div>
-      <div className="sh-enter-card">
-        <h3 className="sh-get-title">What you get</h3>
+    <section className="section sh-enter"><div className="container sh-get-grid">
+      <div className="sh-get-card">
+        <h3 className="sh-get-title"><Trophy aria-hidden /> The 5 picked each Friday</h3>
         <ul className="sh-get">
-          <li><BadgeCheck aria-hidden /> A professional sign mock-up of your business</li>
-          <li><Megaphone aria-hidden /> Posted and tagged on our Instagram and Facebook (free exposure)</li>
-          <li><MessageCircle aria-hidden /> A no-pressure chat if you want to make it real</li>
+          <li><BadgeCheck aria-hidden /> A free professional mock-up of your new sign</li>
+          <li><Megaphone aria-hidden /> Posted and tagged on our Instagram and Facebook</li>
+          <li><MessageCircle aria-hidden /> A quote to make it real, if you want it</li>
         </ul>
-        <button type="button" className="button button-orange sh-enter-button" data-sign-here-open aria-haspopup="dialog">Enter Sign Here ✍️</button>
-        <p className="sign-here-small">Free · one entry per business · no obligation</p>
       </div>
+      <div className="sh-get-card">
+        <h3 className="sh-get-title"><Gift aria-hidden /> Everyone else who enters</h3>
+        <ul className="sh-get">
+          <li><Lightbulb aria-hidden /> A free &quot;sign check&quot;: a quick tip on your current sign</li>
+          <li><FileText aria-hidden /> An invitation to a free quote, no need to be picked</li>
+        </ul>
+      </div>
+      <div className="sh-get-cta"><a className="button button-orange" href="#enter">Enter free ✍️</a><p className="sign-here-small">30 seconds · 4 fields · Free</p></div>
     </div></section>
 
     <section className="section sh-picks"><div className="container">
       <span className="eyebrow">{picks.length ? "THIS WEEK'S PICKS" : "EXAMPLE MOCK-UPS"}</span>
       <h2 className="heading-lg">{picks.length ? "This week's picks." : "The kind of mock-up you'll get."}</h2>
-      {!picks.length && <p className="body-lg">The first picks go up this Friday. Until then, here are mock-ups we&apos;ve made for real clients.</p>}
+      {!picks.length && <p className="body-lg">The first picks go up this Friday. Until then, here are real mock-ups we&apos;ve made for clients.</p>}
       <div className="sh-picks-grid">
         {picks.length ? picks.map((pick) => <figure key={pick.business}><Image src={pick.image} alt={pick.alt} width={800} height={600} sizes="(max-width: 700px) 100vw, 33vw" /><figcaption><b>{pick.business}</b><small>{pick.suburb}</small></figcaption></figure>)
           : examples.map((example) => <figure key={example.src}><span className="sh-example-tag">Example</span><Image src={example.src} alt={example.alt} width={example.width} height={example.height} sizes="(max-width: 700px) 100vw, 33vw" /><figcaption><b>{example.client}</b><small>Mock-up we made · <Link href={`/case-studies/${example.slug}`}>see the finished job</Link></small></figcaption></figure>)}
@@ -101,8 +108,6 @@ export default function SignHerePage() {
 
     <FaqSection items={signHereFaqs} title="Sign Here questions." intro="It's free, there's no obligation, and five businesses are picked every Friday." />
 
-    <SignHereModal />
-
     <section className="section sh-terms" id="terms"><div className="container">
       <h2>Sign Here terms</h2>
       <ul>
@@ -110,7 +115,8 @@ export default function SignHerePage() {
         <li>Picks are at Signs N&apos; Wraps&apos; discretion and have no cash value.</li>
         <li>Mock-ups are concept designs only.</li>
         <li>Clean entries only: offensive names are removed.</li>
-        <li>We store your entry details securely and use them to run Sign Here and contact you about your entry. We only send tips and offers if you tick that box, and you can unsubscribe any time. See our <Link href="/legal/privacy">privacy policy</Link>.</li>
+        <li>By entering, you agree that if you&apos;re picked we can post your mock-up and tag your business.</li>
+        <li>We store your entry details securely and use them to run Sign Here and contact you about your entry (including a call or text about your entry and a free quote). We only send tips and offers if you tick that box, and you can unsubscribe any time. See our <Link href="/legal/privacy">privacy policy</Link>.</li>
       </ul>
     </div></section>
   </div>;

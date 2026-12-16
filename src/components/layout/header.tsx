@@ -45,6 +45,7 @@ export function Header() {
   const wrapsSection = pathname.startsWith("/wraps");
   const isWraps = pathname.startsWith("/wraps") || pathname.startsWith("/trade") || pathname.startsWith("/account");
   const isSigns = pathname.startsWith("/signs");
+  const signHere = pathname.startsWith("/sign-here");
   const nav = isWraps ? wrapsNav : signsNav;
   const consultationHref = isWraps ? "/wraps/book" : isSigns ? "/signs/book" : "/book";
   const closeMenu = () => setMenuOpen(false);
@@ -104,9 +105,11 @@ export function Header() {
           {/* Desktop: compact section switch centred in the top row once scrolled (hidden + inert at the top of the page) */}
           <div className="nav-switch-top" inert={!showSwitch}>{navSwitch}</div>
           <div className="header-actions">
+            {/* Sign Here keeps one clear action: Enter free (no Account, Cart or Book). */}
+            {signHere ? <Link className="button button-orange header-book header-enter" href="/sign-here#enter">Enter free ✍️</Link> : <>
             <Link className="icon-link" href="/account" aria-label="My account"><UserIcon /><small>Account</small></Link>
             <Link className="icon-link" href="/wraps/cart" aria-label={`Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`}><BagIcon />{cartCount > 0 && <b className="cart-count">{cartCount}</b>}<small>Cart</small></Link>
-            <Link className="button button-orange header-book" href={consultationHref}><span className="header-book-full">Book an In-Store Consultation</span><span className="header-book-short">Book</span></Link>
+            <Link className="button button-orange header-book" href={consultationHref}><span className="header-book-full">Book an In-Store Consultation</span><span className="header-book-short">Book</span></Link></>}
             <button className={`menu-toggle${menuOpen ? " is-open" : ""}`} type="button" aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen((open) => !open)}><span/><span/><span/></button>
           </div>
         </div>
@@ -155,7 +158,7 @@ export function Header() {
         .side-switch>a.active{background:#fff;border-color:#fff;color:#000;box-shadow:inset 0 -3px 0 var(--electric-blue)}.side-switch>a.active small{color:#444}.side-switch>a.active .switch-icon{background:#03aafa1f;color:var(--electric-blue-ink)}
         .side-switch>a:not(.active):hover{background:#ffffff24;border-color:#ffffff80;transform:translateY(-1px)}
         .desktop-nav{height:48px;flex:0 0 48px;transition:height .2s ease,flex-basis .2s ease;width:100%;display:flex;justify-content:center;gap:clamp(24px,3vw,44px);align-items:center;border-top:1px solid #ffffff25;background:#0a0b0d}.desktop-nav a{font-size:14px;font-weight:600;letter-spacing:.015em;color:#e3e3e3;white-space:nowrap}.desktop-nav a:hover{color:var(--electric-blue)}
-        .header-actions{display:flex;align-items:center;gap:14px}.header-book{min-height:44px;padding:0 12px;font-size:9px;text-transform:uppercase;white-space:nowrap}.header-book-short{display:none}
+        .header-actions{display:flex;align-items:center;gap:14px}.header-book{min-height:44px;padding:0 12px;font-size:9px;text-transform:uppercase;white-space:nowrap}.header-book-short{display:none}.header-enter{font-size:12px;text-transform:none;padding-inline:18px}
         .icon-link{position:relative;display:grid;justify-items:center;gap:2px;color:#fff;min-width:40px}.icon-link:hover{color:var(--electric-blue)}.icon-link small{font-size:9px;font-weight:600;letter-spacing:.02em}
         .cart-count{position:absolute;top:-6px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--electric-blue);color:#000;font-size:10px;line-height:18px;text-align:center}
         .menu-toggle{display:none;width:44px;height:44px;background:#171717;border:1px solid #333;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}.menu-toggle span{display:block;width:18px;height:2px;background:#fff;transition:transform .2s,opacity .2s}.menu-toggle.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-toggle.is-open span:nth-child(2){opacity:0}.menu-toggle.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}

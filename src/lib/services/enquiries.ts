@@ -41,13 +41,15 @@ export type EnquiryInput = {
   attribution?: Attribution;
   /** Sign Here: the business name normalised, so each business can enter once. */
   businessKey?: string;
+  /** Sign Here: a secret the entrant's browser gets back, so it (and only it) can add step-2 details to the entry. */
+  signHereToken?: string;
 };
 
 export type StoredFile = { name: string; path: string; contentType: string; size: number };
 
 export type EnquiryNote = { id: string; kind: "note" | "assign" | "status" | "email"; text: string; by: string; at: number };
 
-export type Enquiry = Omit<EnquiryInput, "files"> & { id: string; status: EnquiryStatus; createdAt: number; files: StoredFile[]; filesFailed: number; staffNote: string; store: StoreId | null; assignedAt: number; notes: EnquiryNote[] };
+export type Enquiry = Omit<EnquiryInput, "files" | "signHereToken"> & { id: string; wantsQuote: boolean; status: EnquiryStatus; createdAt: number; files: StoredFile[]; filesFailed: number; staffNote: string; store: StoreId | null; assignedAt: number; notes: EnquiryNote[] };
 
 const enquiries = () => db().collection("enquiries");
 
@@ -117,6 +119,7 @@ function toEnquiry(id: string, data: DocumentData): Enquiry {
     staffNote: data.staffNote ?? "",
     store: typeof data.store === "string" ? data.store as StoreId : null,
     assignedAt: typeof data.assignedAt?.toMillis === "function" ? data.assignedAt.toMillis() : 0,
+    wantsQuote: data.wantsQuote === true,
     notes: Array.isArray(data.notes) ? (data.notes as EnquiryNote[]).filter((note) => note && typeof note.text === "string").sort((a, b) => a.at - b.at) : [],
   };
 }
@@ -135,6 +138,32 @@ export async function listEnquiries(limit = 200, store?: StoreId) {
 export async function signHereEntered(businessKey: string) {
   const snapshot = await enquiries().where("businessKey", "==", businessKey).limit(5).get();
   return snapshot.docs.some((doc) => doc.get("type") === "sign-here");
+}
+
+/**
+ * Sign Here step 2 (optional, after entering): adds details, files and the quote request to an entry. Only the browser
+ * holding the entry's token can do this. Someone asking for a quote is a hot lead: noted and emailed to staff.
+ */
+export async function updateSignHereEntry(id: string, token: string, update: { email: string; details: Record<string, string>; uploads: { session: string; files: UploadedFile[] }; wantsQuote: boolean }) {
+  if (!/^[A-Za-z0-9]{1,40}$/.test(id) || !/^[a-f0-9]{32}$/.test(token)) return { error: "not-found" as const };
+  const ref = enquiries().doc(id);
+  const doc = await ref.get();
+  if (!doc.exists || doc.get("type") !== "sign-here" || doc.get("signHereToken") !== token) return { error: "not-found" as const };
+  const claimed = update.uploads.files.length ? await claimUploads(update.uploads.session, update.uploads.files, id) : { claimed: [], failed: 0 };
+  const details = Object.fromEntries(Object.entries(update.details).filter(([, value]) => value).map(([key, value]) => [`details.${key}`, value]));
+  const notes = [note("note", update.wantsQuote ? "🔥 Asked for a quote as well: call them today." : "Added details to their entry.", "Sign Here form")];
+  await ref.update({
+    ...details, ...(update.email && !doc.get("email") ? { email: update.email } : {}),
+    ...(claimed.claimed.length ? { files: FieldValue.arrayUnion(...claimed.claimed) } : {}), ...(claimed.failed ? { filesFailed: FieldValue.increment(claimed.failed) } : {}),
+    ...(update.wantsQuote ? { wantsQuote: true, service: `${doc.get("service")} + quote` } : {}),
+    notes: FieldValue.arrayUnion(...notes), updatedAt: FieldValue.serverTimestamp(),
+  });
+  if (update.wantsQuote) {
+    const to = process.env.ENQUIRY_NOTIFY_EMAIL;
+    const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+    if (to) await db().collection("mail").add({ to: to.split(",").map((email) => email.trim()).filter(Boolean), message: { subject: `🔥 Sign Here entry wants a quote: ${doc.get("business") || doc.get("name")}`, text: `${doc.get("name")} (${doc.get("business")}) entered Sign Here and asked for a quote. Call them today: ${doc.get("phone")}.\n\nOpen in admin: ${site}/admin/enquiries/${id}` } }).catch((error) => console.error("Hot lead alert failed", error));
+  }
+  return { ok: true as const, files: claimed.claimed.length, filesFailed: claimed.failed };
 }
 
 export async function getEnquiry(id: string) {

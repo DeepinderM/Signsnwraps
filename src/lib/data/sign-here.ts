@@ -2,10 +2,14 @@
 // Add each Friday's picks to `signHerePicks` (newest first); until there are any, the page shows the examples.
 
 export const SIGN_HERE_PATH = "/sign-here";
+/** Quick contact on the Sign Here pages: the studio mobile, for calls and WhatsApp. */
+export const SIGN_HERE_PHONE = { display: "0415 153 767", tel: "tel:+61415153767" };
+export const signHereWhatsApp = (text: string) => `https://wa.me/61415153767?text=${encodeURIComponent(text)}`;
 export const PICKS_PER_WEEK = 5;
 
 export const signHereSignTypes = ["Shopfront sign", "Lightbox", "3D letters", "Van/ute wrap", "Not sure"] as const;
 export type SignHereSignType = (typeof signHereSignTypes)[number];
+export const signHereTimings = ["As soon as possible", "Within a month", "In 1–3 months", "Just looking"] as const;
 
 export type SignHerePick = { business: string; suburb: string; image: string; alt: string; week: string };
 /** This week's picks (newest first), e.g. { business: "…", suburb: "Laverton", image: "/media/sign-here/…webp", alt: "…", week: "2026-12-12" }. */
@@ -25,7 +29,9 @@ export const signHereFaqs = [
   { question: "Is it really free?", answer: "Yes. No catch, no obligation. If you're picked, we design your sign mock-up for free." },
   { question: "Who can enter?", answer: "Any business. Local businesses in Melbourne's west get priority." },
   { question: "How are picks chosen?", answer: "Each Friday we pick five entries, aiming for a variety of businesses and sign types. Picks are at Signs N' Wraps' discretion." },
-  { question: "When will I hear back?", answer: "Picks are posted every Friday on Instagram and Facebook (@signsnwraps), and we email the businesses we pick." },
+  { question: "When will I hear back?", answer: "We'll be in touch soon after you enter. Picks are announced every Friday on Instagram and Facebook (@signsnwraps), and we contact the businesses we pick." },
+  { question: "Can I get a quote without being picked?", answer: "Yes. Tick \"I'd also like a quote\" after entering, or get a quote any time: we aim to reply within 24 hours." },
+  { question: "What if I'm not picked?", answer: "Everyone who enters gets a free \"sign check\": a quick tip on their current sign, plus an invitation to a free quote." },
   { question: "Do I have to buy a sign?", answer: "No. If you love your mock-up, we can make it real, but there's no obligation." },
 ];
 

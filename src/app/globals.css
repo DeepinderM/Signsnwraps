@@ -719,3 +719,37 @@ button.float-cta-link{border:0;font:inherit;font-weight:600;font-size:16px;curso
 @media(max-width:900px){.sh-promo-grid{grid-template-columns:1fr;gap:24px}}
 @media(max-width:520px){.sh-promo{padding:36px 0}.sh-promo-actions .button{width:100%;justify-content:center}}
 .sh-promo h2{font-weight:800}
+
+/* Sign Here v2: form in the hero, quick contact, 2-step entry, thank-you quote path */
+.sh-hero-grid{align-items:start}
+.sh-hero-form .sign-here-form{background:#fff;color:#13233A;padding:26px}
+.sh-hero-form .form-grid{grid-template-columns:1fr 1fr}
+.sh-form-meta{margin:10px 0 0;text-align:center;font-size:13px;font-weight:700;color:#026BA3}
+.sh-quote-path{display:inline-block;margin-top:20px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:15px;text-decoration:none}
+.sh-quote-path b{color:#7fd3ff}.sh-quote-path:hover{background:rgba(255,255,255,.16)}
+.sh-contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sh-contact-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#13233A;font-weight:700;font-size:14px;text-decoration:none;border:1px solid #cfd8e3}
+.sh-contact-btn svg{width:18px;height:18px}.sh-contact-btn.is-whatsapp{background:#25D366;border-color:#25D366;color:#073b1f}
+.sh-bonus{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15px;color:#13233A}.sh-bonus svg{width:20px;height:20px;color:#026BA3;flex:none}.sh-bonus a{color:#026BA3;font-weight:700}
+.sh-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sh-get-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.sh-get-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start}
+.sh-get-card .sh-get-title{display:flex;align-items:center;gap:8px;margin:0}.sh-get-card .sh-get-title svg{width:20px;height:20px}
+.sh-get-cta{grid-column:1/-1;display:grid;justify-items:center;gap:6px}.sh-get-cta .button{min-width:260px}
+.sh-step2 h3{margin:4px 0 12px;font-size:18px;color:#13233A}.sh-step2 h3 small{font-weight:400;color:#5b6577;font-size:14px}
+.sh-step2-done{margin:0 0 6px;padding:10px 14px;border-radius:12px;background:#e8f8ee;color:#0f5132;font-size:15px}
+.sh-quote-tick{padding:12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa}
+.sh-quote-tick small{display:block;font-weight:400}
+.sh-step2-actions{display:flex;align-items:center;gap:18px;margin-top:16px}.sh-step2-actions .button{flex:1}
+.sh-skip{font-weight:700;color:#5b6577;text-decoration:underline}
+.sh-thanks-quote{margin:28px auto 0;max-width:640px;padding:26px;border-radius:22px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 18px 40px -26px rgba(19,35,58,.45)}
+.sh-thanks-quote h2{margin:0 0 6px;font-size:clamp(1.3rem,2.6vw,1.8rem);color:#13233A}.sh-thanks-quote>p{margin:0;color:#4A5568}
+.sh-thanks-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.sh-thanks-actions .button{display:inline-flex;align-items:center;gap:8px}.sh-thanks-actions svg{width:18px;height:18px}
+.float-cta-whatsapp svg{color:#25D366}
+@media(max-width:900px){.sh-get-grid{grid-template-columns:1fr}.sh-steps{grid-template-columns:1fr}}
+@media(max-width:560px){.sh-hero-form .form-grid{grid-template-columns:1fr}.sh-hero-form .sign-here-form{padding:20px 16px}.sh-contact-btn{flex:1;justify-content:center}}
+/* Sign Here hero: headline and other paths on the left, form on the right; on phones the form comes straight after the headline */
+.sh-hero-grid{grid-template-areas:"head form" "paths form";grid-template-rows:auto 1fr;row-gap:0}
+.sh-hero-head{grid-area:head}.sh-hero-paths{grid-area:paths}.sh-hero-form{grid-area:form}
+@media(max-width:900px){.sh-hero-grid{grid-template-areas:"head" "form" "paths";grid-template-rows:auto;row-gap:22px}}

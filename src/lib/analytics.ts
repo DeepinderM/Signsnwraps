@@ -1,4 +1,4 @@
-export type TrackingEvent = "consultation_start" | "consultation_submit" | "quote_submit" | "installer_apply" | "sign_here_submit" | "phone_click" | "email_click";
+export type TrackingEvent = "consultation_start" | "consultation_submit" | "quote_submit" | "installer_apply" | "sign_here_submit" | "sign_here_details" | "sign_here_quote_request" | "phone_click" | "whatsapp_click" | "email_click";
 
 /** Google Analytics 4 measurement ID (public; the GA4 property linked to the signsnwraps-web Firebase project). NEXT_PUBLIC_GA_MEASUREMENT_ID overrides it. */
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-EBF7PZ0PY7";

@@ -40,7 +40,7 @@ export default async function AdminEnquiriesPage({ searchParams }: { searchParam
       {enquiries.map((item) => <tr key={item.id}>
         <td>{item.createdAt ? dateFormat.format(item.createdAt) : "—"}</td>
         <td><Link href={`/admin/enquiries/${item.id}`}><b>{item.name}</b></Link><small>{item.business || item.email}</small></td>
-        <td>{item.type === "sign-here" ? <>Sign Here entry<small>{item.details?.["Suburb"] ?? item.location}</small></> : item.type === "installer" ? <>Installer application<small>{item.location}</small></> : item.type === "booking" ? <>Appointment<small>Prefers {item.date} · {item.time}</small></> : <>Quote{item.details?.["Fleet size"] && <small>{item.details["Fleet size"]}</small>}</>}</td>
+        <td>{item.type === "sign-here" ? <>Sign Here entry{item.wantsQuote && <b className="admin-hot"> 🔥 Wants a quote</b>}<small>{item.details?.["Suburb"] ?? item.location}{item.phone ? ` · ${item.phone}` : ""}</small></> : item.type === "installer" ? <>Installer application<small>{item.location}</small></> : item.type === "booking" ? <>Appointment<small>Prefers {item.date} · {item.time}</small></> : <>Quote{item.details?.["Fleet size"] && <small>{item.details["Fleet size"]}</small>}</>}</td>
         <td>{item.service}</td>
         {isSuper && <td>{item.store ? storeLabel(item.store) : <span className="admin-status is-new">Unassigned</span>}<small>{item.location ? `Customer: ${item.location}` : ""}</small></td>}
         <td><span className={`admin-status ${item.status === "new" ? "is-new" : ""}`}>{label(item.status)}</span></td>
