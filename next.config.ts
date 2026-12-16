@@ -17,6 +17,9 @@ const firebasePublicEnv = Object.fromEntries(Object.entries({
 const nextConfig: NextConfig = {
   env: firebasePublicEnv,
   images: {
+    // Served as they are, not through Vercel's image resizing: the plan's monthly resizing limit was reached (images
+    // failed with 402 Payment Required). Site photos are already web-sized WebP (scripts/build-media.py etc.).
+    unoptimized: true,
     // AVIF first (smallest), WebP otherwise; resized copies are kept for 30 days instead of being remade.
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,

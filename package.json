@@ -18,6 +18,7 @@
     "framer-motion": "^14.2.0",
     "gsap": "^3.15.0",
     "imapflow": "^1.7.8",
+    "lottie-web": "^5.13.0",
     "lucide-react": "^1.57.0",
     "mailparser": "^3.9.39",
     "next": "16.4.6",

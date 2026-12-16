@@ -4,6 +4,7 @@ import { FileText, MessageCircle, Phone } from "lucide-react";
 import { pageMetadata, SITE, absoluteUrl } from "@/lib/seo";
 import { SIGN_HERE_PATH, SIGN_HERE_PHONE, signHereWhatsApp } from "@/lib/data/sign-here";
 import { ShareButtons } from "./share-buttons";
+import { SignHereAnimation } from "@/components/sign-here/sign-here-animation";
 
 export const metadata: Metadata = pageMetadata({ title: "You're in! Sign Here entry received", description: "Your Sign Here entry is in. Picks are announced every Friday on @signsnwraps.", path: `${SIGN_HERE_PATH}/thank-you`, noindex: true });
 
@@ -14,6 +15,7 @@ const facebook = SITE.social.find((item) => item.name === "Facebook")!;
 export default async function SignHereThanks({ searchParams }: { searchParams: Promise<{ quote?: string }> }) {
   const askedForQuote = (await searchParams).quote === "1";
   return <section className="sh-thanks"><div className="container">
+    <SignHereAnimation name="youre-in" className="sh-thanks-anim" />
     <span className="eyebrow">SIGN HERE</span>
     <h1 className="heading-xl">You&apos;re in! <span aria-hidden>🎉</span></h1>
     <p className="body-lg">Picks are announced Friday.</p>

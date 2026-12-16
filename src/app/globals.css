@@ -768,3 +768,15 @@ button.float-cta-link{border:0;font:inherit;font-weight:600;font-size:16px;curso
 .sh-hero-cta-lead{margin:0;font-size:14px;color:#4A5568;text-align:center}
 .sh-hero-cta-card .sign-here-submit{margin-top:4px;font-size:17px;min-height:56px}
 .sh-modal .sign-here-form{padding-top:8px}
+/* Sign Here hero animation (replaces the three mock-up thumbnails) */
+.sh-lottie{width:100%;aspect-ratio:420/220;background:#F3F6FA;border-radius:16px;overflow:hidden}
+.sh-lottie svg{display:block}
+.sh-lottie-youre-in{aspect-ratio:1;background:none;border-radius:0;max-width:280px;margin:0 auto}
+.sh-thanks .sh-lottie-youre-in{margin-bottom:-14px}
+.sh-step2-done{display:grid;justify-items:center;text-align:center;gap:0}
+.sh-step2-done .sh-lottie-youre-in{max-width:200px;margin:-6px auto -10px}
+.sh-step2-done p{margin:0}
+/* LottieFiles "You're in!": the scene sits in the middle band, so show a wide crop of it */
+.sh-lottie-youre-in{aspect-ratio:2/1}
+.sh-step2-done .sh-lottie-youre-in{max-width:320px;width:100%;margin:-4px auto 2px}
+.sh-thanks .sh-lottie-youre-in{max-width:380px;width:100%;margin:0 auto 4px}

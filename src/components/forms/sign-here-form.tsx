@@ -7,6 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 import { signHereSignTypes, signHereTimings, SIGN_HERE_PATH } from "@/lib/data/sign-here";
 import { FileUploader } from "./file-uploader";
 import { addAttribution, Honeypot } from "./intake-forms";
+import { SignHereAnimation } from "@/components/sign-here/sign-here-animation";
 
 /**
  * Sign Here entry in two steps. Step 1 (four fields) saves the entry straight away, so every entrant is a lead.
@@ -58,7 +59,7 @@ export function SignHereForm() {
   }
 
   if (entry) return <form className="quote-form sign-here-form sh-step2" onSubmit={addDetails}>
-    <p className="sh-step2-done" role="status"><b>You&apos;re in! 🎉</b> {entry.business} is in this Friday&apos;s draw.</p>
+    <div className="sh-step2-done" role="status"><SignHereAnimation name="youre-in" /><p><b>You&apos;re in! 🎉</b> Picks are announced Friday. {entry.business} is in the draw.</p></div>
     <h3>Want a better mock-up? <small>(optional)</small></h3>
     <div className="form-grid">
       <div className="field form-wide"><FileUploader label="Your logo, and a photo of your shopfront or vehicle" onBusyChange={setUploading} /></div>

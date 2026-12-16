@@ -8,6 +8,7 @@ import { PICKS_PER_WEEK, SIGN_HERE_PHONE, signHereFaqs, signHereInstagramPosts, 
 import { InstagramReel } from "@/components/case-studies/instagram-reel";
 import { caseStudyMockups, getCaseStudy } from "@/lib/data/case-studies";
 import { SocialLinks } from "@/components/layout/social-links";
+import { SignHereAnimation } from "@/components/sign-here/sign-here-animation";
 
 export const metadata: Metadata = pageMetadata({
   title: "Sign Here: Get a Free Sign Design",
@@ -43,8 +44,8 @@ export default function SignHerePage() {
         </div>
       </div>
       <div className="sh-hero-form sh-hero-cta-card">
-        <div className="sh-hero-thumbs" aria-hidden>{examples.slice(0, 3).map((mockup) => <Image key={mockup.src} src={mockup.src} alt="" width={mockup.width} height={mockup.height} sizes="160px" />)}</div>
-        <p className="sh-hero-cta-lead">Real mock-ups we&apos;ve made for local businesses. Yours could be next.</p>
+        <SignHereAnimation />
+        <p className="sh-hero-cta-lead">Your new sign, designed free. Five local businesses picked every Friday.</p>
         <button type="button" className="button button-orange sign-here-submit" data-sign-here-open aria-haspopup="dialog">Enter free ✍️</button>
         <p className="sh-form-meta">30 seconds · 4 fields · Free</p>
       </div>
