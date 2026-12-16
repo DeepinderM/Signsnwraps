@@ -4,7 +4,6 @@ import Link from "next/link";
 import { BadgeCheck, Factory, FileText, Gift, Lightbulb, Megaphone, MessageCircle, PenLine, Phone, Share2, Sparkles, Trophy, UserPlus } from "lucide-react";
 import { pageMetadata, SITE } from "@/lib/seo";
 import { FaqSection } from "@/components/seo/faq-section";
-import { SignHereForm } from "@/components/forms/sign-here-form";
 import { PICKS_PER_WEEK, SIGN_HERE_PHONE, signHereFaqs, signHereInstagramPosts, signHerePicks, signHereWhatsApp } from "@/lib/data/sign-here";
 import { InstagramReel } from "@/components/case-studies/instagram-reel";
 import { caseStudyMockups, getCaseStudy } from "@/lib/data/case-studies";
@@ -17,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const steps = [
-  { icon: PenLine, title: "Enter your business", text: "Four quick fields above, or write your business name on our window in Laverton North." },
+  { icon: PenLine, title: "Enter your business", text: "Tap Enter free and fill in four quick fields, or write your business name on our window in Laverton North." },
   { icon: Sparkles, title: `Every Friday we pick ${PICKS_PER_WEEK}`, text: "We design their new sign. Free." },
   { icon: Share2, title: "We post and tag you", text: "Your mock-up goes up on our pages with your business tagged, so you can share it." },
 ];
@@ -30,7 +29,7 @@ export default function SignHerePage() {
   const mockups = caseStudyMockups();
   const examples = mockups.filter((mockup, i) => mockups.findIndex((other) => other.slug === mockup.slug) === i).slice(0, 8);
   return <div className="sh-page">
-    <section className="sh-hero" id="enter"><div className="container sh-hero-grid">
+    <section className="sh-hero"><div className="container sh-hero-grid">
       <div className="sh-hero-head">
         <span className="eyebrow">FREE EVERY FRIDAY</span>
         <h1 className="heading-xl">Sign Here.<br />Get a free sign design. <span aria-hidden>✍️</span></h1>
@@ -43,7 +42,12 @@ export default function SignHerePage() {
           <a className="sh-contact-btn is-whatsapp" href={signHereWhatsApp("Hi Signs N' Wraps, I saw Sign Here and have a question about a sign.")} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden /> WhatsApp us</a>
         </div>
       </div>
-      <div className="sh-hero-form"><SignHereForm /></div>
+      <div className="sh-hero-form sh-hero-cta-card">
+        <div className="sh-hero-thumbs" aria-hidden>{examples.slice(0, 3).map((mockup) => <Image key={mockup.src} src={mockup.src} alt="" width={mockup.width} height={mockup.height} sizes="160px" />)}</div>
+        <p className="sh-hero-cta-lead">Real mock-ups we&apos;ve made for local businesses. Yours could be next.</p>
+        <button type="button" className="button button-orange sign-here-submit" data-sign-here-open aria-haspopup="dialog">Enter free ✍️</button>
+        <p className="sh-form-meta">30 seconds · 4 fields · Free</p>
+      </div>
     </div></section>
 
     <section className="section sh-steps-section"><div className="container">
@@ -68,7 +72,7 @@ export default function SignHerePage() {
           <li><FileText aria-hidden /> An invitation to a free quote, no need to be picked</li>
         </ul>
       </div>
-      <div className="sh-get-cta"><a className="button button-orange" href="#enter">Enter free ✍️</a><p className="sign-here-small">30 seconds · 4 fields · Free</p></div>
+      <div className="sh-get-cta"><button type="button" className="button button-orange" data-sign-here-open aria-haspopup="dialog">Enter free ✍️</button><p className="sign-here-small">30 seconds · 4 fields · Free</p></div>
     </div></section>
 
     <section className="section sh-picks"><div className="container">

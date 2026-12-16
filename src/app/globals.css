@@ -753,3 +753,18 @@ button.float-cta-link{border:0;font:inherit;font-weight:600;font-size:16px;curso
 .sh-hero-grid{grid-template-areas:"head form" "paths form";grid-template-rows:auto 1fr;row-gap:0}
 .sh-hero-head{grid-area:head}.sh-hero-paths{grid-area:paths}.sh-hero-form{grid-area:form}
 @media(max-width:900px){.sh-hero-grid{grid-template-areas:"head" "form" "paths";grid-template-rows:auto;row-gap:22px}}
+/* Sign Here banner, now at the top of pages: a slim single row */
+.sh-promo{padding:18px 0}
+.sh-promo-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) auto;gap:24px}
+.sh-promo h2{margin:4px 0;font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.15}
+.sh-promo p{font-size:14px;line-height:1.5}
+.sh-promo-actions{margin-top:0;flex-direction:column;align-items:stretch;gap:8px;text-align:center}
+.sh-promo-mockups{gap:8px}.sh-promo-mockups img{border-radius:8px}.sh-promo-mockups img:nth-child(2){transform:none}
+@media(max-width:900px){.sh-promo-grid{grid-template-columns:1fr auto;gap:14px}.sh-promo-mockups{display:none}}
+@media(max-width:560px){.sh-promo{padding:16px 0}.sh-promo-grid{grid-template-columns:1fr}.sh-promo p{display:none}.sh-promo-actions{flex-direction:row;align-items:center;justify-content:space-between}.sh-promo-actions .button{width:auto}}
+.sh-hero-cta-card{background:#fff;color:#13233A;border-radius:22px;padding:22px;display:grid;gap:12px;box-shadow:0 22px 50px -24px rgba(0,0,0,.7)}
+.sh-hero-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sh-hero-thumbs img{display:block;width:100%;height:auto;aspect-ratio:1600/1131;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:10px}
+.sh-hero-cta-lead{margin:0;font-size:14px;color:#4A5568;text-align:center}
+.sh-hero-cta-card .sign-here-submit{margin-top:4px;font-size:17px;min-height:56px}
+.sh-modal .sign-here-form{padding-top:8px}

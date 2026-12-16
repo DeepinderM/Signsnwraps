@@ -10,7 +10,6 @@ import "@fontsource-variable/manrope";
 import quickSignageLogo from "../../../Assets/Logos/web/quick-signage.png";
 import quickNeonsLogo from "../../../Assets/Logos/web/quickneons.png";
 import bannerGuruLogo from "../../../Assets/Logos/web/banner-guru.png";
-import prestigeCarCleaningLogo from "../../../Assets/Logos/web/prestige-car-cleaning.png";
 
 type Partner = {
   name: string;
@@ -39,13 +38,6 @@ const partners: Partner[] = [
     url: "https://bannerguru.com.au/",
     logo: bannerGuruLogo,
     description: "Our large-format print production partner: banners, corflute, stickers and pull-ups, printed in-house in Geelong.",
-  },
-  {
-    name: "Prestige Car Cleaning",
-    url: "https://prestigecarcleaning.com.au/",
-    logo: prestigeCarCleaningLogo,
-    description: "Car cleaning and vehicle detailing.",
-    compact: true,
   },
 ];
 
@@ -192,7 +184,7 @@ function PartnersStyles() {
       .partners-strip{background:#f2f3f5;border-bottom:1px solid #e3e5e8;padding:26px 0;}
       .partners-strip .partners-label{color:var(--electric-blue-ink);}
       .partners-strip-inner{width:min(1240px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;}
-      .partners-strip-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;gap:28px;flex:1;}
+      .partners-strip-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:28px;flex:1;}
       .partner-logo-link-strip{width:100%;}
       .partner-logo-strip{width:100%;max-width:190px;height:58px;margin:0 auto;}
       .partners-cards-section{background:#fff;padding:90px 0;}
@@ -200,7 +192,7 @@ function PartnersStyles() {
       .partners-cards-heading h2{font-family:"Manrope Variable",Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.055em;color:#0A0B0D;margin:12px 0;}
       .partners-cards-heading p{max-width:710px;color:#333;font-size:15px;line-height:1.7;margin:0;}
       .partners-kicker{font-size:10px;color:var(--electric-blue-ink);}
-      .partners-cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+      .partners-cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
       .partner-card{min-height:255px;padding:26px;background:#fff;border:1px solid #e3e5e8;border-top:4px solid var(--partner-blue);display:flex;flex-direction:column;align-items:flex-start;}
       .partner-card-logo{width:100%;}
       .partner-logo-cards{width:100%;height:92px;padding:6px 0;justify-content:flex-start;}

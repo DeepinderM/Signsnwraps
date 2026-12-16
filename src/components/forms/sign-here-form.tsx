@@ -80,7 +80,7 @@ export function SignHereForm() {
     </div>
   </form>;
 
-  return <form className="quote-form sign-here-form" onSubmit={enter} id="enter-form"><Honeypot />
+  return <form className="quote-form sign-here-form" onSubmit={enter}><Honeypot />
     <div className="form-grid">
       <div className="field"><label htmlFor="sh-business">Business name</label><input id="sh-business" name="business" autoComplete="organization" required maxLength={120} /></div>
       <div className="field"><label htmlFor="sh-name">Your name</label><input id="sh-name" name="name" autoComplete="name" required maxLength={120} /></div>
