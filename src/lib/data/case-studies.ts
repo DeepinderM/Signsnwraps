@@ -355,7 +355,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Commercial signage",
     tags: ["signs", "signage", "shopfronts"],
     services: ["Front-lit 3D illuminated letters", "Black ACP sign panel", "Outdoor lightbox", "10 mm laser-cut acrylic 3D sign (interior)", "Design, fabrication and installation"],
-    featured: { src: `${len}/lentils-indian-cuisine-front-lit-sign-at-night.webp`, alt: "Lentils Indian Cuisine front-lit gold 3D letter sign glowing at night in Armstrong Creek", width: 1457, height: 1079 },
+    featured: { src: `${len}/lentils-indian-cuisine-3d-illuminated-sign-armstrong-creek.webp`, alt: "Lentils Indian Cuisine 3D illuminated letter sign on the Armstrong Creek shopfront, the finished result", width: 1600, height: 1200 },
     heroPosition: "center 30%",
     challenge: {
       title: "The challenge: a second restaurant that feels premium from day one",

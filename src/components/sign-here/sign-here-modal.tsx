@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { SignHereForm } from "@/components/forms/sign-here-form";
-import { PICKS_PER_WEEK } from "@/lib/data/sign-here";
+import { PICKS_PER_WEEK, SIGN_HERE_PATH } from "@/lib/data/sign-here";
 
 /** Pages where the pop-up isn't available (staff, private and checkout pages). */
 const HIDDEN = [/^\/admin/, /^\/vendor/, /^\/billing\//, /^\/account/, /^\/wraps\/cart/, /^\/wraps\/checkout/];
@@ -58,7 +59,7 @@ export function SignHereModal() {
     <div className="book-modal-inner">
       <button type="button" className="book-modal-close" onClick={() => setOpen(false)} aria-label="Close"><X aria-hidden /></button>
       {open && <>
-        <div className="quote-modal-head"><span className="eyebrow">FREE EVERY FRIDAY</span><h2>Get a free sign design ✍️</h2><p>Every Friday we pick {PICKS_PER_WEEK} local businesses and design their new sign for free.</p></div>
+        <div className="quote-modal-head"><span className="eyebrow">FREE EVERY FRIDAY</span><h2>Get a free sign design ✍️</h2><p>Every Friday we pick {PICKS_PER_WEEK} local businesses and design their new sign for free.</p>{pathname !== SIGN_HERE_PATH && <Link className="sh-modal-learn" href={SIGN_HERE_PATH}>How it works →</Link>}</div>
         <SignHereForm />
       </>}
     </div>

@@ -128,6 +128,7 @@ export function Header() {
         <p className="mobile-menu-label">{isWraps ? "WRAPS & PPF" : "SIGNS & PRINT"}</p>
         <nav aria-label="Mobile navigation" className="mobile-menu-links">
           {nav.map(item => <Link key={item.href} href={item.href} onClick={closeMenu} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>)}
+          <Link href="/sign-here" onClick={closeMenu} className="mobile-menu-sign-here" aria-current={signHere ? "page" : undefined}>Sign Here <small>Free sign design every Friday</small></Link>
           <Link href="/about" onClick={closeMenu}>About</Link><Link href="/contact" onClick={closeMenu}>Contact</Link>
         </nav>
         <div className="mobile-menu-account">

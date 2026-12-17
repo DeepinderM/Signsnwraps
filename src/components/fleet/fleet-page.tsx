@@ -25,7 +25,7 @@ export function FleetPage({ side }: { side: FleetSide }) {
         <span className="eyebrow">{content.eyebrow}</span>
         <h1 className="heading-xl">{content.title[0]}<br/><em>{content.title[1]}</em></h1>
         <p className="body-lg">{content.intro}</p>
-        <div className="fleet-actions"><a className="button button-orange" href="#fleet-book">Book a Fleet Consultation</a><a className="button fleet-outline" href="#fleet-quote">Get a Fleet Quote</a></div>
+        <div className="fleet-actions"><a className="button button-orange" href="#fleet-book"><span className="label-full">Book a Fleet Consultation</span><span className="label-short">Book a visit</span></a><a className="button fleet-outline" href="#fleet-quote"><span className="label-full">Get a Fleet Quote</span><span className="label-short">Get a quote</span></a></div>
       </div>
       <div className="sign-detail-image image-frame"><HeroVideo video={videos.fleet} priority /></div>
     </div></section>

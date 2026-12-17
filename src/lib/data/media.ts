@@ -12,12 +12,16 @@ const video = (name: string, label: string, portrait = false): MediaVideo => ({ 
 
 export const media = {
   signage: {
-    carpro: sq("signage/carpro", "Building signage · Car Pro Automotive", "Illuminated building sign for Car Pro Automotive roadworthy, EV and tyres"),
+    carpro: wide("case-studies/car-pro-automotive/car-pro-automotive-3d-signage-geelong-corner", "Building signage · Car Pro Automotive", "Car Pro Automotive 3D building signage on the corner of the South Geelong workshop", 1448, 1086),
+    carproFascia: wide("case-studies/car-pro-automotive/car-pro-automotive-illuminated-fascia-sign", "Illuminated fascia · Car Pro Automotive", "Car Pro Automotive illuminated fascia sign and service lettering above the workshop windows", 1448, 1086),
+    carproLettering: wide("case-studies/car-pro-automotive/mechanic-workshop-3d-service-lettering-geelong", "3D lettering · Car Pro Automotive", "Car Pro Automotive 3D logo and service list lettering on a dark workshop wall", 1448, 1086),
     yourChoice: sq("signage/your-choice", "Entry signage · Your Choice", "Backlit gold Your Choice logo sign above a glass entry"),
     primeWall: sq("signage/prime-wall", "Printed feature wall · Prime", "Floor-to-ceiling printed logo wall graphic in red and white"),
     spysar: sq("signage/spysar", "Building banners · Spysar", "Large printed building banners and a pylon sign for Spysar real estate"),
     stellaPizza: sq("signage/stella-pizza", "Fascia signage · Stella Pizza", "Illuminated fascia sign for Stella Pizza in Taylors Hill"),
     bombay: wide("signage/bombay", "Building sign · Bombay Real Estate", "Bombay Real Estate panel sign on a warehouse building", 1600, 1200),
+    bombayHaloWall: wide("case-studies/bombay-real-estate-truganina/bombay-real-estate-halo-lit-logo-arched-wall", "Halo-lit logo · Bombay Real Estate", "Bombay Real Estate halo-lit logo panel on an arched feature wall in the Truganina office", 897, 1600),
+    bombayLightbox: wide("case-studies/bombay-real-estate-truganina/bombay-real-estate-cantilever-lightbox-sign", "Lightbox sign · Bombay Real Estate", "Bombay Real Estate cantilever lightbox sign beside the Truganina shopfront", 517, 920),
     legacyHub: sq("signage/legacy-hub", "Wall logo · Legacy Hub", "Round Legacy Hub logo sign on a brick building"),
     propbase: sq("signage/propbase", "3D letters · Propbase", "Propbase 3D letter sign on a dark building facade"),
     punjabImports: sq("signage/punjab-imports", "Illuminated letters · Punjab Imports Xpress", "Large illuminated letters for Punjab Imports Xpress"),

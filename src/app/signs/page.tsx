@@ -23,7 +23,7 @@ const pillars = [
   { href: "/signs/fleet", title: "Fleet signage", text: "Lettering and graphics for every vehicle.", image: media.fleet.aClassUte },
   { href: "/signs/projects", title: "Projects", text: "Finished work across Melbourne.", image: media.shopfronts.sahibESwad },
 ];
-const standOut = [media.projects.bellevue, media.shopfronts.cosmeticLaneway, media.projects.friendlyCatering, media.projects.goldCoin, media.shopfronts.sahibESwad, media.projects.skRoyalHomes, media.signage.stellaPizza, media.signage.yourChoice];
+const standOut = [media.projects.bellevue, media.shopfronts.cosmeticLaneway, media.projects.friendlyCatering, media.projects.goldCoin, media.shopfronts.sahibESwad, media.signage.propbase, media.signage.stellaPizza, media.signage.yourChoice];
 const partnerOrganizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -46,7 +46,7 @@ export default function SignsHomePage() {
           <h1 className="heading-xl">Make your brand<br/><em>stand out.</em></h1>
           <p className="body-lg">Signs, print and complete brand presentation. We help you plan the right solution, make it with care and deliver it professionally.</p>
           <div className="signs-actions">
-            <Link className="button button-orange" href="/signs/book">Book a Signage Consultation</Link>
+            <Link className="button button-orange" href="/signs/book"><span className="label-full">Book a Signage Consultation</span><span className="label-short">Book a visit</span></Link>
             <Link className="button signs-outline" href="/quote">Get a Quote</Link>
           </div>
           <div className="signs-trust"><span>IDEA</span><i>→</i><span>PLANNING</span><i>→</i><span>PRODUCTION</span><i>→</i><span>INSTALLATION</span></div>

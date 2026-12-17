@@ -11,7 +11,7 @@ export function SignHerePromo() {
   return <aside className="sh-promo" aria-labelledby="sh-promo-title"><div className="container sh-promo-grid">
     <div className="sh-promo-text">
       <span className="eyebrow">FREE EVERY FRIDAY</span>
-      <h2 id="sh-promo-title">Sign Here. Get a free sign design. <span aria-hidden>✍️</span></h2>
+      <h2 id="sh-promo-title"><span className="label-full">Sign Here. Get a free sign design. <span aria-hidden>✍️</span></span><span className="label-short">Free sign design, every Friday</span></h2>
       <p>Every Friday we pick {PICKS_PER_WEEK} local businesses and design their new sign for free.</p>
     </div>
     <div className="sh-promo-mockups" aria-hidden>

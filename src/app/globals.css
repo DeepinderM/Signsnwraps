@@ -780,3 +780,89 @@ button.float-cta-link{border:0;font:inherit;font-weight:600;font-size:16px;curso
 .sh-lottie-youre-in{aspect-ratio:2/1}
 .sh-step2-done .sh-lottie-youre-in{max-width:320px;width:100%;margin:-4px auto 2px}
 .sh-thanks .sh-lottie-youre-in{max-width:380px;width:100%;margin:0 auto 4px}
+
+/* ===================== Phone layout (≤700px only; desktop unchanged) ===================== */
+@media (max-width:700px){
+  /* Header: logo, Book and the menu only (Account and Cart are in the menu). */
+  html body .header-actions .icon-link{display:none}
+  /* "Explore sections": one slim row of two buttons instead of two big cards. */
+  html body .explore{padding:8px 0 0}
+  html body .explore-label{display:none}
+  html body .explore-cards{gap:8px}
+  html body .explore-card{flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:0;padding:9px 12px;border-radius:999px;box-shadow:none}
+  html body .explore-icon{width:26px;height:26px;border-radius:8px;background:none}
+  html body .explore-icon svg{width:20px;height:20px}
+  html body .explore-text{flex:0 1 auto}
+  html body .explore-text strong{font-size:14px;letter-spacing:-.01em}
+  html body .explore-text small,html body .explore-cta{display:none}
+  html body .explore-card.is-active{box-shadow:inset 0 -3px 0 var(--electric-blue)}
+  /* Breadcrumbs take a line of the first screen on phones (search engines still get them as structured data). */
+  html body .crumbs{display:none}
+  /* "Free every Friday" banner: one thin line with a small Enter button. */
+  html body .sh-promo{padding:8px 0;margin-top:8px}
+  html body .sh-promo-grid{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  html body .sh-promo .eyebrow,html body .sh-promo p,html body .sh-promo-mockups,html body .sh-promo-more{display:none}
+  html body .sh-promo h2{margin:0;font-size:14px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+  html body .sh-promo-actions{flex-direction:row;flex:0 0 auto;gap:0}
+  html body .sh-promo-actions .button{min-height:34px;padding:0 14px;font-size:13px;width:auto}
+  html body .sh-promo-actions .button svg{width:14px;height:14px}
+  /* Signs hero: the video first so it's on the first screen, then a shorter heading and two simple buttons. */
+  html body .signs-hero{padding:14px 0 26px}
+  html body .signs-hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  html body .signs-hero-image{order:-1;width:100%;height:56vw;min-height:200px}
+  html body .signs-hero h1{font-size:clamp(2.1rem,10vw,2.8rem);margin:10px 0}
+  html body .signs-hero .body-lg{font-size:14px}
+  html body .signs-trust{display:none}
+  html body .signs-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  html body .signs-actions .button{min-height:46px;padding:0 10px;font-size:13px;text-align:center;justify-content:center}
+  /* Wraps hero: the photo first, then a shorter heading. */
+  html body .wraps-hero{padding:14px 0 30px}
+  html body .wraps-hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  html body .wraps-hero-media{order:-1;width:100%;height:56vw;min-height:200px;position:relative}
+  html body .wraps-hero-copy{padding:0}
+  html body .wraps-hero-copy h1{font-size:clamp(2.1rem,10vw,2.8rem);margin:10px 0}
+  html body .wraps-hero-copy .body-lg{font-size:14px}
+  /* Bottom bar: smaller, simpler buttons. */
+  html body .float-cta{padding:4px;gap:2px}
+  html body .float-cta-link{font-size:14px;padding:10px 14px;font-weight:700}
+  html body .float-cta-link svg{width:17px;height:17px}
+}
+.label-short{display:none}
+@media (max-width:700px){html body .label-full{display:none}html body .label-short{display:inline}}
+
+@media (max-width:700px){html body .sh-promo h2{line-height:1.25;margin:0}html body .sh-promo-grid{align-items:center;justify-content:space-between;gap:10px}html body .sh-promo-actions{flex-shrink:0}}
+
+/* Phone heroes on every page: photo or video first, smaller heading, less padding, two buttons side by side. */
+@media (max-width:700px){
+  html body :is(.sign-detail-hero,.wrap-service-hero,.about-hero,.trade-hero,.contact-hero,.location-hero,.catalog-hero,.page-intro,.signs-project-intro){padding-top:14px;padding-bottom:26px;min-height:0}
+  html body :is(.sign-detail-hero,.wrap-service-hero,.about-hero,.trade-hero,.contact-hero,.location-hero,.catalog-hero,.page-intro,.signs-project-intro) h1{font-size:clamp(2rem,9vw,2.5rem);line-height:1.02;margin-bottom:10px}
+  html body :is(.sign-detail-hero,.wrap-service-hero,.about-hero,.trade-hero,.contact-hero,.location-hero,.catalog-hero,.page-intro) .body-lg{font-size:15px;line-height:1.5}
+  html body :is(.sign-detail-grid,.about-hero-grid){display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  html body :is(.sign-detail-image,.about-image){order:-1;width:100%;height:56vw;min-height:200px}
+  html body .wrap-service-hero{display:flex;flex-direction:column;padding-top:0}
+  html body .wrap-service-image{order:-1;position:relative;width:100%;height:56vw;min-height:200px;margin:0 0 16px}
+  html body :is(.sign-detail-actions,.fleet-actions,.service-hero-actions,.trade-actions,.contact-actions){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  html body :is(.sign-detail-actions,.fleet-actions,.service-hero-actions,.trade-actions,.contact-actions,.location-hero-actions,.wraps-hero-links) .button{width:100%;min-height:46px;padding:0 10px;font-size:14px;justify-content:center;text-align:center}
+  html body :is(.location-hero-actions,.wraps-hero-links){display:flex;flex-wrap:nowrap;align-items:center;gap:14px;margin-top:16px}
+  html body :is(.location-hero-actions,.wraps-hero-links) .button{width:auto;flex:1}
+  html body .about-hero .button{min-height:46px;font-size:14px}
+}
+@media (max-width:700px){html body .sign-detail-hero h1{font-size:clamp(1.8rem,8vw,2.3rem)}}
+/* Signs pillars on phones: two-column photo tiles, numbered, with the title on a dark fade over the image. */
+@media (max-width:560px){
+  html body .pillar-grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;counter-reset:pillar}
+  html body .pillar-grid>li{counter-increment:pillar}
+  html body .pillar-card{position:relative;border:0;border-radius:18px;background:#0d1828;box-shadow:0 10px 24px -14px rgba(13,24,40,.55)}
+  html body .pillar-image{aspect-ratio:4/5}
+  html body .pillar-image::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,28,0) 35%,rgba(8,16,28,.55) 62%,rgba(8,16,28,.92) 100%)}
+  html body .pillar-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:12px 12px 13px}
+  html body .pillar-text::before{content:"0" counter(pillar);font-size:10px;font-weight:800;letter-spacing:.2em;color:#3fb8ff;margin-bottom:2px}
+  html body .pillar-text b{color:#fff;font-size:16px;line-height:1.12;letter-spacing:-.02em}
+  html body .pillar-text small{color:rgba(255,255,255,.78);font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html body .pillar-text i{top:10px;right:10px;transform:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);color:#0d1828;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+}
+
+/* "How it works" link in the Sign Here pop-up, and the Sign Here item in the phone menu. */
+html body .sh-modal .sh-modal-learn{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--electric-blue-ink,#026BA3);text-decoration:underline;text-underline-offset:3px}
+html body .mobile-menu-links .mobile-menu-sign-here{display:flex;flex-direction:column;gap:2px}
+html body .mobile-menu-links .mobile-menu-sign-here small{font-size:11px;font-weight:600;letter-spacing:0;color:var(--electric-blue)}
