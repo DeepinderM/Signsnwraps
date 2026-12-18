@@ -38,6 +38,8 @@ export type CaseStudy = {
   production?: { title: string; intro: string; points?: { label: string; text: string }[]; paragraphs?: string[]; images?: CaseImage[]; video?: CaseVideo };
   /** Behind-the-build videos in captioned groups (muted, portrait), shown after production. */
   build?: { title: string; intro: string; groups: { title: string; text?: string; videos: CaseVideo[] }[] };
+  /** Show the "Metal signs, cut to any shape" CNC and fibre laser section (after production). */
+  metalCapability?: boolean;
   /** images: two or more photos shown as a row under the text (instead of the single side image). */
   installation?: { title: string; paragraphs: string[]; image?: CaseImage; images?: CaseImage[]; video?: CaseVideo };
   result: { title: string; paragraphs: string[]; after: CaseImage[]; video?: CaseVideo };
@@ -67,6 +69,13 @@ const ck = "/media/case-studies/country-kids-learning-center-ravenhall";
 const fg = "/media/case-studies/feelgood-australia-laverton-north";
 const sm = "/media/case-studies/sensormine-ute-signage";
 const bf = "/media/case-studies/burger-frenzi-mill-park";
+const jims = "/media/case-studies/jims-tree-stump-removal-truck", jimsWide = { width: 1800, height: 1350 }, jimsTall = { width: 1350, height: 1800 }, jimsMock = { width: 1800, height: 1273 };
+const mhg = "/media/case-studies/manhari-group-brass-sign", mhgTall = { width: 900, height: 1600 };
+const arp = "/media/case-studies/aspect-roof-plumbing", arpMock = { width: 1754, height: 1241 };
+const tbp = "/media/case-studies/the-beauty-palette-geelong-west", tbpWide = { width: 1800, height: 1350 }, tbpTall = { width: 1350, height: 1800 };
+const myt = "/media/case-studies/myt-framing-ravenhall", mytMock = { width: 1800, height: 1273 };
+const ort = "/media/case-studies/ortec-finance-melbourne", ortPhoto = { width: 1800, height: 1350 }, ortMock = { width: 1800, height: 1273 };
+const jac = "/media/case-studies/james-an-college-geelong", jacPhoto = { width: 1800, height: 1350 }, jacMock = { width: 1287, height: 910 };
 /** A muted, portrait (720 x 1280) workshop clip for Burger Frenzi. */
 const bfClip = (name: string, title: string, description: string, seconds: number): CaseVideo => ({ src: `${bf}/${name}.mp4`, poster: `${bf}/${name}-poster.webp`, title, description, width: 720, height: 1280, duration: `PT${Math.round(seconds)}S`, uploadDate: "2026-12-08" });
 
@@ -1144,6 +1153,693 @@ export const caseStudies: CaseStudy[] = [
     ],
     reels: [],
     cta: { title: "Opening a restaurant or takeaway?", text: "Book a free signage consultation. We'll measure your site, show you mockups and back your signage with a written warranty." },
+  },
+  {
+    slug: "james-an-college-geelong-shopfront-signage",
+    title: "James An College: Shopfront and Window Signage on Moorabool Street, Geelong",
+    seoTitle: "Shopfront & Window Signage Geelong | James An College",
+    metaDescription: "ACP awning signs and transparent window vinyl for James An College on Moorabool St, Geelong. Glass graphics fitted from inside, as the client requested.",
+    summary: "James An College, VCE, scholarship and selective school specialists since 1986, moved into Tredow House at 230-232 Moorabool St, Geelong. Signs N' Wraps and our signage partner Quick Signage replaced the old awning signs with a 4595 x 640 mm front sign and a 1990 x 640 mm side sign in ACP, then added transparent window vinyl and door graphics. At the client's request, every glass graphic was installed from the inside.",
+    client: "James An College",
+    industry: "Education (tutoring and exam coaching)",
+    location: "230-232 Moorabool St, Geelong VIC 3220",
+    service: "Design, mockups, print and installation",
+    signageTypes: "Front and side awning signs, window vinyl, door graphics",
+    snapshot: [
+      ["Client", "James An College"], ["Industry", "Education (tutoring and exam coaching)"], ["Location", "230-232 Moorabool St, Geelong VIC 3220"],
+      ["Scope", "Front and side awning signs, window vinyl, door graphics"], ["Materials", "ACP with full-colour print and laminate; transparent vinyl"],
+      ["Installation note", "All glass graphics fitted from inside"],
+    ],
+    highlights: [["2 awning signs", "front and side, in ACP"], ["Inside the glass", "all window and door vinyl"], ["Geelong", "Moorabool Street"]],
+    published: "2026-12-18",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Commercial signage",
+    tags: ["signs", "signage", "shopfronts", "printing"],
+    services: ["Front awning sign, ACP (4595 x 640 mm)", "Side awning sign, ACP (1990 x 640 mm)", "Transparent window vinyl (2970 W x 2600 H mm)", "Window and door graphics", "Design, print and installation"],
+    featured: { src: `${jac}/james-an-college-geelong-awning-sign-front-and-side.webp`, alt: "James An College ACP awning signs on the front and side of the Moorabool Street shopfront in Geelong", ...jacPhoto },
+    heroPosition: "center 60%",
+    challenge: {
+      title: "The challenge: a new tenancy carrying the last tenant's signs",
+      paragraphs: [
+        "When James An College leased the ground-floor tenancy at Tredow House, the awning still carried the previous tenant's branding. The college needed parents and students walking along Moorabool Street to know straight away that a tutoring centre had moved in.",
+        "The new signage had to:",
+      ],
+      needs: ["replace the old awning signs on the front and side", "show what the college teaches: VCE, scholarships and selective school preparation", "use the windows to list subjects and programs", "keep all glass graphics on the inside of the windows"],
+      before: [
+        { src: `${jac}/moorabool-street-geelong-shopfront-before-james-an-college.webp`, alt: "Moorabool Street shopfront in Geelong before James An College signage", width: 1200, height: 1600 },
+        { src: `${jac}/tredow-house-230-moorabool-st-before-signage.webp`, alt: "Tredow House at 230 Moorabool St, Geelong, before the new signage", width: 404, height: 496 },
+      ],
+    },
+    mockups: {
+      title: "Design and mockups",
+      intro: "We prepared mockups of every sign on photos of the building. The design uses the college's navy blue \"JAC\" triangle logo and serif lettering on white, with the \"Australia's No.1\" line and the college's phone number and email on the awning.",
+      text: ["After approving the mockups, the client asked us to add two more pieces: a graphic for the entry door and a transparent vinyl graphic running across the first-floor windows. We measured and quoted the extra work and matched it to the original designs."],
+      images: [
+        { src: `${jac}/james-an-college-front-acp-sign-mockup-4595x640.webp`, alt: "Mockup of the 4595 x 640 mm James An College front awning sign", ...jacMock },
+        { src: `${jac}/james-an-college-side-acp-sign-mockup-1990x640.webp`, alt: "Mockup of the 1990 x 640 mm James An College side awning sign", ...jacMock },
+        { src: `${jac}/james-an-college-door-transparent-vinyl-logo-mockup.webp`, alt: "Mockup of the James An College JAC logo in transparent vinyl on the entry door", ...jacMock },
+        { src: `${jac}/james-an-college-window-vinyl-print-mockup.webp`, alt: "Mockup of the James An College window vinyl listing primary and secondary subjects", ...jacMock },
+      ],
+    },
+    specs: {
+      title: "Sign specifications",
+      columns: ["Sign", "Size (W x H)", "Construction"],
+      rows: [
+        ["Front awning sign", "4595 x 640 mm", "ACP, full-colour (CMYK) print on polymeric hi-tack vinyl with polymeric over-laminate"],
+        ["Side awning sign", "1990 x 640 mm", "ACP, full-colour (CMYK) print on polymeric hi-tack vinyl with polymeric over-laminate"],
+        ["Transparent window vinyl", "2970 x 2600 mm", "Transparent vinyl, applied from inside the glass"],
+      ],
+    },
+    result: {
+      title: "The result: a tutoring centre you can't walk past",
+      paragraphs: ["The James An College brand now runs along the front and side of the awning, readable from both directions on Moorabool Street. The shopfront window lists the programs on offer (English, Maths, General Ability, Science, selective schools and scholarships), the JAC logo marks the entry door, and the first-floor windows carry the college name above the street."],
+      after: [
+        { src: `${jac}/james-an-college-geelong-shopfront-signage-complete.webp`, alt: "James An College shopfront on Moorabool Street, Geelong, with ACP awning sign and first-floor window vinyl", ...jacPhoto },
+        { src: `${jac}/james-an-college-acp-awning-sign-moorabool-street.webp`, alt: "Close-up of the James An College front awning sign", ...jacPhoto },
+        { src: `${jac}/james-an-college-window-vinyl-and-door-logo.webp`, alt: "James An College window vinyl listing subjects, and JAC logo on the entry door", ...jacPhoto },
+        { src: `${jac}/james-an-college-first-floor-transparent-window-vinyl.webp`, alt: "Transparent James An College window vinyl across the first-floor windows", ...jacPhoto },
+      ],
+    },
+    why: {
+      title: "Why this signage works for a tutoring centre",
+      points: [
+        { label: "Seen from both directions.", text: "Front and side awning signs reach people walking either way along the street." },
+        { label: "Programs on the glass.", text: "Window graphics answer parents' first question: what do you teach?" },
+        { label: "Branding up high.", text: "First-floor window vinyl makes the centre visible from across the road and from passing cars." },
+        { label: "Protected glass graphics.", text: "Applying vinyl from inside keeps it safe from weather, cleaning and tampering." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage, a Geelong-based signage company. For James An College, the two teams worked together on the mockups, printing and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "Can you replace the old signs on an existing shop awning?", answer: "Yes. When James An College moved into 230-232 Moorabool St, Geelong, we replaced the previous tenant's awning signs with a new 4595 x 640 mm front sign and a 1990 x 640 mm side sign, both made from ACP with full-colour printed vinyl and laminate." },
+      { question: "Can window graphics be installed from the inside of the glass?", answer: "Yes. James An College asked for all window and door graphics to be applied from the inside, and that is how we installed them. Inside application protects the vinyl from weather, cleaning and tampering." },
+      { question: "What is transparent window vinyl?", answer: "Transparent window vinyl is a see-through film printed with your branding. It puts your logo and message on the glass while still letting light in and letting people inside see out. It suits upper-floor windows and shopfronts." },
+      { question: "Can I add more signs after the mockups are approved?", answer: "Yes. After approving the first mockups, James An College added graphics for the entry door and the first-floor windows. We measured, quoted and designed the extra pieces so everything matched." },
+      { question: "Do you make signage in Geelong?", answer: "Yes. Signs N' Wraps designs, prints and installs shopfront, awning and window signage in Geelong with our Geelong-based signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Moving into a new shop?", text: "Book a free signage consultation. We'll replace the old tenant's signs, show you mockups on photos of your shopfront and make the most of your windows." },
+  },
+  {
+    slug: "ortec-finance-melbourne-office-signage",
+    title: "Ortec Finance: Global Brand Standards, Delivered Locally in Melbourne",
+    seoTitle: "Corporate Office Signage Melbourne | Ortec Finance Case Study",
+    metaDescription: "A reception lightbox and glass door logo for Ortec Finance's Melbourne office, matched to the global brand design from its Rotterdam headquarters.",
+    summary: "Ortec Finance, a global investment and risk management technology company headquartered in Rotterdam, needed signage for its Melbourne office that matched its offices around the world. Working from a door design supplied by the company, Signs N' Wraps and our signage partner Quick Signage delivered a 1340 x 600 mm reception lightbox for the feature wall and a 750 x 313 mm vinyl logo for the glass door.",
+    client: "Ortec Finance",
+    industry: "Financial technology (investment and risk management)",
+    location: "Melbourne office",
+    service: "Design adaptation, mockups, print and installation",
+    signageTypes: "Reception lightbox, glass door logo",
+    snapshot: [
+      ["Client", "Ortec Finance (ortecfinance.com)"], ["Industry", "Financial technology (investment and risk management)"], ["Location", "Melbourne office"],
+      ["Scope", "Reception lightbox, glass door logo"], ["Brief", "Match the company's global office door design"], ["Service", "Design adaptation, mockups, print and installation"],
+    ],
+    highlights: [["Global brand", "matched to Rotterdam HQ design"], ["1340 x 600 mm", "reception lightbox"], ["Glass door", "vinyl cut logo"]],
+    published: "2026-12-18",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Commercial signage",
+    tags: ["signs", "signage"],
+    services: ["Reception lightbox (1340 x 600 mm)", "Glass door logo, vinyl cut (750 x 313 mm)", "Design adaptation to global brand standards", "Print and installation"],
+    featured: { src: `${ort}/ortec-finance-illuminated-lightbox-sign-melbourne-office.webp`, alt: "Illuminated Ortec Finance lightbox sign on a dark timber feature wall in the Melbourne office", ...ortPhoto },
+    challenge: {
+      title: "The challenge: one global brand, many offices",
+      paragraphs: [
+        "Ortec Finance provides technology for risk and return management to pension funds, asset managers and insurers. Alongside its Rotterdam headquarters, it has offices in Amsterdam, London, Toronto, Zürich, Melbourne, Singapore and New York.",
+        "For a company like this, every office should feel like part of one brand. Ortec sent us the glass door design used in its other offices, featuring the Ortec Finance logo and flowing wave lines. Our job was to bring that same look to the Melbourne office, which had:",
+      ],
+      needs: ["clear glass entry doors with no branding", "a dark, angled timber feature wall in reception with no sign"],
+      before: [
+        { src: `${ort}/ortec-finance-melbourne-office-glass-doors-before-signage.webp`, alt: "Ortec Finance Melbourne office glass doors before signage", width: 1353, height: 1162 },
+        { src: `${ort}/ortec-finance-office-glass-door-before-logo.webp`, alt: "Ortec Finance office glass door before the logo was applied", width: 675, height: 1800 },
+        { src: `${ort}/ortec-finance-global-glass-door-design-reference.webp`, alt: "Ortec Finance's global glass door design used as the brief", width: 242, height: 646 },
+        { src: `${ort}/ortec-finance-glass-door-wave-graphic-concept.webp`, alt: "Concept of the Ortec Finance logo and wave graphic on the double glass doors", width: 736, height: 633 },
+      ],
+    },
+    mockups: {
+      title: "Design and mockups",
+      intro: "We adapted the global design to the Melbourne office and prepared a mockup of each sign on photos of the real space, so the team could approve them before production:",
+      steps: [
+        { label: "Glass door logo (750 x 313 mm)", text: "the Ortec Finance logo cut from vinyl for the glass door." },
+        { label: "Reception lightbox (1340 x 600 mm)", text: "the logo and the brand's wave lines in full colour on a black face, sized for the timber feature wall." },
+      ],
+      images: [
+        { src: `${ort}/ortec-finance-glass-door-logo-mockup-750x313.webp`, alt: "Mockup of the 750 x 313 mm Ortec Finance vinyl logo on the glass door", ...ortMock },
+        { src: `${ort}/ortec-finance-office-lightbox-mockup-1340x600.webp`, alt: "Mockup of the 1340 x 600 mm Ortec Finance lightbox on the reception feature wall", ...ortMock },
+      ],
+    },
+    specs: {
+      title: "Sign specifications",
+      columns: ["Sign", "Size (W x H)", "Construction"],
+      rows: [
+        ["Glass door logo", "750 x 313 mm", "Vinyl cut logo"],
+        ["Reception lightbox", "1340 x 600 mm", "Lightbox, full-colour (CMYK) print on polymeric hi-tack vinyl with polymeric over-laminate"],
+      ],
+    },
+    result: {
+      title: "The result: a Melbourne office that looks like Ortec everywhere else",
+      paragraphs: ["The reception lightbox now glows against the dark timber feature wall, carrying the Ortec Finance logo in its green, orange and red brand colours with the signature wave lines below. Visitors see the same brand they would in Rotterdam, London or New York."],
+      after: [
+        { src: `${ort}/ortec-finance-reception-lightbox-sign.webp`, alt: "Ortec Finance reception lightbox sign on the timber feature wall", ...ortPhoto },
+        { src: `${ort}/ortec-finance-lightbox-wave-graphic-close-up.webp`, alt: "Close-up of the Ortec Finance lightbox with the brand's wave graphic", ...ortPhoto },
+        { src: `${ort}/ortec-finance-corporate-office-sign-feature-wall.webp`, alt: "Ortec Finance corporate office sign on the angled timber feature wall", ...ortPhoto },
+      ],
+    },
+    // Draft: waiting for Sarah's approval before it appears on the site.
+    quote: { text: "We needed our Melbourne office to match the look of our offices overseas. We sent through our global design, and the team adapted it perfectly to our space, with mockups that made approval easy. The lightbox looks fantastic on our feature wall, and visitors notice it straight away. Professional, responsive and great to work with.", name: "Sarah House", role: "Office Manager, Ortec Finance", approved: false },
+    why: {
+      title: "Why brand-consistent office signage matters",
+      points: [
+        { label: "One brand, everywhere.", text: "Clients and staff moving between offices see the same identity." },
+        { label: "A strong first impression.", text: "A lit reception sign tells visitors they've arrived at an established company." },
+        { label: "Design adapted, not reinvented.", text: "Working from a global design keeps the brand right while fitting the local space." },
+        { label: "Local delivery.", text: "A Melbourne team handles measuring, mockups, production and installation, with no need to ship signs from overseas." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage. For Ortec Finance, the two teams worked together on the mockups, printing and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "Can you match signage to our global brand guidelines?", answer: "Yes. Ortec Finance supplied a door design used in its offices overseas, and we adapted it to the Melbourne office's doors and feature wall, keeping the logo, colours and wave graphic consistent with the global brand." },
+      { question: "What signage does a corporate office reception need?", answer: "Most corporate offices need a reception or feature-wall sign that visitors see as they arrive, and branding on the glass entry doors. Ortec Finance's Melbourne office has a 1340 x 600 mm lightbox on the feature wall and a vinyl logo on the glass door." },
+      { question: "What is a lightbox sign?", answer: "A lightbox is a slim box with LED lighting inside and a printed face, so the graphic glows evenly. It suits reception areas because it stands out against dark walls and draws the eye without being harsh." },
+      { question: "How do you put a logo on a glass office door?", answer: "We cut the logo from vinyl to the exact size, here 750 x 313 mm, and apply it to the glass. Vinyl logos are crisp, durable and can be removed cleanly if the office layout changes." },
+      { question: "Do you install office signage in Melbourne?", answer: "Yes. Signs N' Wraps designs, prints and installs office, reception and glass signage across Melbourne from our Laverton North store, working with our signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Setting up a new office?", text: "Book a free signage consultation. Send us your brand guidelines and we'll show you mockups on photos of your own space before anything is made." },
+  },
+  {
+    slug: "myt-framing-ravenhall-building-and-ute-signage",
+    title: "MYT Framing Solutions: Matching Building and Ute Signage in Ravenhall",
+    seoTitle: "Building & Ute Signage Ravenhall | MYT Framing Case Study",
+    metaDescription: "A 3D raised PVC logo on a Ravenhall warehouse and matching Toyota HiLux ute signage for MYT Framing Solutions: one brand, building and vehicle.",
+    summary: "MYT Framing Solutions, a light gauge steel framing company, needed branding for its building at 70 Katherine Drive, Ravenhall, and its work ute. Signs N' Wraps and our signage partner Quick Signage recreated the company's logo as print-ready artwork, then delivered a raised 20 mm PVC logo for the building, logos on both doors of their Toyota HiLux tray ute, and tray-back signage with the phone number and website. Building and ute now carry the same brand.",
+    client: "MYT Framing Solutions",
+    industry: "Construction (light gauge steel framing)",
+    location: "70 Katherine Drive, Ravenhall VIC 3023",
+    service: "Site visit, artwork, mockups, print and installation",
+    signageTypes: "Building logo, ute door logos, ute tray back",
+    snapshot: [
+      ["Client", "MYT Framing Solutions (mytframing.com.au)"], ["Industry", "Construction (light gauge steel framing)"], ["Location", "70 Katherine Drive, Ravenhall VIC 3023"],
+      ["Scope", "Building logo, ute door logos, ute tray back"], ["Site visit", "16 September 2026"], ["Service", "Site visit, artwork, mockups, print and installation"],
+    ],
+    highlights: [["20 mm raised", "3D PVC building logo"], ["Building + ute", "one matching brand"], ["Ravenhall", "Melbourne's west"]],
+    published: "2026-12-18",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    startDate: "2026-09-16",
+    category: "Commercial signage",
+    tags: ["signs", "signage", "fleet"],
+    services: ["Raised 20 mm PVC logo on building wall (2550 x 2550 mm area)", "Ute door logos, both sides (1200 x 740 mm door area)", "Ute tray back signage with phone and website", "Logo artwork recreated from the client's logo", "Design, print and installation"],
+    featured: { src: `${myt}/myt-framing-solutions-ravenhall-warehouse-signage.webp`, alt: "MYT Framing Solutions warehouse in Ravenhall with a raised 3D logo sign on the corner", width: 1800, height: 1350 },
+    heroPosition: "85% center",
+    challenge: {
+      title: "The challenge: a new building and a plain ute",
+      paragraphs: [
+        "MYT Framing Solutions specialises in light gauge steel (LGS) framing for residential and commercial construction, designing, manufacturing and installing wall frames, roof trusses and floor joists. With offices in Adelaide and Ravenhall, it serves South Australia and Victoria.",
+        "Its Ravenhall building was a striking modern warehouse with timber-look battens and grey cladding, but no branding. The company's Toyota HiLux tray ute was plain white. MYT needed:",
+      ],
+      needs: ["a bold logo on the building, visible from Katherine Drive", "matching signage on the ute, so the business looks the same on site and on the road", "print-ready artwork recreated from their existing logo"],
+      before: [
+        { src: `${myt}/myt-framing-ravenhall-building-before-signage.webp`, alt: "MYT Framing Solutions building in Ravenhall before signage", width: 1306, height: 1019 },
+        { src: `${myt}/myt-framing-blank-feature-wall-before-3d-logo.webp`, alt: "Blank white feature wall on the MYT Framing building before the 3D logo", width: 1305, height: 1774 },
+        { src: `${myt}/toyota-hilux-tray-ute-door-before-signage.webp`, alt: "Plain Toyota HiLux tray ute door before MYT Framing signage", width: 1320, height: 1087 },
+      ],
+    },
+    mockups: {
+      title: "Site visit, artwork and mockups",
+      intro: "We visited the site on 16 September 2026 to measure the building wall and the ute. Our designers then recreated the MYT Framing Solutions logo as clean, print-ready artwork, keeping the blue and orange steel-frame icon and the \"Building Future In LGS\" tagline.",
+      text: ["We prepared mockups showing every sign on photos of the real building and vehicle, so the client could approve each one before production."],
+      images: [
+        { src: `${myt}/myt-framing-raised-pvc-wall-logo-mockup.webp`, alt: "Mockup of the MYT Framing Solutions raised PVC logo on the building wall", ...mytMock },
+        { src: `${myt}/myt-framing-ute-door-logo-mockup.webp`, alt: "Mockup of the MYT Framing Solutions logo on the Toyota HiLux doors", ...mytMock },
+        { src: `${myt}/myt-framing-ute-tray-back-signage-mockup.webp`, alt: "Mockup of the MYT Framing tray back signage with phone number and website", ...mytMock },
+      ],
+    },
+    specs: {
+      title: "Sign specifications",
+      columns: ["Sign", "Size", "Construction", "Quantity"],
+      rows: [
+        ["Building logo", "Within a 2550 x 2550 mm wall area", "20 mm raised PVC, full-colour print on polymeric hi-tack vinyl with polymeric over-laminate", "1"],
+        ["Ute door logo", "1200 x 740 mm door area", "Full-colour print on polymeric hi-tack vinyl with polymeric over-laminate", "2 (left and right)"],
+        ["Ute tray back", "Logo, TOYOTA badge, phone and website", "Vinyl", "1"],
+      ],
+    },
+    result: {
+      title: "The result: one brand on the building and the road",
+      paragraphs: ["The raised MYT Framing Solutions logo now stands out on the building, with the blue and orange colours popping against the cladding. The Toyota HiLux carries the same logo on both doors, and the tray back gives drivers behind it the phone number (0433 366 435) and website (mytframing.com.au). Parked outside the building, the ute and the sign read as one business."],
+      after: [
+        { src: `${myt}/myt-framing-raised-3d-pvc-logo-sign-ravenhall.webp`, alt: "Raised 3D PVC MYT Framing Solutions logo on the Ravenhall building", width: 1269, height: 1240 },
+        { src: `${myt}/myt-framing-solutions-building-logo-dark-cladding.webp`, alt: "MYT Framing Solutions logo on the dark grey cladding of the building", width: 1350, height: 1800 },
+        { src: `${myt}/myt-framing-building-sign-and-branded-ute.webp`, alt: "MYT Framing building sign with the branded ute parked out front", width: 1350, height: 1800 },
+        { src: `${myt}/myt-framing-toyota-hilux-ute-door-signage.webp`, alt: "MYT Framing Solutions logo on the door of a Toyota HiLux tray ute", width: 1528, height: 1029 },
+        { src: `${myt}/myt-framing-ute-tray-back-vinyl-phone-website.webp`, alt: "MYT Framing tray back signage with phone number and website", width: 1712, height: 396 },
+      ],
+    },
+    // Draft: waiting for Jigar's approval before it appears on the site.
+    quote: { text: "We wanted our new building and our ute to look like one professional business. The team came out to measure, recreated our logo properly and showed us mockups of everything before it was made. The 3D logo on the building looks great, and the ute matches it perfectly. Easy to deal with from start to finish.", name: "Jigar Patel", role: "Managing Director, MYT Framing Solutions", approved: false },
+    why: {
+      title: "Why building and vehicle signage should match",
+      points: [
+        { label: "Instant recognition.", text: "Customers who see your ute on site recognise your building, and the other way around." },
+        { label: "A professional image.", text: "Consistent branding tells clients you're an established company." },
+        { label: "One set of artwork.", text: "Clean, print-ready artwork works at every size, from a building wall to a tray back." },
+        { label: "One supplier.", text: "A single team for building and vehicle signage means less coordination and a better match." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage. For MYT Framing Solutions, the two teams worked together on the site visit, artwork, mockups, production and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "Can you do our building sign and our ute signage together?", answer: "Yes. For MYT Framing Solutions in Ravenhall we made the raised 3D logo for the building and the signage for their Toyota HiLux ute from the same artwork, so the business looks the same on the building and on the road." },
+      { question: "What is a raised PVC logo sign?", answer: "A raised PVC logo is cut from solid PVC sheet, printed in full colour and fixed to the wall so it stands out from the surface. MYT Framing's building logo is 20 mm raised PVC, printed with UV-protected vinyl and laminate." },
+      { question: "Can you recreate our logo if we don't have print-ready artwork?", answer: "Yes. For MYT Framing Solutions we recreated the artwork from the client's existing logo so it would print and cut cleanly at large sizes, from a building-sized wall logo down to the back of a ute tray." },
+      { question: "What should go on the back of a tray ute?", answer: "Keep it simple and readable for drivers behind you: your logo, phone number and website. MYT Framing's tray back carries the logo, phone number and website alongside the TOYOTA badge." },
+      { question: "Do you install building signage in Ravenhall?", answer: "Yes. Ravenhall is close to our Laverton North store, and we design, make and install building and vehicle signage across Melbourne's west, working with our signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Need your building and vehicles branded?", text: "Book a free signage consultation. We'll visit your site, measure your building and vehicles, and show you mockups before anything is made." },
+  },
+  {
+    slug: "the-beauty-palette-geelong-west-salon-signage",
+    title: "The Beauty Palette: An Elegant Awning Sign for a Geelong West Beauty Salon",
+    seoTitle: "Beauty Salon Signage Geelong West | The Beauty Palette",
+    metaDescription: "A 6.5 m black ACP awning sign with vinyl cut lettering and a 600 mm round PVC logo for The Beauty Palette on Pakington Street, Geelong West.",
+    summary: "The Beauty Palette by Priyanka is a beauty salon at 9/252-254 Pakington Street, Geelong West. Signs N' Wraps and our signage partner Quick Signage made and installed a 6500 x 400 mm black ACP awning sign with vinyl cut lettering listing the salon's services, plus a 600 mm round logo on 16 mm white PVC.",
+    client: "The Beauty Palette by Priyanka",
+    industry: "Beauty salon",
+    location: "9/252-254 Pakington Street, Geelong West VIC 3218",
+    service: "Design, production and installation",
+    signageTypes: "Awning sign, round logo",
+    snapshot: [
+      ["Client", "The Beauty Palette by Priyanka"], ["Industry", "Beauty salon"], ["Location", "9/252-254 Pakington Street, Geelong West VIC 3218"],
+      ["Scope", "Awning sign, round logo"], ["Services on the sign", "Lashes, Threading, Make-up, Waxing, Facial"],
+    ],
+    highlights: [["6.5 m", "black ACP awning sign"], ["600 mm", "round PVC logo"], ["Geelong West", "Pakington Street"]],
+    published: "2026-12-18",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Commercial signage",
+    tags: ["signs", "signage", "shopfronts"],
+    services: ["Black ACP awning sign with vinyl cut overlay (6500 x 400 mm)", "Round logo, 600 mm on 16 mm white PVC", "Design, production and installation"],
+    featured: { src: `${tbp}/the-beauty-palette-geelong-west-shopfront-sign.webp`, alt: "The Beauty Palette salon in Geelong West with a black ACP awning sign and round logo", ...tbpWide },
+    heroPosition: "20% 0%",
+    challenge: {
+      title: "The challenge: a hidden shopfront on Pakington Street",
+      paragraphs: [
+        "The salon sits behind a timber pergola and a large street tree on Pakington Street. The long beam across the front of the pergola had no signage, so people walking or driving past had no idea a beauty salon was there.",
+        "The Beauty Palette needed a sign that would:",
+      ],
+      needs: ["run the full length of the pergola beam", "show the brand's elegant, feminine logo", "list every main service at a glance", "give passers-by a phone number to call or book"],
+      before: [{ src: `${tbp}/the-beauty-palette-pakington-street-before-signage.webp`, alt: "The Beauty Palette's Pakington Street shopfront before signage", width: 677, height: 380 }],
+    },
+    design: {
+      title: "Design: elegant, simple and easy to read",
+      intro: "The design uses a long black panel with soft, nude-toned lettering to match the salon's brand.",
+      points: [
+        { label: "Round logo", text: "at one end of the panel." },
+        { label: "Phone number (0455 217 058)", text: "next to the logo, so people can call to book." },
+        { label: "The full service list", text: "Lashes | Threading | Make-up | Waxing | Facial." },
+      ],
+    },
+    production: {
+      title: "Production: made in our workshop",
+      intro: "The 6500 mm panel was made from black aluminium composite panel (ACP) and overlaid with vinyl cut lettering.",
+      paragraphs: [
+        "Our team laid each section of lettering by hand on the workshop table, lining up the text across the full length of the sign.",
+        "The logo was produced as a 600 mm round sign on 16 mm white PVC, giving it depth so it stands out from the panel.",
+      ],
+      images: [
+        { src: `${tbp}/beauty-salon-sign-acp-panel-vinyl-production.webp`, alt: "The Beauty Palette sign panel with logo and phone number in production", ...tbpWide },
+        { src: `${tbp}/applying-vinyl-cut-lettering-to-black-acp-sign.webp`, alt: "Applying vinyl cut lettering to the black ACP sign by hand", ...tbpTall },
+        { src: `${tbp}/the-beauty-palette-acp-sign-makeup-lettering.webp`, alt: "The Beauty Palette sign section showing the Make-up lettering", ...tbpWide },
+        { src: `${tbp}/the-beauty-palette-600mm-round-pvc-logo.webp`, alt: "The Beauty Palette 600 mm round logo on 16 mm white PVC", ...tbpTall },
+        { src: `${tbp}/the-beauty-palette-waxing-facial-sign-panel.webp`, alt: "The Beauty Palette Waxing and Facial sign section", ...tbpWide },
+      ],
+    },
+    specs: {
+      title: "Sign specifications",
+      columns: ["Sign", "Size (W x H)", "Construction"],
+      rows: [
+        ["Awning sign", "6500 x 400 mm", "Black aluminium composite panel with vinyl cut overlay"],
+        ["Round logo", "600 mm diameter", "16 mm white PVC"],
+      ],
+    },
+    result: {
+      title: "The result: a salon you can't miss",
+      paragraphs: ["The Beauty Palette now has a sign that runs the full length of the pergola, with the round logo at the corner where it's seen from both directions on Pakington Street. Anyone walking past knows exactly what the salon offers and how to book."],
+      after: [
+        { src: `${tbp}/the-beauty-palette-geelong-west-shopfront-sign.webp`, alt: "The Beauty Palette awning sign with round logo on Pakington Street, Geelong West", ...tbpWide },
+        { src: `${tbp}/beauty-salon-awning-sign-pakington-street-geelong-west.webp`, alt: "The Beauty Palette sign listing Lashes, Threading, Make-up, Waxing and Facial", ...tbpWide },
+      ],
+    },
+    why: {
+      title: "Why this signage works for a beauty salon",
+      points: [
+        { label: "Services at a glance.", text: "Listing every treatment tells passers-by exactly what's on offer." },
+        { label: "A phone number to book.", text: "Customers can call straight from the street." },
+        { label: "Elegant and on-brand.", text: "Black and nude tones match the salon's look and feel." },
+        { label: "Logo with depth.", text: "The 16 mm PVC logo stands out from the panel and catches the eye." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage, a Geelong-based signage company. For The Beauty Palette, the two teams worked together on the design, production and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "What signage suits a beauty salon?", answer: "A clean, elegant sign with the salon's logo, phone number and main services works best. The Beauty Palette's awning sign lists Lashes, Threading, Make-up, Waxing and Facial, so passers-by know exactly what's on offer." },
+      { question: "What is an ACP awning sign?", answer: "An ACP awning sign is a long aluminium composite panel fixed along the front of an awning or verandah. The Beauty Palette's is 6500 x 400 mm in black ACP, with the lettering applied as vinyl cut overlay." },
+      { question: "Can you make a round logo sign?", answer: "Yes. The Beauty Palette's logo is a 600 mm round sign on 16 mm white PVC, mounted at the end of the awning sign so the logo stands out from the panel." },
+      { question: "Why list your services on your shop sign?", answer: "People walking or driving past decide in seconds whether you offer what they need. Listing your main services, plus a phone number, turns your sign into an advert that can bring in walk-ins and calls." },
+      { question: "Do you make shop signs in Geelong West?", answer: "Yes. Signs N' Wraps makes and installs shop signs in Geelong West, along Pakington Street and across Geelong, with our Geelong-based signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Opening a salon or studio?", text: "Book a free signage consultation and see a mockup of your sign on a photo of your own shopfront before anything is made." },
+  },
+  {
+    slug: "aspect-roof-plumbing-building-signage",
+    title: "Aspect Roof Plumbing: Bold Building Signage for a Trade Business",
+    seoTitle: "Warehouse Building Signage | Aspect Roof Plumbing Case Study",
+    metaDescription: "A 4880 x 1220 mm ACP building sign and a 1000 mm CNC-cut round logo sign for Aspect Roof Plumbing's warehouse, printed in full colour.",
+    summary: "Aspect Roof Plumbing needed its warehouse to show who's inside and how to reach them. Signs N' Wraps and our signage partner Quick Signage designed and made a 4880 x 1220 mm ACP building sign for the top of the glass facade and a 1000 mm round logo sign, CNC-cut from ACP to match the company's badge logo. Both are printed in full colour with a protective laminate.",
+    client: "Aspect Roof Plumbing",
+    industry: "Roof plumbing",
+    location: "Victoria",
+    service: "Mockups, CNC cutting, print and installation",
+    signageTypes: "Main building sign, round logo sign",
+    snapshot: [
+      ["Client", "Aspect Roof Plumbing"], ["Industry", "Roof plumbing"], ["Scope", "Main building sign, round logo sign"],
+      ["Materials", "ACP, full-colour print with polymeric over-laminate"], ["Service", "Mockups, CNC cutting, print and installation"],
+    ],
+    highlights: [["4880 x 1220 mm", "ACP building sign"], ["1000 mm", "CNC-cut round logo"], ["Trade business", "roof plumbing"]],
+    published: "2026-12-18",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Commercial signage",
+    tags: ["signs", "signage"],
+    services: ["ACP building sign (4880 x 1220 mm)", "Custom CNC-cut round ACP logo sign (1000 mm)", "Design, print and installation"],
+    featured: { src: `${arp}/aspect-roof-plumbing-round-cnc-cut-acp-signs-handover.webp`, alt: "Brent Bowyer of Aspect Roof Plumbing holding his new 1000 mm round CNC-cut ACP logo sign", width: 1052, height: 1495 },
+    heroPosition: "center 40%",
+    challenge: {
+      title: "The challenge: a smart building with no name",
+      paragraphs: [
+        "Aspect Roof Plumbing's warehouse has a sharp modern facade: grey cladding, a large glass wall and a tall, narrow feature window. But with no signage, nobody passing could tell which business was inside.",
+        "The company needed:",
+      ],
+      needs: ["a large sign across the top of the glass facade, readable from the street", "its round badge logo on the side wall, with the phone number included", "strong navy, white and orange branding to match its uniforms and vehicles"],
+      before: [
+        { src: `${arp}/aspect-roof-plumbing-blank-wall-before-round-sign.webp`, alt: "Blank grey wall above the feature window before the round logo sign", width: 877, height: 1794 },
+        { src: `${arp}/aspect-roof-plumbing-warehouse-facade-before-signage.webp`, alt: "Aspect Roof Plumbing's warehouse facade before signage", width: 1024, height: 1536 },
+      ],
+    },
+    mockups: {
+      title: "Design and mockups",
+      intro: "We prepared mockups showing both signs on photos of the actual building, so Brent could approve the size and position of each before production.",
+      steps: [
+        { label: "Main building sign (4880 x 1220 mm)", text: "\"ASPECT\" in white and \"ROOF PLUMBING\" in orange on a navy panel, in tall condensed lettering that reads clearly from a distance." },
+        { label: "Round logo sign (1000 mm)", text: "the full Aspect badge, with the orange \"A\" icon in the centre and the phone number (0417 365 015) around the edge." },
+      ],
+      images: [
+        { src: `${arp}/aspect-roof-plumbing-1000mm-round-acp-sign-mockup.webp`, alt: "Mockup of the 1000 mm round Aspect Roof Plumbing logo sign above the feature window", ...arpMock },
+        { src: `${arp}/aspect-roof-plumbing-4880x1220-acp-building-sign-mockup.webp`, alt: "Mockup of the 4880 x 1220 mm Aspect Roof Plumbing ACP building sign", ...arpMock },
+        { src: `${arp}/aspect-roof-plumbing-acp-sign-artwork.webp`, alt: "Aspect Roof Plumbing building sign artwork in navy, white and orange", width: 1500, height: 375 },
+      ],
+    },
+    specs: {
+      title: "Sign specifications",
+      columns: ["Sign", "Size", "Construction", "Lighting"],
+      rows: [
+        ["Main building sign", "4880 x 1220 mm", "ACP, full-colour (CMYK) print on polymeric hi-tack vinyl with polymeric over-laminate", "Non-illuminated"],
+        ["Round logo sign", "1000 mm diameter", "ACP, custom CNC-cut to a circle, full-colour (CMYK) print on polymeric hi-tack vinyl with polymeric over-laminate", "Non-illuminated"],
+      ],
+    },
+    production: {
+      title: "Production: CNC cut to shape",
+      intro: "The round sign was CNC-cut from aluminium composite panel so its edge follows the badge logo exactly, with no square backing.",
+      paragraphs: ["Both signs were printed in full colour and finished with a polymeric over-laminate to protect them from sun and weather."],
+    },
+    result: {
+      title: "The result",
+      paragraphs: ["Brent collected his finished round signs, ready to go up on the building. With the large navy sign across the top of the glass facade and the round badge beside the feature window, Aspect Roof Plumbing's warehouse now carries the same bold brand as its team and vehicles."],
+      after: [
+        { src: `${arp}/aspect-roof-plumbing-round-cnc-cut-acp-signs-handover.webp`, alt: "Brent Bowyer of Aspect Roof Plumbing collecting his finished 1000 mm round CNC-cut ACP logo signs", width: 1052, height: 1495 },
+        { src: `${arp}/aspect-roof-plumbing-round-logo-sign-on-building.webp`, alt: "Aspect Roof Plumbing round logo sign on the building above the feature window", width: 207, height: 424 },
+        { src: `${arp}/aspect-roof-plumbing-building-sign-warehouse.webp`, alt: "Aspect Roof Plumbing building sign across the top of the glass facade", width: 418, height: 628 },
+      ],
+    },
+    // Draft: waiting for Brent's approval (and his title) before it appears on the site.
+    quote: { text: "The team showed us exactly how both signs would look on the building before anything was made. The round sign came out perfect, with the logo and phone number crisp and bright, and the big sign across the front makes the place impossible to miss. Really happy with the result.", name: "Brent Bowyer", role: "Aspect Roof Plumbing", approved: false },
+    why: {
+      title: "Why this signage works for a trade business",
+      points: [
+        { label: "Seen from the street.", text: "A large sign across the facade makes the building easy to find." },
+        { label: "The logo, not a box.", text: "A CNC-cut round sign shows the badge logo in its true shape." },
+        { label: "Call straight away.", text: "The phone number on the badge turns passers-by into enquiries." },
+        { label: "Consistent branding.", text: "Navy and orange tie the building to the team's uniforms and vehicles." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage. For Aspect Roof Plumbing, the two teams worked together on the mockups, CNC cutting, printing and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "Can you make a round sign?", answer: "Yes. We CNC-cut aluminium composite panel to any shape. Aspect Roof Plumbing's logo sign is a 1000 mm circle, printed in full colour with UV-protective laminate, so the round badge logo keeps its true shape on the building." },
+      { question: "What size should a warehouse sign be?", answer: "Big enough to read from the street and the car park. Aspect Roof Plumbing's main building sign is 4880 x 1220 mm, sized to span the top of the glass facade with tall, bold lettering." },
+      { question: "What is an ACP sign?", answer: "ACP (aluminium composite panel) is a rigid, weatherproof sheet with two aluminium skins and a solid core. Printed with full-colour vinyl and laminate, it makes durable, cost-effective building signs that can be cut to any shape." },
+      { question: "Should a trade business put its phone number on its building sign?", answer: "Yes, if people may need to call you straight away. Aspect Roof Plumbing's round logo sign includes the phone number around the badge, so anyone passing can call without searching online." },
+      { question: "Do you make building signs for trade businesses?", answer: "Yes. Signs N' Wraps makes and installs building, warehouse and vehicle signage for trade businesses across Melbourne and Geelong, working with our signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Need signage for your building?", text: "Book a free signage consultation. We'll show you mockups on photos of your own building before anything is made." },
+  },
+  {
+    slug: "manhari-group-backlit-brass-signage",
+    metalCapability: true,
+    title: "Manhari Group: Backlit Brass Signage for a Metal Recycler",
+    seoTitle: "Backlit Brass Signage Melbourne | Manhari Group Case Study",
+    metaDescription: "Two laser-cut 2 mm brass signs with warm white backlighting for Manhari Group, a Tottenham metal recycler: a 500 mm logo and 200 mm lettering.",
+    summary: "Manhari Group, the scrap metal recycling and export business behind Manhari Recycling in Tottenham, wanted signage as premium as its brand. Signs N' Wraps and our signage partner Quick Signage made two backlit brass signs in 2 mm brass with warm white lighting, each featuring the 500 mm high round Manhari logo icon and 200 mm high MANHARI lettering.",
+    client: "Manhari Group (Manhari Recycling)",
+    industry: "Scrap metal recycling and export",
+    location: "414 Somerville Rd, Tottenham VIC 3012",
+    service: "Design, fabrication and lighting",
+    signageTypes: "Backlit (halo-lit) brass sign",
+    snapshot: [
+      ["Client", "Manhari Group (manharirecycling.com.au)"], ["Industry", "Scrap metal recycling and export"], ["Location", "414 Somerville Rd, Tottenham VIC 3012"],
+      ["Sign type", "Backlit (halo-lit) brass sign"], ["Material", "2 mm brass faces on white backlit letter bodies"], ["Lighting", "Warm white LED"], ["Quantity", "2"],
+    ],
+    highlights: [["2 mm brass", "laser-cut faces"], ["Warm white", "halo backlighting"], ["2 signs", "made to match"]],
+    published: "2026-12-18",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Commercial signage",
+    tags: ["signs", "signage", "neon"],
+    services: ["Backlit brass sign, 2 mm brass, warm white light", "Logo icon, 500 mm high", "MANHARI lettering, 200 mm high", "Quantity: 2"],
+    featured: { src: `${mhg}/manhari-group-illuminated-brass-ring-logo-sign.webp`, alt: "Illuminated Manhari Group round brass logo sign with warm white backlighting", width: 1350, height: 1800 },
+    heroPosition: "center 40%",
+    challenge: {
+      title: "The brief: a sign worthy of a metal business",
+      paragraphs: [
+        "Manhari Recycling collects and recycles scrap metals, including steel, aluminium, copper and brass, and exports them overseas. Its logo, a gold-ringed globe with a container ship and Australia, with \"Reduce · Reuse · Recycle\" around the edge, tells that story.",
+        "For a business that deals in metal every day, brass was the natural choice. The sign needed to:",
+      ],
+      needs: ["turn the round globe logo and the MANHARI wordmark into a premium metal sign", "glow softly at night without losing the brass finish", "be made twice, so both signs match exactly"],
+      before: [],
+    },
+    design: {
+      title: "Design: brass and warm light",
+      intro: "The design combines two elements:",
+      points: [
+        { label: "Logo icon (500 mm high)", text: "the round Manhari Group badge." },
+        { label: "MANHARI lettering (200 mm high)", text: "the bold wordmark, cut in brass." },
+      ],
+      finish: "We chose warm white backlighting because it brings out brass's golden tone. The LEDs sit behind the brass and shine onto the wall, so each shape is outlined by a soft halo of light while its face keeps the metal finish.",
+    },
+    specs: {
+      title: "Sign specifications",
+      columns: ["Detail", "Specification"],
+      rows: [
+        ["Sign type", "Illuminated backlit sign"], ["Material", "2 mm brass"], ["Lighting", "Warm white LED"],
+        ["Logo icon", "500 mm high"], ["MANHARI lettering", "200 mm high"], ["Quantity", "2"],
+      ],
+    },
+    production: {
+      title: "Production: from brass sheet to backlit sign",
+      intro: "Every part of these signs was built in the workshop. Here's how they came together.",
+      paragraphs: [
+        "1. Laser cutting the brass. The letter faces and the logo ring were cut from 2 mm brass sheet on a fibre laser, giving clean, precise edges.",
+        "2. Building the letter bodies. Each letter has a white body, matched to its brass face and wired with warm white LEDs so the light shines out around it.",
+        "3. Assembling the round logo. The full-colour globe logo is framed by a laser-cut brass ring, with a cut-out Australia shape for the centre of the badge.",
+        "4. Mounting the lettering. The finished letters were mounted and wired, ready for installation. Both signs were made together, so they match exactly.",
+      ],
+      images: [
+        { src: `${mhg}/fibre-laser-cutting-2mm-brass-close-up.webp`, alt: "Close-up of a fibre laser cutting 2 mm brass for the Manhari sign", width: 1800, height: 961 },
+        { src: `${mhg}/fibre-laser-cutting-brass-sheet-for-sign.webp`, alt: "Fibre laser cutting a 2 mm brass sheet for the Manhari Group sign", ...mhgTall },
+        { src: `${mhg}/laser-cut-brass-letter-faces-manhari.webp`, alt: "Laser-cut brass letter faces for the MANHARI sign", ...mhgTall },
+        { src: `${mhg}/white-letter-bodies-with-led-wiring.webp`, alt: "White letter bodies with LED wiring for the Manhari backlit sign", ...mhgTall },
+        { src: `${mhg}/brass-faced-backlit-letter-assembled.webp`, alt: "Brass-faced backlit letter assembled on its white body", ...mhgTall },
+        { src: `${mhg}/manhari-group-printed-globe-logo-insert.webp`, alt: "Printed full-colour Manhari Group globe logo insert", ...mhgTall },
+        { src: `${mhg}/brass-ring-and-australia-cut-out-logo-assembly.webp`, alt: "Laser-cut brass ring and Australia cut-out for the Manhari logo sign", ...mhgTall },
+        { src: `${mhg}/manhari-brass-letter-faces-on-white-acrylic-bodies.webp`, alt: "Brass letter faces fitted to white acrylic letter bodies for the MANHARI sign", width: 1800, height: 1350 },
+        { src: `${mhg}/manhari-brass-faced-letters-wired-for-backlighting.webp`, alt: "Brass-faced MANHARI letters wired for warm white backlighting", width: 1800, height: 1350 },
+        { src: `${mhg}/manhari-brass-backlit-letters-har-close-up.webp`, alt: "Close-up of the brass-faced HAR letters of the MANHARI sign", width: 1800, height: 1350 },
+        { src: `${mhg}/manhari-brass-backlit-lettering-full-set.webp`, alt: "The full set of MANHARI brass backlit letters laid out in the workshop", width: 1350, height: 1800 },
+        { src: `${mhg}/manhari-brass-backlit-letters-on-mounting-board.webp`, alt: "MANHARI brass backlit letters mounted and wired on the board", width: 1800, height: 602 },
+      ],
+      video: { src: `${mhg}/manhari-brass-sign-production-video.mp4`, poster: `${mhg}/manhari-brass-sign-production-video-poster.webp`, title: "How the Manhari Group backlit brass sign was made", description: "Laser cutting the 2 mm brass, assembling the backlit letters and building the round Manhari Group logo in the workshop.", width: 720, height: 1280, duration: "PT45S", uploadDate: "2026-12-18" },
+    },
+    build: {
+      title: "Lighting test in the workshop",
+      intro: "Before installation, the round logo was switched on in the workshop to check the warm white halo all the way around the brass ring.",
+      groups: [{ title: "The round logo, lit warm white", videos: [{ src: `${mhg}/manhari-brass-logo-lighting-test-workshop.mp4`, poster: `${mhg}/manhari-brass-logo-lighting-test-workshop-poster.webp`, title: "Manhari Group brass logo lighting test", description: "The round Manhari Group brass logo sign switched on in the workshop, glowing warm white around the brass ring.", width: 720, height: 1280, duration: "PT11S", uploadDate: "2026-12-18" }] }],
+    },
+    result: {
+      title: "The result: premium branding in solid brass",
+      paragraphs: ["Manhari Group now has two matching brass signs that glow warmly after dark and shine like polished metal by day. For a company built on recovering and recycling metals, a brass sign says exactly who they are.", "The video shows the finished logo and MANHARI lettering installed and lit on a marble feature wall."],
+      after: [
+        { src: `${mhg}/manhari-group-backlit-brass-logo-sign-warm-white-glow.webp`, alt: "Manhari Group round brass logo sign glowing with warm white backlighting", width: 1350, height: 1800 },
+        { src: `${mhg}/manhari-group-brass-logo-sign-raised-lettering-lit.webp`, alt: "Raised brass lettering around the lit Manhari Group logo sign", width: 1350, height: 1800 },
+        { src: `${mhg}/manhari-group-illuminated-brass-ring-logo-sign.webp`, alt: "Illuminated brass ring of the Manhari Group logo sign", width: 1350, height: 1800 },
+      ],
+      video: { src: `${mhg}/manhari-brass-signs-installed-lit-marble-wall.mp4`, poster: `${mhg}/manhari-brass-signs-installed-lit-marble-wall-poster.webp`, title: "Manhari Group brass signs installed and lit", description: "The finished Manhari Group brass logo and MANHARI lettering installed on a marble feature wall, glowing with warm white backlighting.", width: 478, height: 850, duration: "PT15S", uploadDate: "2026-12-18" },
+    },
+    why: {
+      title: "Why backlit brass works for a premium brand",
+      points: [
+        { label: "Timeless material.", text: "Brass looks high-end and lasts for years." },
+        { label: "Soft, elegant light.", text: "Backlighting creates a halo glow without glare." },
+        { label: "Warm white suits brass.", text: "It brings out the metal's golden tone." },
+        { label: "A material with meaning.", text: "For a metal recycler, brass is the brand itself." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage. For Manhari Group, the two teams worked together on the design, fabrication and lighting."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "What is a backlit brass sign?", answer: "A backlit brass sign has brass letters or a brass logo fixed off the wall, with LEDs behind them that shine onto the wall. The light creates a glowing halo around each shape, while the brass face keeps its rich metallic finish." },
+      { question: "What thickness of brass is used for signs?", answer: "Manhari Group's signs use 2 mm brass, laser cut so it holds crisp edges on both the 500 mm logo icon and the 200 mm lettering." },
+      { question: "Warm white or cool white lighting for a backlit sign?", answer: "Warm white suits brass and gold finishes because it brings out the metal's warm tone. Manhari Group's signs use warm white backlighting for a soft, premium glow." },
+      { question: "Is brass a good material for business signage?", answer: "Yes. Brass looks premium, lasts for years and develops character over time. It is a popular choice for reception areas, building entrances and businesses that want a timeless, high-end look." },
+      { question: "Do you make illuminated metal signs in Melbourne?", answer: "Yes. Signs N' Wraps designs and makes backlit brass, metal and illuminated signs from our Laverton North store, working with our signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Want a premium metal sign?", text: "Book a free signage consultation. We'll show you mockups and help you choose the right metal and lighting for your brand." },
+  },
+  {
+    slug: "jims-tree-stump-removal-truck-signage",
+    title: "Jim's Tree & Stump Removal: Truck Signage Built to Franchise Standards",
+    seoTitle: "Truck Signage Melbourne | Jim's Tree & Stump Removal Case Study",
+    metaDescription: "2050 x 1065 mm aluminium side panels, a windscreen banner and front vinyl lettering for a Jim's Tree & Stump Removal Fuso Canter truck.",
+    summary: "Udit Kapoor's Jim's Tree & Stump Removal business needed its Mitsubishi Fuso Canter truck branded to match the Jim's network. Signs N' Wraps and our signage partner Quick Signage made 2050 x 1065 mm aluminium side panels with full-colour vinyl print for both sides of the truck body, a 1700 x 120 mm windscreen banner and 1440 x 120 mm black vinyl cut lettering across the front.",
+    client: "Jim's Tree & Stump Removal",
+    industry: "Tree and stump removal",
+    location: "Melbourne, VIC",
+    service: "Mockups, print, panel fabrication and installation",
+    signageTypes: "Side panels, windscreen banner, front lettering",
+    snapshot: [
+      ["Client", "Jim's Tree & Stump Removal (Udit Kapoor)"], ["Industry", "Tree and stump removal"], ["Vehicle", "Mitsubishi Fuso Canter tipper with cage"],
+      ["Graphics", "Side panels (both sides), windscreen banner, front lettering"], ["Service", "Mockups, print, panel fabrication and installation"],
+    ],
+    highlights: [["2050 x 1065 mm", "aluminium side panels"], ["Franchise", "Jim's brand standards"], ["Fuso Canter", "tipper truck"]],
+    published: "2026-12-18",
+    partner: { name: "Quick Signage", url: "https://quicksignage.com.au" },
+    category: "Vehicle wraps",
+    tags: ["wraps", "vehicle-wraps", "fleet"],
+    services: ["Aluminium side panels with vinyl print, both sides (2050 x 1065 mm)", "Windscreen top banner, white vinyl print (1700 x 120 mm)", "Front lettering, black vinyl cut (1440 x 120 mm)", "Design, print and installation"],
+    featured: { src: `${jims}/jims-tree-stump-removal-truck-side-panel-signage.webp`, alt: "Jim's Tree & Stump Removal yellow aluminium side panel on a Fuso Canter tipper truck", ...jimsWide },
+    challenge: {
+      title: "The challenge: a plain white truck in a branded network",
+      paragraphs: [
+        "Jim's is one of Australia's best-known franchise names, and customers recognise its trucks by the yellow branding. Udit's Fuso Canter tipper was plain white, and the cage sides were scuffed and worn from years of hard work, so it didn't look like part of the network.",
+        "The truck needed:",
+      ],
+      needs: ["large, bright branding on both sides of the body", "the Jim's phone number and website, visible from a distance", "branding on the front, so it's recognised head-on and in mirrors", "signage that matches Jim's brand standards", "a clean, fresh look over the worn cage sides"],
+      before: [
+        { src: `${jims}/fuso-canter-truck-before-signage.webp`, alt: "Plain white Mitsubishi Fuso Canter truck before signage", width: 1086, height: 1448 },
+        { src: `${jims}/fuso-canter-tipper-worn-body-before-signage.webp`, alt: "Worn white cage sides of the Fuso Canter tipper before signage", ...jimsWide },
+        { src: `${jims}/fuso-canter-tipper-cage-side-before-truck-signage.webp`, alt: "Side of the Fuso Canter tipper cage before the aluminium panels", ...jimsWide },
+      ],
+    },
+    mockups: {
+      title: "Design and mockups",
+      intro: "We prepared a mockup of each graphic on drawings of the truck, so Udit could check every size and position before production:",
+      steps: [
+        { label: "Side panels (2050 x 1065 mm, both sides)", text: "Jim's yellow background with the Jim's logo, \"Jim's Tree & Stump Removal\", the 131546 phone number, website and a list of services." },
+        { label: "Windscreen banner (1700 x 120 mm)", text: "a black band across the top of the windscreen with the website in white." },
+        { label: "Front lettering (1440 x 120 mm)", text: "\"Jim's Tree & Stump Removal\" in black vinyl cut on the white cab." },
+      ],
+      images: [
+        { src: `${jims}/jims-tree-stump-removal-truck-side-panel-mockup-left.webp`, alt: "Mockup of the 2050 x 1065 mm aluminium side panel, left side of the truck", ...jimsMock },
+        { src: `${jims}/jims-tree-stump-removal-truck-side-panel-mockup-right.webp`, alt: "Mockup of the 2050 x 1065 mm aluminium side panel, right side of the truck", ...jimsMock },
+        { src: `${jims}/jims-tree-stump-removal-windshield-banner-mockup.webp`, alt: "Mockup of the 1700 x 120 mm windscreen banner with website", ...jimsMock },
+        { src: `${jims}/jims-tree-stump-removal-truck-front-vinyl-mockup.webp`, alt: "Mockup of the 1440 x 120 mm front vinyl lettering on the Fuso Canter", ...jimsMock },
+      ],
+    },
+    specs: {
+      title: "Graphics specifications",
+      columns: ["Graphic", "Size (W x H)", "Construction", "Quantity"],
+      rows: [
+        ["Side panels", "2050 x 1065 mm", "Aluminium sheet with vinyl print", "2 (one each side)"],
+        ["Windscreen banner", "1700 x 120 mm", "Black band with white vinyl print", "1"],
+        ["Front lettering", "1440 x 120 mm", "Black vinyl cut", "1"],
+      ],
+    },
+    installation: {
+      title: "Production and installation",
+      paragraphs: [
+        "The side panels were printed in full colour, then laid onto aluminium sheet in our workshop using a roller laminator, so the vinyl sits perfectly flat with no bubbles.",
+        "Our installers then fitted the panels to both sides of the tipper cage, covering the worn sides completely. The windscreen banner went across the top of the glass, and the black vinyl lettering was applied across the front of the cab.",
+      ],
+      images: [
+        { src: `${jims}/applying-printed-vinyl-to-aluminium-truck-panel.webp`, alt: "Applying the printed Jim's vinyl to an aluminium truck panel with a roller laminator", ...jimsTall },
+        { src: `${jims}/installing-aluminium-side-panel-on-jims-truck.webp`, alt: "Two installers lifting the aluminium side panel into place on the Jim's truck", ...jimsTall },
+        { src: `${jims}/fitting-jims-tree-stump-removal-truck-side-sign.webp`, alt: "Fitting the Jim's Tree & Stump Removal side panel to the tipper cage", ...jimsTall },
+        { src: `${jims}/applying-windscreen-banner-to-fuso-canter.webp`, alt: "Installer applying the windscreen banner to the Fuso Canter from a ladder", ...jimsTall },
+      ],
+      video: { src: `${jims}/jims-truck-side-panel-assembly-video.mp4`, poster: `${jims}/jims-truck-side-panel-assembly-video-poster.webp`, title: "Laying the Jim's printed vinyl onto the aluminium side panel", description: "The printed Jim's Tree & Stump Removal vinyl being laid onto an aluminium truck side panel in the workshop.", width: 720, height: 1280, duration: "PT17S", uploadDate: "2026-12-18" },
+    },
+    result: {
+      title: "The result: a truck that's part of the network",
+      paragraphs: ["The worn white tipper now looks like a proper Jim's truck. Bright yellow panels on both sides carry the Jim's logo, the 131546 phone number, the website and the full service list: tree removal, tree pruning, stump grinding, tree assessment and mulching. From the front, the windscreen banner shows www.jimstrees.com.au and the cab reads \"Jim's Tree & Stump Removal\"."],
+      after: [
+        { src: `${jims}/jims-tree-stump-removal-truck-side-panel-signage.webp`, alt: "Jim's Tree & Stump Removal yellow side panel on the Fuso Canter tipper", ...jimsWide },
+        { src: `${jims}/jims-tree-stump-removal-tipper-truck-side-sign.webp`, alt: "Jim's Tree & Stump Removal side sign on the passenger side of the tipper truck", ...jimsWide },
+        { src: `${jims}/jims-tree-stump-removal-truck-front-and-windscreen-banner.webp`, alt: "Front of the Fuso Canter with the jimstrees.com.au windscreen banner and black vinyl lettering", ...jimsTall },
+        { src: `${jims}/jims-tree-stump-removal-fuso-truck-front-signage.webp`, alt: "Jim's Tree & Stump Removal lettering on the front of the Fuso Canter", width: 1050, height: 1498 },
+      ],
+    },
+    why: {
+      title: "Why truck signage works for a franchise",
+      points: [
+        { label: "Instant recognition.", text: "Customers already know the brand, so a branded truck builds trust straight away." },
+        { label: "Big panels, big visibility.", text: "The truck body is the largest advertising space a tradie owns." },
+        { label: "Easy to call.", text: "A short, memorable phone number on the side panels turns attention into jobs." },
+        { label: "A fresh look for an older truck.", text: "Aluminium panels cover worn or damaged body sides and can be replaced later without touching the truck itself." },
+      ],
+    },
+    partnerSection: {
+      title: "Built with our signage partner, Quick Signage",
+      paragraphs: ["Signs N' Wraps is a proud partner of Quick Signage. For Jim's Tree & Stump Removal, the two teams worked together on the mockups, printing, panel fabrication and installation."],
+    },
+    // Word for word with the FAQPage structured data.
+    faqs: [
+      { question: "What signage suits a tray or body truck?", answer: "Large side panels on the truck body give the most visibility, because they are the biggest flat surfaces. Add a windscreen banner and front lettering so the truck is recognised head-on. Jim's Tree & Stump Removal's Fuso Canter has all three." },
+      { question: "Why use aluminium panels instead of applying vinyl straight to the truck?", answer: "Aluminium sheet panels give a flat, rigid surface for the printed graphics, which suits truck bodies with ribs, rails or uneven sides. The panels can also be removed or replaced later without touching the truck's paint." },
+      { question: "Can you make vehicle signage that follows franchise brand guidelines?", answer: "Yes. Franchise vehicles need the right logo, colours and contact details in the right place. For Jim's Tree & Stump Removal we used the brand's yellow, the Jim's logo, phone number and website so the truck matches the rest of the network." },
+      { question: "What is a windscreen banner?", answer: "A windscreen banner is a strip of vinyl across the top of the windscreen, usually carrying the website or business name. Jim's truck has a 1700 x 120 mm black band with white website text." },
+      { question: "Do you do truck signage in Melbourne?", answer: "Yes. Signs N' Wraps designs and installs truck, ute and fleet signage from our Laverton North store, working with our signage partner, Quick Signage." },
+    ],
+    reels: [],
+    cta: { title: "Need your truck or fleet branded?", text: "Book a free vehicle signage consultation. We'll show you a mockup on your own vehicle before anything is printed." },
   },
 ];
 

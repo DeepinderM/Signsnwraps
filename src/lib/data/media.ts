@@ -115,5 +115,8 @@ export const videos = {
   printing: video("printing", "Large-format printing and banners at Signsnwraps"),
   neon: video("neon", "LED neon and illuminated signs by Signsnwraps"),
   letters: video("letters", "3D letters and building signage by Signsnwraps"),
+  metalCnc: video("metal-cnc-reel", "Fibre laser cutting 2 mm brass and assembling a backlit metal sign in the Signsnwraps workshop", true),
+  aluminiumCncA: video("aluminium-cnc-a", "Fibre laser cutting aluminium sheet for a custom sign in the Signsnwraps workshop", true),
+  aluminiumCncB: video("aluminium-cnc-b", "CNC fibre laser cutting machine cutting aluminium in the Signsnwraps workshop", true),
   truck: video("truck", "Truck wrap at the Signsnwraps studio", true),
 };

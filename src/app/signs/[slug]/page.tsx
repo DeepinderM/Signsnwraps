@@ -1,3 +1,4 @@
+import { MetalCapability } from "@/components/sections/metal-capability";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -71,6 +72,7 @@ export default async function SignsDetailPage({ params }: Props) {
     <section className="sign-detail-hero"><div className="container sign-detail-grid"><div><span className="eyebrow">SIGNS · PRINT · FABRICATION</span><h1 className="heading-xl">{item.h1}<br/><em>made to stand out.</em></h1><p className="body-lg">{item.intro} {item.details}</p><div className="sign-detail-actions"><Link className="button button-orange" href="/signs/book"><span className="label-full">Book a Signage Consultation</span><span className="label-short">Book a visit</span></Link><Link className="button sign-outline" href="/quote">Get a Quote</Link></div></div><div className="sign-detail-image image-frame">{item.video ? <HeroVideo video={item.video} priority /> : <Image src={item.image} alt={item.imageAlt} fill priority sizes="(max-width: 700px) 100vw, 50vw"/>}</div></div></section>
     <section className="section"><div className="container signs-service-detail"><div><span className="eyebrow">WHAT WE MAKE</span><h2 className="heading-lg">{item.title}<br/>from brief to install.</h2><p className="body-lg">Every site and business is different. We help you weigh up viewing distance, materials, finish, site conditions, approvals and installation before production starts.</p></div><div><ul className="sign-offers">{item.offers.map((offer) => <li key={offer}>{offer}</li>)}</ul><div className="sign-service-links">{related.map((other) => <Link key={other} href={`/signs/${other}`}>{pages[other].title}</Link>)}<Link href="/signs/fleet">Fleet signage</Link><Link href="/signs/projects">Projects</Link></div></div></div></section>
     <MediaGallery eyebrow="RECENT WORK" title={`${item.title} we've made.`} intro="A selection of signs and graphics designed, made and installed for businesses around Melbourne." images={item.gallery} link={{ href: "/signs/projects", label: "See more projects" }} />
+    {(slug === "signage" || slug === "neon") && <MetalCapability />}
     <CaseStudyHighlights tag={slug} title={`${item.title} case studies.`} />
     <FaqSection page={item.faq} />
     <ConsultationCTA title={`Planning ${item.title.toLowerCase()}?`} text="Book a consultation in Laverton North and we'll help you plan it with confidence."/>

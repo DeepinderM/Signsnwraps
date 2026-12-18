@@ -1,3 +1,4 @@
+import { MetalCapability } from "@/components/sections/metal-capability";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
@@ -34,7 +35,7 @@ const galleryShape = (images: CaseImage[]) => {
   if (images.length <= 3 && portrait > 0 && portrait < images.length) return " is-row";
   return portrait > images.length / 2 ? " is-portrait" : portrait > 0 && images.length > 2 ? " is-mixed" : "";
 };
-const Gallery = ({ images, label, wide = false }: { images: CaseImage[]; label: string; wide?: boolean }) => <div className={`cs-gallery cs-gallery-${images.length}${wide ? " is-wide" : ""}${galleryShape(images)}`} role="group" aria-label={label}>
+const Gallery = ({ images, label, wide = false }: { images: CaseImage[]; label: string; wide?: boolean }) => !images.length ? null : <div className={`cs-gallery cs-gallery-${images.length}${wide ? " is-wide" : ""}${galleryShape(images)}`} role="group" aria-label={label}>
   {images.map((image) => <figure key={image.src} className="cs-photo" style={{ ["--ar" as string]: image.width / image.height }}><Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 760px) 100vw, 50vw" /></figure>)}
 </div>;
 
@@ -134,10 +135,12 @@ export default async function CaseStudyPage({ params }: Props) {
           <figcaption>{video.title}</figcaption></figure>)}</div></div>)}
     </div></section>}
 
+    {study.metalCapability && <MetalCapability caseLink={false} />}
+
     {study.installation?.images && <section className="section cs-block cs-tint"><div className="container">
       <span className="eyebrow">PRODUCTION &amp; INSTALLATION</span><h2 className="heading-lg">{study.installation.title}</h2>
       <div className="cs-text">{study.installation.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
-      <Gallery images={study.installation.images} label="Production and installation photos" />
+      {study.installation.video ? <MediaGrid images={study.installation.images} video={study.installation.video} label="Production and installation photos and video" /> : <Gallery images={study.installation.images} label="Production and installation photos" />}
     </div></section>}
     {study.installation && !study.installation.images && <section className="section cs-block cs-tint"><div className="container cs-two cs-align">
       <div><span className="eyebrow">INSTALLATION</span><h2 className="heading-lg">{study.installation.title}</h2><div className="cs-text">{study.installation.paragraphs.map((text) => <p key={text}>{text}</p>)}</div></div>

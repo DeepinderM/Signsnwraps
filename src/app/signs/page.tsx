@@ -5,6 +5,7 @@ import Link from "next/link";
 import { industries } from "@/lib/data/content";
 import { ConsultationCTA } from "@/components/sections/blocks";
 import { HeroVideo } from "@/components/media/hero-video";
+import { MetalCapability } from "@/components/sections/metal-capability";
 import { MediaGallery } from "@/components/media/media-gallery";
 import { media, videos } from "@/lib/data/media";
 import { BrandStorySection } from "@/components/sections/brand-story";
@@ -74,6 +75,8 @@ export default function SignsHomePage() {
       </div>
     </section>
 
+
+    <MetalCapability />
 
     <BrandStorySection />
 
